@@ -10,7 +10,7 @@
 | --- | --- |
 | [`docs/기획서.md`](docs/기획서.md) | 서비스 기획서 |
 | [`docs/소개글.md`](docs/소개글.md) | 핵심 기능 3가지를 담은 서비스 소개글 |
-| [`docs/발표대본.md`](docs/발표대본.md) | 3분 발표 대본 (슬라이드 9장 기준) |
+| [`docs/발표대본.md`](docs/발표대본.md) | 3분 발표 대본 (슬라이드 10장 기준) |
 | [`docs/페르소나.md`](docs/페르소나.md) | 페르소나 4명 |
 | [`docs/화면목록.md`](docs/화면목록.md) | 기능 목록, 화면 목록, 메뉴 구조도, 흐름도 |
 | [`docs/콘셉트.md`](docs/콘셉트.md) | 콘셉트 "쉬멍 걸으멍" |
@@ -19,6 +19,7 @@
 | `report.html` | 조사 리포트 |
 | `concept.html` | 콘셉트 보드 |
 | `index.html` | 앱 화면 (휴대폰 크기, 아래쪽 탭) |
+| `chatbot.html` | 카카오톡 채널 챗봇 화면 시안 |
 | `landing.html`, `images/` | 홍보 랜딩페이지와 화면 캡처 |
 | `.gitignore` | `.env` 같은 비밀 파일을 Git 기록에서 제외 |
 | `CLAUDE.md` | Claude 작업 지침 |
@@ -28,7 +29,7 @@
 | 제목 | 링크 |
 | --- | --- |
 | 제주 무장애 올레 AI Agent 기획서 | https://claude.ai/artifact/J7opp14BPbLwNHnSmkY5PP |
-| 제주 무장애 올레 AI Agent 발표자료 (9장) | https://claude.ai/artifact/6RtVcF2GPW5FtNuyhwA6oR |
+| 제주 무장애 올레 AI Agent 발표자료 (10장) | https://claude.ai/artifact/6RtVcF2GPW5FtNuyhwA6oR |
 | 모두의올레 앱 첫 화면 시안 | https://claude.ai/artifact/6ZfznCSxe91ZpPQiNvzEbW |
 
 ※ 아티팩트는 작성자 계정에서만 열립니다.
@@ -69,6 +70,8 @@
 - 앱 화면 `index.html`을 만들고 화면 v1 → UX 점검 반영 v2 → UI 점검 반영 v3로 고쳤다.
 - 소개글을 다시 쓰고, 화면 4장을 캡처해 홍보 랜딩페이지(`landing.html`)를 만들었다.
 - 기획서에 모두 반영하고 GitHub Pages로 인터넷 주소를 열었다.
+- 카카오톡 채널 챗봇 화면 시안(`chatbot.html`)을 만들어 빠른 질문에 답하게 했다.
+- 발표자료를 10장으로 고쳤다: 콘셉트 슬라이드 추가, 새 앱 화면 5장과 카카오톡 챗봇 화면, 문제 슬라이드에 조사 숫자, 맺음말을 "쉬멍 걸으멍"으로.
 
 ### 다음에 할 일
 
