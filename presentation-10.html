@@ -113,30 +113,30 @@ figcaption span{display:block;font-size:15px;font-weight:400;color:var(--sub);ma
 .ctrl .count{min-width:70px;text-align:center;font-weight:700;color:#fff}
 .ctrl .hint{color:#8FB0AD}
 .progress{position:fixed;left:0;bottom:64px;height:4px;background:var(--tang);transition:width .2s}
-/* 휴대폰처럼 좁은 화면: 슬라이드를 위아래로 이어서 보기 */
+/* 10장 버전: 글씨를 키우고 여백을 정리 */
+.slide h2{font-size:40px}
+.card h3{font-size:26px;line-height:1.35}
+.card p,.card li{font-size:21px;line-height:1.55}
+.badge{font-size:16px}
+.slide[aria-label="카카오톡 챗봇"] .card h3,.slide[aria-label="올레 길벗이 스스로 하는 일"] .card h3{font-size:23px}
+.slide[aria-label="카카오톡 챗봇"] .card p,.slide[aria-label="올레 길벗이 스스로 하는 일"] .card p{font-size:18px}
+.slide[aria-label="카카오톡 챗봇"] .card{padding:14px 20px}
+.lead{font-size:22px}
+.links li{font-size:24px;margin:12px 0}
+.links span{font-size:17px}
+.tbl{font-size:20px}
+.tbl th,.tbl td{padding:14px 16px}
+.foot{opacity:.7}/* 좁은 화면에서도 가로 16:9 그대로, 화면에 맞춰 줄여 보기 */
+.rotate{display:none}
 @media (max-width:760px){
-  html,body{height:auto;background:var(--sand)}
-  .deck{position:static}
-  .stage{position:static;width:auto;height:auto;transform:none!important;box-shadow:none}
-  .slide{display:flex!important;position:relative;padding:40px 20px 56px;border-bottom:6px solid var(--line)}
-  .g2,.g3,.g4,.split,.split.r,.shots,.flow,.tabsrow{grid-template-columns:1fr}
-  .steps4,.steps3{grid-template-columns:1fr}
-  .steps4 .arrow,.steps3 .arrow{transform:rotate(90deg);height:36px}
-  .phones{flex-wrap:wrap}
-  .phones img{height:auto;width:200px}
-  h1{font-size:48px}h2{font-size:28px}.lead{font-size:18px}
-  .foot{left:20px;right:20px;bottom:16px}
-  .ctrl,.progress{display:none}
-  .tbl{font-size:15px}
-  .split,.g4,.g3,.g2{grid-template-columns:1fr!important;grid-template-rows:none!important}
-  .card[style*="grid-column"]{grid-column:auto!important}
-  .hero-art{height:auto!important}
-  .hero-art .browser{position:static!important;width:100%!important}
-  .hero-art>img{display:none}
-  .sw{flex-wrap:wrap}.sw div{flex:1 1 45%}
-  .tbl th,.tbl td{padding:8px}
+  .ctrl{gap:8px;height:56px}
+  .ctrl select,.ctrl .hint{display:none}
+  .deck{bottom:56px}
+  .progress{bottom:56px}
 }
-@media print{
+@media (max-width:760px) and (orientation:portrait){
+  .rotate{display:block;position:fixed;left:12px;right:12px;top:12px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.1);color:#CFE3E0;font-size:14px;text-align:center}
+}@media print{
   html,body{height:auto;background:#fff}
   .deck{position:static}
   .stage{position:static;transform:none!important;box-shadow:none;width:1280px;height:auto}
@@ -147,6 +147,7 @@ figcaption span{display:block;font-size:15px;font-weight:400;color:var(--sub);ma
 </head>
 <body>
 <a class="skip" href="#ctrl">슬라이드 조작 버튼으로 바로 가기</a>
+<p class="rotate" aria-hidden="true">휴대폰을 가로로 돌리면 더 크게 보여요</p>
 <main class="deck" id="deck">
 <div class="stage" id="stage">
 
@@ -208,12 +209,7 @@ figcaption span{display:block;font-size:15px;font-weight:400;color:var(--sub);ma
 <div>
 <p class="lead">빨리, 멀리 가는 여행이 아니라 <b style="color:var(--ink)">내 몸에 맞는 속도로 쉬어 가며 끝까지 즐기는 올레</b>를 약속해요.</p>
 <div style="margin-top:18px"><span class="tag ok">안심: 가기 전에 알 수 있다</span> <span class="tag ok">다정함: 재촉하지 않는다</span> <span class="tag ok">함께: 방식이 달라도 같은 이야기</span></div>
-<div class="sw" style="margin-top:22px">
-<div style="background:#0E3B43;color:#fff">현무암 밤바다<br>#0E3B43</div>
-<div style="background:#1F7A74;color:#fff">올레 바다<br>#1F7A74</div>
-<div style="background:#F5A142;color:#0E3B43">감귤<br>#F5A142</div>
-<div style="background:#F7F5EE;color:#0E3B43;border:1px solid #D8D3C4">모래<br>#F7F5EE</div>
-</div>
+
 </div>
 <div class="card">
 <h3>말투: 다정한 존댓말, 짧고 쉬운 말</h3>
@@ -348,13 +344,12 @@ slides.forEach(function(s,i){
   document.getElementById('jump').appendChild(o);
 });
 function fit(){
-  if(innerWidth<=760){stage.style.transform='';return}
   var s=Math.min(deck.clientWidth/1280,deck.clientHeight/720);
   stage.style.transform='translate(-50%,-50%) scale('+s+')';
 }
 function go(i,fromHash){
   cur=Math.max(0,Math.min(n-1,i));
-  slides.forEach(function(s,k){var on=k===cur;s.classList.toggle('on',on);if(innerWidth>760)s.setAttribute('aria-hidden',!on);else s.removeAttribute('aria-hidden')});
+  slides.forEach(function(s,k){var on=k===cur;s.classList.toggle('on',on);s.setAttribute('aria-hidden',!on)});
   document.getElementById('count').textContent=(cur+1)+' / '+n;
   document.getElementById('jump').value=cur+1;
   document.getElementById('progress').style.width=((cur+1)/n*100)+'%';
@@ -365,7 +360,7 @@ document.getElementById('prev').onclick=function(){go(cur-1)};
 document.getElementById('next').onclick=function(){go(cur+1)};
 document.getElementById('jump').onchange=function(){go(this.value-1)};
 document.addEventListener('keydown',function(e){
-  if(innerWidth<=760||e.target.tagName==='SELECT')return;
+  if(e.target.tagName==='SELECT')return;
   var k=e.key;
   if(k==='ArrowRight'||k==='PageDown'||(k===' '&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='A')){e.preventDefault();go(cur+1)}
   else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1)}
@@ -373,7 +368,7 @@ document.addEventListener('keydown',function(e){
 });
 var tx=null;
 deck.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
-deck.addEventListener('touchend',function(e){if(tx===null||innerWidth<=760)return;var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur+(d<0?1:-1));tx=null});
+deck.addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur+(d<0?1:-1));tx=null});
 addEventListener('resize',function(){fit();go(cur,true)});
 addEventListener('hashchange',fromHash);
 fit();fromHash();
