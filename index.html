@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모두의올레: 쉬멍 걸으멍</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{--ink:#0E3B43;--sea:#1F7A74;--tang:#F5A142;--sand:#F7F5EE;--line:#D8D3C4;--sub:#44585A;--tint:#E3EEEC;--peach:#FBE3C4}
+*{box-sizing:border-box}
+body{margin:0;background:#DCE6E4;font-family:'Noto Sans KR',sans-serif;color:#14302F;word-break:keep-all}
+.phone{width:390px;height:844px;margin:24px auto;background:var(--sand);border-radius:36px;overflow:hidden;position:relative;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(14,59,67,.2)}
+@media (max-width:480px){body{background:var(--sand)}.phone{width:100%;height:100dvh;margin:0;border-radius:0;box-shadow:none}}
+.screen{display:none;flex:1;overflow-y:auto;padding:20px 20px 24px}
+.screen.on{display:block}
+header.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+h1{margin:0;font-size:24px;font-weight:900;color:var(--ink)}
+h2{margin:0 0 6px;font-size:20px;color:var(--ink)}
+p{margin:0}
+.sub{color:var(--sub);font-size:15px;line-height:1.5}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border-radius:14px;border:2px solid transparent;font:700 16px 'Noto Sans KR',sans-serif;cursor:pointer;text-decoration:none}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.line{background:#fff;color:var(--ink);border-color:var(--ink)}
+.btn.accent{background:var(--tang);color:var(--ink)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:12px}
+.card.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.card.dark h2{color:#fff}.card.dark .sub{color:#CFE3E0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tag{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--tint);color:var(--ink)}
+.tag.ok{background:var(--tang);color:var(--ink)}
+.notice{background:var(--peach);border-radius:14px;padding:12px 14px;font-size:14px;margin-top:12px;color:#4A2A08}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+.opt{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px;margin-top:10px;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer;width:100%;text-align:left;font-family:inherit}
+.opt[aria-pressed=true]{border-color:var(--sea);background:var(--tint)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:700 14px 'Noto Sans KR',sans-serif;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.map{margin-top:12px;height:230px;border-radius:18px;background:#CFE3E8;position:relative;overflow:hidden}
+.steps{list-style:none;margin:12px 0 0;padding:0}
+.steps li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.steps li b{width:52px;flex:none;color:#A84F08}
+.tabs2{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--tint);border-radius:14px;padding:4px;margin-top:12px}
+.tabs2 button{border:none;background:none;border-radius:10px;padding:8px 0;font:700 14px 'Noto Sans KR',sans-serif;color:var(--ink);cursor:pointer}
+.tabs2 button[aria-selected=true]{background:var(--ink);color:#fff}
+.video{margin-top:12px;height:200px;border-radius:18px;background:#164B54;color:#CFE3E0;display:flex;align-items:center;justify-content:center;font-size:14px}
+.chat{display:flex;flex-direction:column;gap:10px}
+.msg{padding:12px 14px;border-radius:16px;font-size:15px;line-height:1.5;max-width:86%}
+.msg.bot{background:#fff;border:1px solid var(--line);align-self:flex-start}
+.msg.me{background:var(--ink);color:#fff;align-self:flex-end}
+.input{display:flex;gap:6px;margin-top:12px}
+.input input{flex:1;min-width:0;height:48px;border-radius:24px;border:2px solid var(--line);padding:0 16px;font:16px 'Noto Sans KR',sans-serif}
+.round{width:48px;height:48px;border-radius:24px;border:none;cursor:pointer;font-weight:900}
+nav.tabbar{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:#fff;padding:6px 4px 14px}
+nav.tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font-size:12px;color:#6B7A7B;text-decoration:none}
+nav.tabbar a.on{color:var(--ink);font-weight:900}
+nav.tabbar svg{width:24px;height:24px}
+.voice{background:#0A2A30;color:#fff}
+.bigtalk{width:100%;height:300px;border:none;border-radius:32px;background:var(--sand);color:var(--ink);font:900 28px 'Noto Sans KR',sans-serif;cursor:pointer;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="phone" id="app">
+
+<!-- S0 시작 -->
+<section class="screen" id="start">
+<p class="sub" style="color:#A84F08;font-weight:700">모두의올레 · 쉬멍 걸으멍</p>
+<h1 style="margin-top:8px">혼저옵서예!<br>어떻게 다니세요?</h1>
+<p class="sub" style="margin-top:8px">고른 방식에 맞춰 길과 화장실을 골라 드릴게요. 여러 개 골라도 돼요.</p>
+<div id="modes">
+<button class="opt" aria-pressed="true">♿ 휠체어로 다녀요</button>
+<button class="opt" aria-pressed="false">🦯 보행보조기·지팡이를 써요</button>
+<button class="opt" aria-pressed="false">🔊 화면 대신 소리로 들을래요</button>
+<button class="opt" aria-pressed="false">🤟 소리 대신 글·수어로 볼래요</button>
+<button class="opt" aria-pressed="false">📖 쉬운 말이 좋아요</button>
+</div>
+<a class="btn primary" href="#home" style="margin-top:20px">이렇게 시작할게요</a>
+<p class="sub" style="text-align:center;margin-top:12px">언제든 내 정보에서 바꿀 수 있어요.</p>
+</section>
+
+<!-- S1 홈 -->
+<section class="screen" id="home">
+<header class="top"><h1>모두의올레</h1></header>
+<p style="font-size:18px;font-weight:700;color:var(--ink)">지현님, 오늘은 어디로<br>쉬멍 걸으멍 가 볼까요?</p>
+<div class="card dark">
+<p class="sub" style="color:var(--tang);font-weight:700">오늘의 추천</p>
+<h2>7코스 외돌개 길 + 바다 카페</h2>
+<p class="sub">평평한 데크길 1.2km, 쉬어 갈 카페까지 묶었어요.</p>
+<div class="tags"><span class="tag ok">휠체어로 갈 수 있어요</span><span class="tag">화장실 2곳</span><span class="tag">쉼터 3곳</span></div>
+<a class="btn accent" href="#course">이 일정으로 떠나기</a>
+</div>
+<div class="notice">오후에 바람이 세져요. 해안 구간은 오전에 걸으면 좋아요.</div>
+<div class="card">
+<p class="sub">가까운 장애인 화장실</p>
+<h2>[화장실 이름] · 350m</h2>
+<p class="sub">지금 열려 있어요 (3일 전 확인)</p>
+</div>
+<div class="row" style="margin-top:12px">
+<a class="btn line" href="#map">지도</a><a class="btn line" href="#story">이야기</a><a class="btn line" href="#chat">길벗</a>
+</div>
+</section>
+
+<!-- S2 지도 -->
+<section class="screen" id="map">
+<header class="top"><h1>무장애 지도</h1></header>
+<input aria-label="장소 찾기" placeholder="어디를 찾을까요? (예: 성산읍)" style="width:100%;height:48px;border-radius:14px;border:2px solid var(--line);padding:0 14px;font:16px 'Noto Sans KR',sans-serif">
+<div class="chips" id="filters">
+<button class="chip" aria-pressed="true">장애인 화장실</button><button class="chip" aria-pressed="false">경사로</button><button class="chip" aria-pressed="false">장애인 주차</button><button class="chip" aria-pressed="false">쉼터</button><button class="chip" aria-pressed="false">무장애 카페</button><button class="chip" aria-pressed="false">무장애 관광지</button>
+</div>
+<div class="map">
+<svg viewBox="0 0 350 230" width="100%" height="100%">
+<ellipse cx="175" cy="115" rx="150" ry="70" fill="#F7F5EE" stroke="#8FB0AD" stroke-width="2"/>
+<path d="M40 110 Q60 60 120 52 L150 120 L60 150 Z" fill="#B8DAD4"/>
+<path d="M120 52 Q190 40 260 60 L230 118 L150 120 Z" fill="#1F7A74"/>
+<path d="M260 60 Q320 80 318 120 L230 118 Z" fill="#7FB8B1"/>
+<path d="M150 120 L230 118 L318 120 Q300 170 200 182 Q120 180 60 150 Z" fill="#0E3B43" stroke="#F5A142" stroke-width="4"/>
+<circle cx="170" cy="150" r="7" fill="#F5A142"/><circle cx="210" cy="145" r="7" fill="#F5A142"/><circle cx="250" cy="140" r="7" fill="#F5A142"/>
+</svg>
+</div>
+<div class="card">
+<h2>서귀포시</h2>
+<p class="sub">장애인 화장실 [__]곳 · 무장애 카페 [__]곳</p>
+<a class="btn primary" href="#course" style="margin-top:12px">이 지역 길 보기</a>
+</div>
+</section>
+
+<!-- S3 코스 상세 -->
+<section class="screen" id="course">
+<header class="top"><h1>7코스 외돌개 길</h1></header>
+<p class="sub">1.2km · 약 40분 · 경사 완만</p>
+<div class="tags"><span class="tag ok">휠체어로 갈 수 있어요</span></div>
+<ol class="steps">
+<li><b>14:00</b>출발 주차장 (장애인 주차 4칸)</li>
+<li><b>14:15</b>쉼터 · 그늘 벤치</li>
+<li><b>14:30</b>외돌개 이야기 지점</li>
+<li><b>14:45</b>장애인 화장실</li>
+<li><b>15:30</b>[카페 이름]에서 쉬기 · 경사로 입구</li>
+</ol>
+<div class="notice">300m 지점에 나무 데크 틈이 조금 있어요. 천천히 지나가세요.</div>
+<a class="btn primary" href="#story" style="margin-top:16px">길 안내 시작</a>
+<a class="btn line" href="#home" style="margin-top:8px">보호자에게 일정 보내기</a>
+</section>
+
+<!-- S4 해설 -->
+<section class="screen" id="story">
+<header class="top"><h1>외돌개 이야기</h1></header>
+<p class="sub">외돌개에 도착했어요. 이야기를 들려 드릴게요.</p>
+<div class="tabs2" role="tablist">
+<button role="tab" aria-selected="false">들려주기</button><button role="tab" aria-selected="false">쉬운 말</button><button role="tab" aria-selected="true">수어</button><button role="tab" aria-selected="false">자막</button>
+</div>
+<div class="video">수어 해설 영상</div>
+<div class="card"><p style="font-size:16px;line-height:1.6">바다에 혼자 서 있는 바위예요. 고기 잡으러 간 할아버지를 기다리던 할머니가 바위가 되었다는 이야기가 전해져요.</p></div>
+<div class="row" style="margin-top:12px"><button class="btn line">다시 듣기</button><button class="btn line">천천히 듣기</button></div>
+<p class="sub" style="margin-top:12px">소리를 듣지 않아도 돼요. 진동과 화면 깜빡임으로 알려 드려요.</p>
+</section>
+
+<!-- S5 길벗 -->
+<section class="screen" id="chat">
+<header class="top"><h1>올레 길벗</h1></header>
+<div class="chat">
+<p class="msg bot">혼저옵서예, 올레 길벗이에요. 무엇이든 편하게 물어보세요.</p>
+<p class="msg me">근처에 휠체어로 들어갈 수 있는 카페 있어?</p>
+<p class="msg bot">400m 앞 [카페 이름]이 좋아요. 입구에 경사로가 있고 장애인 화장실도 있어요.</p>
+<div class="card" style="margin-top:0"><h2>15:30 [카페 이름]에서 쉬기</h2><p class="sub">경사로 · 장애인 화장실 · 바다 전망</p><div class="row" style="margin-top:10px"><a class="btn primary" href="#course">여기로 길 안내</a><button class="btn line">다른 카페 보기</button></div></div>
+<p class="msg bot">3일 전 제보로는 화장실을 쓸 수 있어요. 카페에 한 번 더 물어볼까요?</p>
+</div>
+<div class="chips"><button class="chip">근처 화장실</button><button class="chip">쉬어 갈 곳</button><button class="chip">이야기 듣기</button></div>
+<div class="input"><input aria-label="길벗에게 보낼 말" placeholder="궁금한 걸 물어보세요"><button class="round" style="background:var(--tang)">🎤</button><button class="round" style="background:var(--ink);color:#fff">↑</button></div>
+</section>
+
+<!-- S6 제보 -->
+<section class="screen" id="report">
+<header class="top"><h1>다음 사람을 위해<br>알려 주세요</h1></header>
+<div id="kinds">
+<button class="opt" aria-pressed="false">길이 막혔어요</button>
+<button class="opt" aria-pressed="false">시설이 고장 났어요</button>
+<button class="opt" aria-pressed="true">공사 중이에요</button>
+<button class="opt" aria-pressed="false">좋았어요</button>
+</div>
+<button class="btn line" style="margin-top:12px">사진 더하기 (없어도 괜찮아요)</button>
+<textarea aria-label="사진 설명" placeholder="사진에 무엇이 있는지 한 줄로 적어 주세요" style="width:100%;margin-top:10px;height:72px;border-radius:14px;border:2px solid var(--line);padding:12px;font:15px 'Noto Sans KR',sans-serif"></textarea>
+<button class="btn primary" style="margin-top:12px">제보 보내기</button>
+</section>
+
+<!-- S7 음성 우선 -->
+<section class="screen voice" id="voice">
+<header class="top"><h1 style="color:#fff">음성 우선 모드</h1><a class="btn line" href="#home" style="width:auto;padding:0 14px">화면 모드로</a></header>
+<div class="notice" style="background:var(--tang);color:var(--ink);font-size:16px;font-weight:700">10미터 앞에서 오른쪽이에요</div>
+<button class="bigtalk">🎤<br>두 번 두드려<br>말하기</button>
+<p class="card" style="background:#164B54;border:none;color:#fff">오른쪽으로 50미터, 지금 열려 있어요. 입구에 경사로가 있어요.</p>
+<div class="row" style="margin-top:12px"><button class="btn line">지금 위치 듣기</button><button class="btn line">보호자에게 전화</button></div>
+</section>
+
+<nav class="tabbar" id="tabbar">
+<a href="#home" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>홈</a>
+<a href="#map" data-tab="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/></svg>지도</a>
+<a href="#story" data-tab="story"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg>해설</a>
+<a href="#chat" data-tab="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>길벗</a>
+<a href="#report" data-tab="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5M4 15v5h16v-5"/></svg>제보</a>
+</nav>
+</div>
+<script>
+function show(){
+  var id=(location.hash||'#start').slice(1);
+  if(!document.getElementById(id)) id='start';
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('on',s.id===id)});
+  document.getElementById('tabbar').style.display=(id==='start'||id==='voice')?'none':'grid';
+  document.querySelectorAll('#tabbar a').forEach(function(a){a.classList.toggle('on',a.dataset.tab===id)});
+}
+window.addEventListener('hashchange',show);show();
+document.querySelectorAll('.opt,.chip[aria-pressed]').forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')})});
+document.querySelectorAll('[role=tab]').forEach(function(t){t.addEventListener('click',function(){t.parentNode.querySelectorAll('[role=tab]').forEach(function(x){x.setAttribute('aria-selected',x===t)})})});
+</script>
+</body>
+</html>

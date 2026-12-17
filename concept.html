@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모두의올레 콘셉트 보드: 쉬멍 걸으멍</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{--ink:#0E3B43;--sea:#1F7A74;--tang:#F5A142;--sand:#F7F5EE;--card:#FFFFFF;--line:#D8D3C4;--sub:#44585A;--tint:#E3EEEC;--peach:#FBE3C4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sand);color:#14302F;font-family:'Noto Sans KR',sans-serif;word-break:keep-all;line-height:1.6}
+main{max-width:1120px;margin:0 auto;padding:48px 24px 80px}
+.eyebrow{margin:0;font-size:15px;font-weight:700;letter-spacing:.08em;color:#A84F08}
+h1{margin:8px 0 12px;font-size:clamp(36px,6vw,64px);line-height:1.15;color:var(--ink);font-weight:900}
+h2{margin:0 0 20px;font-size:26px;color:var(--ink)}
+.lead{margin:0;font-size:19px;color:var(--sub);max-width:720px}
+section{margin-top:56px}
+.keys{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.key{padding:10px 18px;border-radius:999px;background:var(--card);border:2px solid var(--sea);font-weight:700;color:var(--ink)}
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.sw{border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.sw .chip{height:120px;display:flex;align-items:flex-end;padding:16px;font-weight:700;font-size:18px}
+.sw .meta{padding:14px 16px;font-size:15px;color:var(--sub)}
+.sw .meta b{display:block;color:var(--ink);font-size:17px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px}
+.btns{display:flex;flex-direction:column;gap:12px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 20px;border-radius:16px;font:700 17px 'Noto Sans KR',sans-serif;border:2px solid transparent;cursor:pointer}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.accent{background:var(--tang);color:var(--ink)}
+.btn.line{background:#fff;color:var(--ink);border-color:var(--ink)}
+.btn.soft{background:var(--tint);color:var(--ink)}
+.btn:focus-visible{outline:4px solid var(--tang);outline-offset:3px}
+.label{font-size:14px;color:var(--sub);margin:4px 0 0}
+.card{border-radius:20px;border:1px solid var(--line);background:#fff;padding:20px}
+.card + .card{margin-top:16px}
+.card h3{margin:0 0 4px;font-size:20px;color:var(--ink)}
+.card p{margin:0;color:var(--sub);font-size:16px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tag{font-size:14px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--tint);color:var(--ink)}
+.tag.ok{background:var(--sea);color:#fff}
+.tag.warn{background:var(--peach);color:#7A3A05}
+.card.dark{background:var(--ink);border-color:var(--ink)}
+.card.dark h3{color:#fff}.card.dark p{color:#CFE3E0}
+.msgs{display:flex;flex-direction:column;gap:12px}
+.msg{padding:14px 18px;border-radius:18px;font-size:17px;max-width:420px}
+.msg.bot{background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.me{background:var(--ink);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.notice{display:flex;gap:12px;padding:16px 18px;border-radius:16px;background:var(--peach);color:#4A2A08;font-size:16px}
+.notice b{color:#7A3A05}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:#A84F08;font-size:14px}
+td.no{color:#8A3B3B;text-decoration:line-through}
+.type{display:flex;flex-direction:column;gap:8px}
+.type p{margin:0}
+</style>
+</head>
+<body>
+<main>
+<p class="eyebrow">모두의올레 콘셉트 보드 · 앱 + 카카오톡 챗봇</p>
+<h1>쉬멍 걸으멍</h1>
+<p class="lead">"쉬면서 걸으면서"라는 제주어예요. 내 몸에 맞는 속도로, 쉬어 가며 끝까지 즐기는 올레를 약속하는 다정한 길벗입니다.</p>
+<div class="keys" aria-label="키워드"><span class="key">안심</span><span class="key">다정함</span><span class="key">함께</span></div>
+
+<section aria-labelledby="c-color">
+<h2 id="c-color">색 4가지</h2>
+<div class="swatches">
+<div class="sw"><div class="chip" style="background:#0E3B43;color:#fff">현무암 밤바다</div><div class="meta"><b>#0E3B43</b>글자, 주요 버튼, 위쪽 바</div></div>
+<div class="sw"><div class="chip" style="background:#1F7A74;color:#fff">올레 바다</div><div class="meta"><b>#1F7A74</b>갈 수 있음, 보조 테두리</div></div>
+<div class="sw"><div class="chip" style="background:#F5A142;color:#0E3B43">감귤</div><div class="meta"><b>#F5A142</b>강조, 말하기, 지금 위치 (위에는 밤바다색 글자)</div></div>
+<div class="sw"><div class="chip" style="background:#F7F5EE;color:#0E3B43;border-bottom:1px solid #D8D3C4">모래</div><div class="meta"><b>#F7F5EE</b>배경</div></div>
+</div>
+</section>
+
+<section aria-labelledby="c-ui">
+<h2 id="c-ui">버튼과 카드</h2>
+<div class="grid2">
+<div class="panel">
+<div class="btns">
+<button class="btn primary">이 일정으로 떠나기</button><p class="label">주요 버튼: 화면마다 하나</p>
+<button class="btn accent">말로 물어보기</button><p class="label">음성 버튼: 감귤색 + 밤바다색 글자</p>
+<button class="btn line">다른 카페 보기</button><p class="label">보조 버튼</p>
+<button class="btn soft">나중에 할게요</button><p class="label">가벼운 선택</p>
+</div>
+</div>
+<div class="panel">
+<div class="card">
+<h3>7코스 외돌개 길</h3>
+<p>바다 옆 평평한 데크길이에요. 약 1.2km, 40분쯤 걸려요.</p>
+<div class="tags"><span class="tag ok">✓ 휠체어로 갈 수 있어요</span><span class="tag">화장실 2곳</span><span class="tag">쉼터 3곳</span></div>
+</div>
+<div class="card">
+<h3>[카페 이름]</h3>
+<p>경사로 입구 · 장애인 화장실 · 넓은 통로</p>
+<div class="tags"><span class="tag">3일 전 확인</span><span class="tag warn">주차 2칸</span></div>
+</div>
+<div class="card dark">
+<h3>쉬어 갈 시간이에요</h3>
+<p>40분 걸었어요. 200m 앞 쉼터에 그늘이 있어요.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="c-voice">
+<h2 id="c-voice">안내 문구 예시</h2>
+<div class="grid2">
+<div class="panel">
+<div class="msgs" aria-label="챗봇 대화 예시">
+<p class="msg bot">혼저옵서예, 어서 오세요. 오늘은 어떻게 다니세요?</p>
+<p class="msg me">휠체어로 다녀요</p>
+<p class="msg bot">좋아요. 휠체어로 갈 수 있는 길만 골라 드릴게요. 천천히 오셔도 괜찮아요.</p>
+<p class="msg bot">3일 전 제보로는 이 카페 화장실을 쓸 수 있어요. 한 번 더 확인할까요?</p>
+</div>
+</div>
+<div class="panel type">
+<div class="notice" role="note"><span aria-hidden="true">!</span><p><b>오후에 바람이 세져요.</b> 해안 구간 대신 숲길로 바꿔 둘까요?</p></div>
+<table>
+<thead><tr><th>하지 않는 말</th><th>대신 하는 말</th></tr></thead>
+<tbody>
+<tr><td class="no">접근 불가 구간입니다</td><td>이 구간은 계단이 있어요. 옆길로 갈까요?</td></tr>
+<tr><td class="no">오류가 발생했습니다</td><td>잠깐 연결이 끊겼어요. 다시 해 볼게요</td></tr>
+<tr><td class="no">장애인 전용 코스</td><td>휠체어로 갈 수 있는 길</td></tr>
+<tr><td class="no">서두르세요</td><td>천천히 오셔도 괜찮아요</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="c-type">
+<h2 id="c-type">글자와 모양</h2>
+<div class="panel type">
+<p style="font-size:32px;font-weight:900;color:#0E3B43">제목 32px 아주 굵게</p>
+<p style="font-size:20px;font-weight:700;color:#0E3B43">카드 제목 20px 굵게</p>
+<p style="font-size:17px">본문 17px 이상: 짧은 문장, 다정한 존댓말</p>
+<p style="font-size:15px;color:#44585A">보조 글 15px: 확인 날짜, 출처</p>
+<p class="label">버튼 높이 52px 이상 · 누르는 곳 48px 이상 · 모서리 16~20px · 글자 대비 4.5:1 이상 · 색만으로 뜻을 전하지 않기</p>
+</div>
+</section>
+</main>
+</body>
+</html>
