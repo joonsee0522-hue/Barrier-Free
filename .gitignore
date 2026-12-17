@@ -1,0 +1,25 @@
+# 비밀 정보 (API 키, 비밀번호 등)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials.json
+
+# Claude 개인 설정
+.claude/settings.local.json
+
+# 운영체제·편집기 파일
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# 개발 도구가 만드는 파일
+node_modules/
+__pycache__/
+*.log
+dist/
+build/
