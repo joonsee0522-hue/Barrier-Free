@@ -248,7 +248,7 @@ select.pick{max-width:560px}
 <div class="pc-grid"><div class="pc-main">
 <p class="mine"><span>내 이동 방식: <b id="mymode">휠체어</b></span><a href="#start">바꾸기</a></p>
 <p style="font-size:18px;font-weight:700;color:var(--ink)">지현님, 오늘은 어디로<br>쉬멍 걸으멍 가 볼까요?</p>
-<nav class="quick" id="quick" aria-label="자주 쓰는 기능"></nav>
+<nav class="quick" id="qmenu" aria-label="자주 쓰는 기능"></nav>
 <a class="resume" id="resume" href="#course" hidden></a>
 <p class="help-line"><span>도움이 필요하면</span> <a href="tel:15664669">관광약자 안내센터 1566-4669</a></p>
 <div class="find" role="search" aria-label="올레 코스 찾기">
@@ -748,7 +748,7 @@ function renderQuick(){
   var modes=JSON.parse(localStorage.getItem('olle-mode')||'null')||['휠체어'];if(!modes.length)modes=['휠체어'];
   var keys=[];modes.forEach(function(m){(QM[m]||[]).forEach(function(k){if(keys.indexOf(k)<0)keys.push(k)})});
   ['toilet','chat','wcmap','story'].forEach(function(k){if(keys.indexOf(k)<0)keys.push(k)});
-  $('#quick').innerHTML=keys.slice(0,4).map(function(k){var q=QT[k];
+  $('#qmenu').innerHTML=keys.slice(0,4).map(function(k){var q=QT[k];
     var attr=q.f?'href="#map" data-setf="'+q.f+'"':q.ask?'href="#chat" data-ask="'+q.ask+'"':'href="'+q.h+'"';
     return '<a class="qt" '+attr+'><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[q.i]+'</svg><b>'+q.b+'</b><small>'+q.s+'</small></a>'}).join('');
   var rc=localStorage.getItem('olle-course'),c=rc&&getC(rc),r=$('#resume');
