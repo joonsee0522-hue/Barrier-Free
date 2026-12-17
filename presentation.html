@@ -351,7 +351,7 @@ figcaption span{display:block;font-size:15px;font-weight:400;color:var(--sub);ma
 <div class="node main">S0 시작<small>나는 이렇게 다녀요: 이동 방식 고르기</small></div>
 <p class="down">↓ 고른 방식이 모든 화면에 반영돼요</p>
 <div class="tabsrow">
-<div class="node">S1 홈<small>추천 일정</small></div>
+<div class="node">S1 홈<small>빠른 메뉴·추천</small></div>
 <div class="node">S2 지도<small>시설 분포</small></div>
 <div class="node">S4 해설<small>4가지 방식</small></div>
 <div class="node">S5 길벗<small>챗봇</small></div>
@@ -395,8 +395,36 @@ figcaption span{display:block;font-size:15px;font-weight:400;color:var(--sub);ma
 <h2>고르면, 추천받고, 지도로 살펴요</h2>
 <div class="phones body">
 <figure><img src="images/screen-start.png" alt="시작 화면. 혼저옵서예! 어떻게 다니세요? 이동 방식 다섯 가지를 고를 수 있어요."><figcaption>S0 시작<span>이동 방식 여러 개 고르기</span></figcaption></figure>
-<figure><img src="images/screen-home.png" alt="홈 화면. 지역이나 코스로 찾기 검색창, 한눈에 보는 올레 지도, 오늘의 추천 10코스 휠체어 구간."><figcaption>S1 홈<span>지역·코스 검색과 오늘의 추천</span></figcaption></figure>
+<figure><img src="images/screen-home.png" alt="홈 화면. 이동 방식에 맞춘 빠른 메뉴 4칸, 지역이나 코스로 찾기 검색창, 한눈에 보는 올레 지도."><figcaption>S1 홈<span>빠른 메뉴·코스 검색·올레 지도</span></figcaption></figure>
 <figure><img src="images/screen-map.png" alt="무장애 지도 화면. 실제 지도 위 제주올레 코스 출발 지점과 휠체어 구간 필터, 코스 목록."><figcaption>S2 무장애 지도<span>올레 29개 코스, 휠체어 구간 필터</span></figcaption></figure>
+</div>
+</section>
+
+<!-- 첫 화면 빠른 메뉴 -->
+<section class="slide" aria-label="첫 화면 빠른 메뉴">
+<p class="eyebrow">앱 첫 화면 · 빠른 메뉴</p>
+<h2>고른 방식대로, 첫 화면이 먼저 맞춰져요</h2>
+<div class="body" style="display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center">
+<div class="phones" style="gap:18px">
+<figure><img src="images/screen-start.png" style="height:420px;border-radius:28px" alt="시작 화면. 혼저옵서예! 어떻게 다니세요? 이동 방식 다섯 가지를 고를 수 있어요."><figcaption>S0 시작<span>이동 방식 고르기</span></figcaption></figure>
+<figure><img src="images/screen-home.png" style="height:420px;border-radius:28px" alt="홈 화면. 인사말 아래 빠른 메뉴 4칸: 가까운 화장실, 휠체어로 갈 수 있는 코스, 휠체어 빌리기, 길벗에게 묻기. 그 아래 도움 전화와 코스 검색."><figcaption>S1 홈<span>빠른 메뉴 4칸</span></figcaption></figure>
+</div>
+<div>
+<table class="tbl" style="font-size:17px">
+<thead><tr><th style="padding:9px 14px;width:118px">이동 방식</th><th style="padding:9px 14px">홈 빠른 메뉴 (앞에서부터)</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px 14px"><b>휠체어</b></td><td style="padding:8px 14px">가까운 화장실 · 휠체어로 갈 수 있는 코스 · 휠체어 빌리기 · 길벗</td></tr>
+<tr><td style="padding:8px 14px"><b>보행보조</b></td><td style="padding:8px 14px">가까운 화장실 · 쉬어 갈 곳 · 쉬운 코스 · 길벗</td></tr>
+<tr><td style="padding:8px 14px"><b>소리로 듣기</b></td><td style="padding:8px 14px">소리로 안내 듣기 · 가까운 화장실 · 이야기 듣기 · 길벗</td></tr>
+<tr><td style="padding:8px 14px"><b>글·수어</b></td><td style="padding:8px 14px">수어·자막 해설 · 가까운 화장실 · 길벗 · 휠체어 코스</td></tr>
+<tr><td style="padding:8px 14px"><b>쉬운 말</b></td><td style="padding:8px 14px">쉬운 코스 · 가까운 화장실 · 길벗 · 이야기 듣기</td></tr>
+</tbody></table>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px">
+<div class="card" style="padding:14px 16px"><h3 style="font-size:19px">누르면 바로</h3><p style="font-size:16px">화장실은 길벗 답으로, 휠체어 빌리기는 지도 대여 필터로</p></div>
+<div class="card" style="padding:14px 16px"><h3 style="font-size:19px">이어서 보기</h3><p style="font-size:16px">마지막에 본 코스를 한 줄로, 한 번에 다시 열기</p></div>
+<div class="card peach" style="padding:14px 16px"><h3 style="font-size:19px">도움 전화</h3><p style="font-size:16px">관광약자 안내센터 1566-4669, 누르면 바로 전화</p></div>
+</div>
+</div>
 </div>
 </section>
 
@@ -432,7 +460,7 @@ figcaption span{display:block;font-size:15px;font-weight:400;color:var(--sub);ma
 <div class="card"><h3>2단 본문</h3><p>왼쪽엔 주요 내용, 오른쪽엔 알림과 버튼. 홈에 "오늘 일정 한눈에" 카드를 더했어요.</p></div>
 <div class="card peach"><h3>한 파일, 두 화면</h3><p>창이 1024px 이상이면 PC 화면, 좁으면 휴대폰 화면 그대로예요.</p></div>
 </div>
-<div class="browser"><div class="bar"><i></i><i></i><i></i><span>index.html · 1440 × 900</span></div><img src="images/pc-app-home.jpg" alt="앱 PC 버전 홈. 왼쪽 짙은 메뉴, 가운데 코스 검색과 한눈에 보는 올레 지도, 오른쪽 바람 알림과 화장실, 다음 이야기 지점 카드."></div>
+<div class="browser"><div class="bar"><i></i><i></i><i></i><span>index.html · 1440 × 900</span></div><img src="images/pc-app-home.jpg" alt="앱 PC 버전 홈. 왼쪽 짙은 메뉴, 가운데 빠른 메뉴 4칸과 코스 검색, 한눈에 보는 올레 지도, 오른쪽 바람 알림과 화장실, 다음 이야기 지점 카드."></div>
 </div>
 </section>
 
