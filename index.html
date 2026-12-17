@@ -75,7 +75,7 @@ nav.tabbar svg{width:24px;height:24px}
 .ic{width:24px;height:24px;flex:none}
 .opt .ic{color:var(--sea)}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,h1:focus-visible{outline:4px solid var(--tang);outline-offset:2px}
-.legend{display:flex;gap:12px;align-items:center;font-size:14px;color:var(--sub);margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:14px;color:var(--sub);margin-top:8px}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:4px;vertical-align:-2px}
 .maptag{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.9);border-radius:8px;padding:2px 8px;font-size:13px;color:var(--sub)}
 .intro{display:none}
@@ -117,6 +117,17 @@ select.pick{width:100%;height:48px;border-radius:14px;border:2px solid var(--lin
 .leaflet-popup-content a.pop{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--ink)}
 .map-off{padding:16px;font-size:15px;color:var(--sub);line-height:1.6}
 .toast{z-index:2000}
+.olr{display:flex;align-items:center;justify-content:center;height:24px;padding:0 6px;border-radius:5px;background:#FBE3C4;border:2px solid #A84F08;color:#7A3A06;font:700 12px 'Noto Sans KR',sans-serif;white-space:nowrap;box-shadow:0 2px 6px rgba(14,59,67,.3)}
+.olr::before{content:'♿';margin-right:2px}
+.olr.water{background:#D6ECF5;border-color:#1F5F7A;color:#123F52}
+.olr.off{opacity:.3}
+.rbox{margin-top:14px}
+.rhead{font-size:19px;color:var(--ink);margin-bottom:2px}
+.rcard{margin-top:10px}
+.rcard .rno{flex:none;display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;background:#FBE3C4;color:#7A3A06;font-weight:900;font-size:14px}
+.rcard.water .rno{background:#D6ECF5;color:#123F52}
+.rinfo{font-size:16px;line-height:1.6;margin-top:8px;color:#14302F}
+.rtel{margin-top:10px}
 .hmap{padding-bottom:14px}
 .hmap-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .hmap-head a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--sea);font-size:16px}
@@ -224,7 +235,7 @@ select.pick{max-width:560px}
 <label class="ql" for="hq">지역이나 코스로 찾기</label>
 <input class="search-in" id="hq" type="search" placeholder="예: 성산, 우도, 7코스, 휠체어" autocomplete="off" aria-describedby="hq-help">
 <p class="sub" id="hq-help" style="font-size:14px;margin-top:6px">입력하면 바로 코스 소개가 나와요.</p>
-<div class="qhint" id="hq-hint"><button type="button" class="chip">성산</button><button type="button" class="chip">우도</button><button type="button" class="chip">서귀포</button><button type="button" class="chip">7코스</button><button type="button" class="chip">휠체어 구간</button></div>
+<div class="qhint" id="hq-hint"><button type="button" class="chip">성산</button><button type="button" class="chip">우도</button><button type="button" class="chip">서귀포</button><button type="button" class="chip">7코스</button><button type="button" class="chip">휠체어 구간</button><button type="button" class="chip">휠체어 대여</button></div>
 <p class="count" id="hq-status" role="status"></p>
 <div id="hq-res"></div>
 </div>
@@ -232,7 +243,7 @@ select.pick{max-width:560px}
 <div class="hmap-head"><h2>한눈에 보는 올레 지도</h2><a href="#map">크게 보기 ›</a></div>
 <div class="map" id="homemap" aria-hidden="true"></div>
 <p class="legend"><span><i style="background:#1F7A74;border-radius:7px"></i>휠체어 구간 있음</span><span><i style="background:#fff;border:3px solid #F5A142;border-radius:7px"></i>오늘 코스</span></p>
-<div class="row hmap-btns"><a class="btn line" href="#map" data-setf="wc">휠체어 구간 4곳 보기</a><a class="btn line" href="#map" data-setv="list">코스 목록 보기</a></div>
+<div class="row hmap-btns"><a class="btn line" href="#map" data-setf="wc">휠체어 구간 4곳</a><a class="btn line" href="#map" data-setf="rent">휠체어 대여</a><a class="btn line" href="#map" data-setv="list">코스 목록</a></div>
 </div>
 <div class="card dark">
 <p class="sub" style="color:var(--tang);font-weight:700">오늘의 추천</p>
@@ -277,13 +288,13 @@ select.pick{max-width:560px}
 <label class="sr" for="mq">지역이나 코스 찾기</label>
 <input class="search-in" id="mq" type="search" placeholder="지역이나 코스 찾기 (예: 한림, 10코스)" autocomplete="off" style="margin-top:0;border-color:var(--line)">
 <div class="chips" id="filters" role="group" aria-label="코스 고르기 조건">
-<button class="chip" data-f="all" aria-pressed="true">전체</button><button class="chip" data-f="wc" aria-pressed="false">휠체어 구간 있음</button><button class="chip" data-f="easy" aria-pressed="false">쉬운 코스</button><button class="chip" data-f="island" aria-pressed="false">섬 코스</button>
+<button class="chip" data-f="all" aria-pressed="true">전체</button><button class="chip" data-f="wc" aria-pressed="false">휠체어 구간 있음</button><button class="chip" data-f="easy" aria-pressed="false">쉬운 코스</button><button class="chip" data-f="island" aria-pressed="false">섬 코스</button><button class="chip" data-f="rent" aria-pressed="false">휠체어 대여</button>
 </div>
 <p class="count" id="m-count" role="status"></p>
 <div class="mwrap">
 <div id="m-mapv">
 <div class="map" id="olmap" aria-label="제주올레 코스 출발 지점 지도. 같은 코스를 목록으로 보기에서 고를 수 있어요."></div>
-<p class="legend"><span><i style="background:#1F7A74;border-radius:7px"></i>휠체어 구간 있음</span><span><i style="background:#fff;border:2px solid #0E3B43;border-radius:7px"></i>확인 전</span><span><i style="background:#fff;border:3px solid #F5A142;border-radius:7px"></i>오늘 코스</span></p>
+<p class="legend"><span><i style="background:#1F7A74;border-radius:7px"></i>휠체어 구간 있음</span><span><i style="background:#fff;border:2px solid #0E3B43;border-radius:7px"></i>확인 전</span><span><i style="background:#fff;border:3px solid #F5A142;border-radius:7px"></i>오늘 코스</span><span><i style="background:#FBE3C4;border:2px solid #A84F08;border-radius:3px"></i>휠체어 대여 (대여 필터에서)</span></p>
 <p class="sub" style="font-size:14px;margin-top:6px">번호는 각 코스의 출발 지점(대략 위치)이에요. 번호를 누르면 코스 소개가 열려요.</p>
 </div>
 <div id="m-list"></div>
@@ -302,6 +313,7 @@ select.pick{max-width:560px}
 <div class="card"><h2>이 코스에서 만나는 곳</h2><ol class="steps" id="c-sights"></ol></div>
 </div><div class="pc-side">
 <div class="card" id="c-wc"></div>
+<section class="rbox" aria-labelledby="t-rent"><h2 id="t-rent" class="rhead">휠체어 빌리는 곳</h2><div id="c-rent"></div></section>
 <p class="src">거리·시간·걷기 난이도는 공개된 코스 안내 자료(2023) 기준이에요. 걷기 전에 제주올레 공식 안내에서 다시 확인해 주세요.</p>
 <a class="btn primary" href="#map" style="margin-top:12px">지도에서 다른 코스 보기</a>
 <button class="btn line" style="margin-top:8px" id="c-ask">길벗에게 이 코스 묻기</button>
@@ -520,6 +532,8 @@ function renderCourse(){
   var w=$('#c-wc');
   if(c.wc){w.className='card wc';w.innerHTML='<h2>휠체어 구간</h2><p style="font-size:17px;font-weight:700;color:var(--ink);line-height:1.5">'+c.wc.w+'</p><p class="sub" style="margin-top:6px">'+c.wc.n+'</p><p class="src">출처: '+c.wc.src+'. 가기 전에 현장 상황을 한 번 더 확인해 주세요.</p>'}
   else{w.className='card';w.innerHTML='<h2>무장애 정보</h2><p class="sub">이 코스는 아직 휠체어로 갈 수 있는 구간을 확인하지 못했어요. 현장 조사와 장애인 단체 검증 뒤에 알려 드릴게요.</p><a class="btn line" href="#map" data-setf="wc" style="margin-top:10px">휠체어 구간 있는 코스 보기</a>'}
+  var nr=nearR(c).sort(function(a,b){return (a.r.k==='water')-(b.r.k==='water')||a.km-b.km});
+  $('#c-rent').innerHTML=(nr.length&&nr[0].km>10?'<p class="sub" style="margin-top:6px">'+(c.isl?'섬 안의 휠체어 대여처는 아직 확인하지 못했어요. 배를 타기 전에 빌려 가세요. ':'코스 출발 지점 가까이(10km 안)에는 확인된 대여처가 없어요. ')+'가장 가까운 곳과 전화 예약을 알려 드려요.</p>':'')+nr.map(function(x){return rcard(x.r,x.km)}).join('')+rcall();
   $('#today-name').textContent=cname(c)+' · '+croute(c);
   $('#today-steps').innerHTML=c.s.map(function(x,i){return '<li><b>'+(i+1)+'</b>'+esc(x)+'</li>'}).join('');
 }
@@ -533,9 +547,36 @@ var GEO={'1':[33.4797,126.9050],'1-1':[33.4930,126.9455],'2':[33.4502,126.9221],
 '12':[33.2890,126.2150],'13':[33.3250,126.1670],'14':[33.3360,126.2680],'14-1':[33.3360,126.2680],'15-A':[33.4130,126.2610],
 '15-B':[33.4130,126.2610],'16':[33.4680,126.3360],'17':[33.4550,126.4300],'18':[33.5130,126.5220],'18-1':[33.9620,126.2990],
 '18-2':[33.9450,126.3250],'19':[33.5370,126.6370],'20':[33.5580,126.7540],'21':[33.5230,126.8620]};
-var mf='all', lmap=null, marks={}, ISLAND=[[33.17,126.14],[33.57,126.98]];
+// 휠체어 빌리는 곳 (공개 자료 기준, 위치는 대략)
+var R=[
+{id:'r-air',n:'제주공항 종합관광안내센터',k:'land',area:'제주시 공항',g:[33.5066,126.4929],tel:'064-742-8866',h:'매일 07:00~22:00',who:'관광객 누구나',how:'예약 없이 선착순, 신분증 필요',fee:'무료',src:'소금뉴스 대여처 정리 (작성일 없음)'},
+{id:'r-info',n:'제주종합관광정보센터',k:'land',area:'제주시 연동',g:[33.4893,126.4893],tel:'064-740-6000',h:'매일 09:00~18:00',who:'누구나',how:'예약 없이 선착순, 신분증 필요',fee:'무료',src:'소금뉴스 대여처 정리 (작성일 없음)'},
+{id:'r-sgp',n:'서귀포시 장애인보조기기 대여센터',k:'land',area:'서귀포 시내',g:[33.2455,126.5640],tel:'064-762-1703',h:'평일 09:00~18:00, 토 09:00~12:00',who:'등록 장애인, 만 65세 이상',how:'예약 없이 선착순',fee:'무료',src:'소금뉴스 대여처 정리 (작성일 없음)'},
+{id:'r-ss',n:'성산일출봉 관리사무소',k:'land',area:'서귀포시 성산읍',g:[33.4600,126.9360],tel:'064-783-0959',h:'관리사무소 운영 시간',who:'방문객',how:'관리사무소에 문의 (1대)',fee:'문의',src:'한국관광공사 열린관광 정보'},
+{id:'r-srn',n:'사려니숲길',k:'land',area:'제주시 조천읍',g:[33.4440,126.6340],tel:'',h:'숲길 운영 시간',who:'방문객',how:'현장 문의 (5대)',fee:'문의',src:'이지제주 (2025년 6월 조사)'},
+{id:'r-iho',n:'이호테우해수욕장 수상휠체어',k:'water',area:'제주시 이호동',g:[33.4977,126.4530],tel:'',h:'해수욕장 여는 여름철 (2026년 시범 운영)',who:'장애인, 고령자 등 누구나',how:'종합상황실에서 대여 신청서 작성 (2대)',fee:'무료',src:'경향신문·제주일보 (2026년 7월)'},
+{id:'r-ps',n:'표선해수욕장 수상휠체어',k:'water',area:'서귀포시 표선면',g:[33.3255,126.8360],tel:'',h:'해수욕장 여는 여름철',who:'장애인, 고령자 등',how:'현장 문의',fee:'무료',src:'경향신문 (2026년 7월)'}
+];
+var RCALL={n:'제주관광약자접근성안내센터',tel:'1566-4669',h:'평일 09:00~18:00',how:'장애인·노약자 휠체어 대여, 전화로 예약'};
+function dkm(a,b){var r=Math.PI/180,x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])/2*r),y=(b[0]-a[0])*r;return Math.sqrt(x*x+y*y)*6371}
+function rcard(r,km){
+  return '<div class="card rcard'+(r.k==='water'?' water':'')+'"><div class="chead"><span class="rno" aria-hidden="true">'+(r.k==='water'?'수상':'대여')+'</span><div><h2>'+r.n+'</h2><p class="sub" style="font-size:15px;margin-top:2px">'+r.area+(km!=null?' · 코스 출발 지점에서 약 '+(km<1?'1km 안':Math.round(km)+'km'):'')+'</p></div></div>'+
+    '<p class="rinfo"><b>'+(r.k==='water'?'바다용 수상휠체어':'일반 휠체어')+' · '+r.fee+'</b><br>'+r.who+' · '+r.how+'<br>'+r.h+'</p>'+
+    (r.tel?'<a class="btn line rtel" href="tel:'+r.tel.replace(/-/g,'')+'">전화 '+r.tel+'</a>':'')+
+    '<p class="src">출처: '+r.src+'. 빌리러 가기 전에 꼭 전화로 확인해 주세요.</p></div>';
+}
+function rcall(){return '<div class="card rcard"><div class="chead"><span class="rno" aria-hidden="true">예약</span><div><h2>'+RCALL.n+'</h2><p class="sub" style="font-size:15px;margin-top:2px">어느 코스든 · '+RCALL.h+'</p></div></div><p class="rinfo">'+RCALL.how+'</p><a class="btn line rtel" href="tel:15664669">전화 '+RCALL.tel+'</a><p class="src">출처: 이지제주(제주관광약자접근성안내센터) 누리집. 주소는 자료마다 달라 전화로 확인해 주세요.</p></div>'}
+function nearR(c){
+  var g=GEO[c.id];if(!g)return [];
+  return R.map(function(r){return {r:r,km:dkm(g,r.g)}}).sort(function(a,b){return a.km-b.km}).filter(function(x,i){return i<2||(x.r.k==='water'&&x.km<15)}).slice(0,3);
+}
+function isRentQ(q){return /대여|빌리|빌려|빌릴|렌탈|렌트|수상휠체어|수상/.test(norm(q))}
+function findR(q){var n=norm(q).replace(/휠체어|대여|빌리기|빌리는곳|빌려|빌릴|빌리|렌탈|렌트|곳|어디/g,'');if(!n)return R.slice();return R.filter(function(r){return norm(r.n+r.area+(r.k==='water'?'수상바다해수욕장':'')).indexOf(n)>=0})}
+
+var mf='all', lmap=null, marks={}, rmarks={}, ISLAND=[[33.17,126.14],[33.57,126.98]];
 function mapList(){
   var hit=findC($('#mq').value);
+  if(mf==='rent')return [];
   return C.filter(function(c){return (mf==='all')||(mf==='wc'&&c.wc)||(mf==='easy'&&c.lv==='하')||(mf==='island'&&c.isl)}).filter(function(c){return !hit||hit.indexOf(c)>=0});
 }
 function initMap(){
@@ -552,6 +593,8 @@ function initMap(){
     m.bindPopup(gr.cs.map(function(c){return '<b>'+cname(c)+'</b><br>'+esc(croute(c))+'<br>약 '+c.km+'km · '+c.t+'<br>'+(c.wc?'✓ 휠체어 구간 있음':'무장애 정보 확인 전')+'<br><a class="pop" href="#course-'+c.id+'">'+cname(c)+' 자세히 보기 ›</a>'}).join('<hr style="border:none;border-top:1px solid #D8D3C4;margin:6px 0">'));
     m.addTo(lmap);marks[k]={m:m,cs:gr.cs};
   });
+  rmarks={};
+  R.forEach(function(r){var m=L.marker(r.g,{keyboard:false,title:r.n,icon:L.divIcon({className:'',html:'<span class="olr'+(r.k==='water'?' water':'')+'">'+(r.k==='water'?'수상':'대여')+'</span>',iconSize:null,iconAnchor:[18,12]})});m.bindPopup('<b>'+r.n+'</b><br>'+(r.k==='water'?'바다용 수상휠체어':'일반 휠체어')+' · '+r.fee+'<br>'+r.how+'<br>'+r.h+(r.tel?'<br><a class="pop" href="tel:'+r.tel.replace(/-/g,'')+'">전화 '+r.tel+'</a>':''));m.addTo(lmap);rmarks[r.id]=m});
 }
 function paintMarks(list,fit){
   if(!lmap)return;
@@ -563,6 +606,8 @@ function paintMarks(list,fit){
     mk.m.setZIndexOffset(on?1000:0);
     if(on)pts.push(mk.m.getLatLng());
   });
+  var rl=(mf==='rent')?findR($('#mq').value):null;
+  R.forEach(function(r){var m=rmarks[r.id];if(!m)return;var on=!rl||rl.indexOf(r)>=0;var el=m.getElement();if(el){el.style.display=rl?'':'none';el.querySelector('.olr').className='olr'+(r.k==='water'?' water':'')+(on?'':' off')}m.setZIndexOffset(rl&&on?2000:500);if(rl&&on)pts.push(m.getLatLng())});
   if(fit){
     var all=(mf==='all'&&!norm($('#mq').value));
     if(all||!pts.length)lmap.fitBounds(ISLAND);
@@ -570,6 +615,7 @@ function paintMarks(list,fit){
     else lmap.fitBounds(pts,{padding:[30,30],maxZoom:13});
   }
 }function renderMap(fit){
+  if(mf==='rent'){var rl=findR($('#mq').value);$('#m-count').textContent='휠체어 빌리는 곳 '+R.length+'곳 중 '+rl.length+'곳 · 가기 전에 전화로 확인해 주세요';$('#m-list').innerHTML=rl.map(function(r){return rcard(r,null)}).join('')+rcall();paintMarks([],fit!==false);return}
   var list=mapList();
   $('#m-count').textContent='제주올레 코스 '+C.length+'개 중 '+list.length+'개'+(list.length?'':' · 조건을 바꿔 보세요');
   $('#m-list').innerHTML=list.map(function(c){return ccard(c,false)}).join('');
@@ -598,6 +644,7 @@ function openHome(){
     m.on('click',function(){location.hash='#course-'+gr.cs[0].id});
     m.addTo(hmap);hmap._olm.push({m:m,cs:gr.cs});
   });
+
   setTimeout(function(){hmap.invalidateSize();hmap.fitBounds(HOMEB,{padding:[10,30]});paintHome()},0);
 }
 function paintHome(){
@@ -614,7 +661,9 @@ $('#mq').addEventListener('input',function(){renderMap()});
 document.addEventListener('click',function(ev){var a=ev.target.closest('[data-setf]');if(a){$('#mq').value='';setView('map');setFilter(a.dataset.setf)}var v=ev.target.closest('[data-setv]');if(v){$('#mq').value='';setFilter('all');setView(v.dataset.setv)}});
 // 홈: 지역·코스 검색
 function renderFind(){
-  var q=$('#hq').value, r=findC(q);
+  var q=$('#hq').value;
+  if(isRentQ(q)){var rr=findR(q);$('#hq-hint').hidden=true;$('#hq-status').textContent='휠체어 빌리는 곳 '+rr.length+'곳'+(rr.length?'':' · 지역 이름 없이 ‘휠체어 대여’로 찾아보세요');$('#hq-res').innerHTML=rr.map(function(x){return rcard(x,null)}).join('')+rcall();return}
+  var r=findC(q);
   if(r===null){$('#hq-status').textContent='';$('#hq-res').innerHTML='';$('#hq-hint').hidden=false;return}
   $('#hq-hint').hidden=r.length>0;
   var wcN=r.filter(function(c){return c.wc}).length;
@@ -665,6 +714,7 @@ $('#go').addEventListener('click',function(){var m=modeText();localStorage.setIt
 var answers={'근처 화장실':'350m 앞에 장애인 화장실이 있어요. 지금 열려 있고, 입구에 경사로가 있어요.','쉬어 갈 곳':'200m 앞 쉼터에 그늘 벤치가 있어요. 휠체어 자리도 넉넉해요.','이야기 듣기':'외돌개 이야기를 들려 드릴게요. 해설 탭에서 수어와 자막으로도 볼 수 있어요.','일정 다시 짜기':'바람이 세지기 전에 해안 구간을 먼저 걷도록 바꿔 볼게요.'};
 function say(cls,t){var p=document.createElement('p');p.className='msg '+cls;p.textContent=t;$('#log').appendChild(p);var s=$('#chat');s.scrollTop=s.scrollHeight}
 function courseAnswer(t){
+  if(isRentQ(t)){var m0=t.match(/(\d+(?:-\d|-?[AaBb])?)\s*코스/),c0=m0&&findC(m0[1]);c0=c0&&c0[0]||getC(cur);var nr=nearR(c0);return cname(c0)+' 근처에서 휠체어를 빌릴 수 있는 곳이에요. '+nr.map(function(x){return x.r.n+'(약 '+Math.max(1,Math.round(x.km))+'km, '+x.r.fee+(x.r.tel?', '+x.r.tel:'')+')'}).join(', ')+'. 어디서든 '+RCALL.n+'('+RCALL.tel+')에 전화로 예약할 수 있어요. 가기 전에 꼭 전화로 확인해 주세요.'}
   var m=t.match(/(\d+(?:-\d|-?[AaBb])?)\s*코스/);if(!m)return null;
   var r=findC(m[1]);if(!r||!r.length)return null;var c=r[0];
   return cname(c)+'는 '+croute(c)+', 약 '+c.km+'km('+c.t+')예요. '+(c.wc?'휠체어 구간이 있어요: '+c.wc.w+'. '+c.wc.n:'휠체어로 갈 수 있는 구간은 아직 확인하지 못했어요. 휠체어 구간이 있는 1·10·12·14코스를 먼저 추천해요.');
