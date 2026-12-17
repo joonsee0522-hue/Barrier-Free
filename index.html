@@ -152,6 +152,48 @@ select.pick{width:100%;height:48px;border-radius:14px;border:2px solid var(--lin
 .hmap .legend{margin-top:8px;flex-wrap:wrap}
 .hmap-btns{margin-top:10px}
 .hmap-btns .btn{flex:1;font-size:15px;padding:0 6px;white-space:nowrap}
+/* 올레길 추천: 취향 고르기 · 고르는 중 · 결과 · 맞는 곳 없음 */
+.recbanner{display:flex;align-items:center;gap:12px;min-height:64px;margin-top:10px;padding:12px 16px;border-radius:16px;background:var(--peach);color:#4A2A08;text-decoration:none;font-size:16px;line-height:1.45}
+.recbanner b{display:block;font-size:17px;color:var(--ink)}
+.recbanner .ic{width:32px;height:32px;color:#A84F08}
+.recbanner .go{margin-left:auto;font-weight:900;color:var(--ink);font-size:20px}
+fieldset.pq{border:none;margin:18px 0 0;padding:0}
+fieldset.pq legend{padding:0;font-size:17px;font-weight:700;color:var(--ink)}
+fieldset.pq .chips{margin-top:8px}
+.pick-note{font-size:14px;color:var(--sub);margin-top:6px;line-height:1.5}
+.rload{text-align:center;padding:36px 8px 24px}
+.rload svg{width:240px;max-width:100%;height:auto}
+.rload .rpath{stroke-dasharray:420;stroke-dashoffset:420;animation:rdraw 1.8s ease-in-out infinite}
+@keyframes rdraw{to{stroke-dashoffset:0}}
+.rload h2{margin-top:14px;font-size:20px}
+.rload p{margin-top:6px;min-height:26px}
+@media (prefers-reduced-motion:reduce){.rload .rpath{animation:none;stroke-dashoffset:0}}
+.rsum{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.rcards{display:grid;gap:14px;margin-top:12px}
+.rc{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.rc.wc{border-color:var(--sea);box-shadow:inset 0 0 0 1px var(--sea)}
+.rimg{position:relative;aspect-ratio:16/10;background:linear-gradient(160deg,#CFE3E0 0%,#1F7A74 70%,#0E3B43 100%)}
+.rimg img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}.rimg img.ok{opacity:1}
+.rimg .rank{position:absolute;left:12px;top:12px;background:var(--ink);color:#fff;font-weight:900;font-size:14px;border-radius:999px;padding:4px 12px}
+.rimg .noimg{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-between;padding:12px 14px;color:#fff}
+.rimg .noimg b{font-size:44px;font-weight:900;line-height:1}
+.rimg .noimg small{font-size:13px;color:#E3EEEC}
+.rbody{padding:14px 16px 16px}
+.rbody h2{margin:0;font-size:20px}
+.rbody .route{font-size:15px;color:var(--sub);margin-top:2px}
+.rwhy{margin-top:10px;font-size:16px;line-height:1.6;color:#14302F}
+.rwhy b{color:#A84F08}
+.rstat{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 0;padding:0}
+.rstat div{background:var(--sand);border-radius:12px;padding:8px 10px}
+.rstat dt{font-size:13px;color:var(--sub)}
+.rstat dd{margin:2px 0 0;font-size:16px;font-weight:900;color:var(--ink)}
+.rbody .btn{margin-top:12px;min-height:48px}
+.ractions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.rempty{text-align:center;padding:16px 4px 8px}
+.rempty svg{width:200px;height:auto}
+.rempty h2{margin-top:10px}
+.rempty .btn{margin-top:8px}
+.rfix{text-align:left;margin-top:14px}
 /* PC 버전: 1024px 이상에서는 휴대폰 틀 대신 왼쪽 메뉴 + 넓은 본문 */
 @media (min-width:1024px){
 body{display:block;min-height:0;background:var(--sand)}
@@ -197,6 +239,11 @@ select.pick{max-width:560px}
 .seg{max-width:420px}
 #homemap{height:320px}
 .quick{grid-template-columns:repeat(4,1fr)}
+#pick.on{padding-left:max(48px,calc((100% - 760px)/2));padding-right:max(48px,calc((100% - 760px)/2))}
+.rcards{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ractions{grid-template-columns:repeat(3,minmax(0,220px))}
+#rec-copy{grid-column:auto!important}
+.rempty{max-width:560px;margin:0 auto}
 }
 </style>
 </head>
@@ -250,6 +297,7 @@ select.pick{max-width:560px}
 <p style="font-size:18px;font-weight:700;color:var(--ink)">지현님, 오늘은 어디로<br>쉬멍 걸으멍 가 볼까요?</p>
 <nav class="quick" id="qmenu" aria-label="자주 쓰는 기능"></nav>
 <a class="resume" id="resume" href="#course" hidden></a>
+<a class="recbanner" href="#pick"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c3-1 4-5 8-6s6-5 8-8"/><circle cx="12" cy="13" r="2" fill="currentColor"/><path d="M4 5h5M4 9h3"/></svg><span><b>나에게 맞는 올레길 추천</b>취향을 고르면 3곳을 골라 드려요</span><span class="go" aria-hidden="true">›</span></a>
 <p class="help-line"><span>도움이 필요하면</span> <a href="tel:15664669">관광약자 안내센터 1566-4669</a></p>
 <div class="find" role="search" aria-label="올레 코스 찾기">
 <label class="ql" for="hq">지역이나 코스로 찾기</label>
@@ -338,6 +386,55 @@ select.pick{max-width:560px}
 </div></div>
 </section>
 
+<!-- S3-1 올레길 추천: 취향 고르기 -->
+<section class="screen" id="pick" aria-labelledby="t-pick">
+<header class="top"><a class="back" href="#home" aria-label="홈으로 돌아가기"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1 id="t-pick" tabindex="-1">어떤 올레길이 좋으세요?</h1></header>
+<p class="sub">골라 주시면 제주올레 29개 코스 가운데 3곳을 골라 드릴게요. 안 골라도 괜찮아요.</p>
+<fieldset class="pq"><legend>무엇을 보며 걷고 싶어요?</legend><div class="chips" data-q="theme"><button type="button" class="chip" data-v="">상관없어요</button><button type="button" class="chip" data-v="sea">바다</button><button type="button" class="chip" data-v="forest">숲·오름</button><button type="button" class="chip" data-v="village">마을·이야기</button><button type="button" class="chip" data-v="island">배 타고 가는 섬</button></div></fieldset>
+<fieldset class="pq"><legend>얼마나 걸을까요?</legend><div class="chips" data-q="time"><button type="button" class="chip" data-v="">상관없어요</button><button type="button" class="chip" data-v="short">짧게 (4시간 안쪽)</button><button type="button" class="chip" data-v="half">반나절 (4~5시간)</button><button type="button" class="chip" data-v="long">하루 (5시간 넘게)</button></div><p class="pick-note">코스 전체를 걷는 시간이에요. 휠체어 구간만 걸으면 훨씬 짧아요.</p></fieldset>
+<fieldset class="pq"><legend>길은 어땠으면 좋겠어요?</legend><div class="chips" data-q="cond"><button type="button" class="chip" data-v="">상관없어요</button><button type="button" class="chip" data-v="wc">휠체어 구간이 있는 길</button><button type="button" class="chip" data-v="easy">걷기 쉬운 길</button></div></fieldset>
+<fieldset class="pq"><legend>제주 어느 쪽이 좋아요?</legend><div class="chips" data-q="region"><button type="button" class="chip" data-v="">어디든</button><button type="button" class="chip" data-v="east">동쪽 (성산·구좌)</button><button type="button" class="chip" data-v="south">남쪽 (서귀포·중문)</button><button type="button" class="chip" data-v="west">서쪽 (한림·대정)</button><button type="button" class="chip" data-v="north">북쪽 (제주시·애월)</button></div></fieldset>
+<button type="button" class="btn primary" id="pick-go" style="margin-top:22px">올레길 3곳 추천받기</button>
+<p class="sub" style="text-align:center;margin-top:8px;font-size:15px">고른 내용은 이 기기에만 저장돼요.</p>
+</section>
+
+<!-- S3-2 올레길 추천 결과 -->
+<section class="screen" id="rec" aria-labelledby="t-rec">
+<header class="top"><a class="back" href="#pick" aria-label="입력 바꾸기로 돌아가기"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1 id="t-rec" tabindex="-1">추천 올레길</h1></header>
+<p class="sr" id="rec-live" role="status" aria-live="polite"></p>
+<div class="rload" id="rec-load" hidden>
+<svg viewBox="0 0 240 150" aria-hidden="true">
+<rect x="0" y="0" width="240" height="150" rx="20" fill="#E3EEEC"/>
+<path d="M0 104 Q60 92 120 102 T240 98 V150 H0z" fill="#1F7A74" opacity=".35"/>
+<path d="M150 70 Q178 34 206 70z" fill="#1F7A74" opacity=".6"/>
+<circle cx="56" cy="38" r="14" fill="#F5A142" opacity=".85"/>
+<path class="rpath" id="rp" d="M14 132 C60 132 58 96 104 100 S150 128 176 108 S214 74 228 70" fill="none" stroke="#0E3B43" stroke-width="5" stroke-linecap="round"/>
+<path d="M14 132 C60 132 58 96 104 100 S150 128 176 108 S214 74 228 70" fill="none" stroke="#F7F5EE" stroke-width="1.6" stroke-dasharray="6 7"/>
+<circle r="7" fill="#F5A142" stroke="#0E3B43" stroke-width="2"><animateMotion id="rdot" dur="1.8s" repeatCount="indefinite" path="M14 132 C60 132 58 96 104 100 S150 128 176 108 S214 74 228 70"/></circle>
+</svg>
+<h2>쉬멍 걸으멍, 길을 고르는 중이에요</h2>
+<p class="sub" id="rec-msg">고른 취향을 살펴보고 있어요</p>
+</div>
+<div id="rec-out" hidden>
+<p class="sub">이렇게 골랐어요</p>
+<div class="rsum" id="rec-sum"></div>
+<p class="count" id="rec-count"></p>
+<div class="rcards" id="rec-list"></div>
+<div class="ractions"><button type="button" class="btn primary" id="rec-again">다시 받기</button><a class="btn line" href="#pick">입력 바꾸기</a><button type="button" class="btn accent" id="rec-copy" style="grid-column:1/-1">결과 복사하기</button></div>
+<div id="rec-copybox" hidden style="margin-top:12px"><label for="rec-copyta" style="display:block;font-size:15px;font-weight:700;color:var(--ink)">친구에게 보낼 글 (길게 눌러 복사)</label><textarea id="rec-copyta" readonly style="width:100%;height:180px;margin-top:6px;border-radius:14px;border:2px solid var(--line);padding:12px;font:15px/1.6 'Noto Sans KR',sans-serif;color:#14302F"></textarea></div>
+<p class="src">걷는 시간·거리·난이도는 공개 코스 안내 자료(2023) 기준이에요. 휠체어 구간은 보도·이지제주 자료라 가기 전에 한 번 더 확인해 주세요.</p>
+</div>
+<div class="rempty" id="rec-empty" hidden>
+<svg viewBox="0 0 200 130" aria-hidden="true"><rect width="200" height="130" rx="20" fill="#E3EEEC"/><path d="M0 92 Q50 80 100 90 T200 86 V130 H0z" fill="#1F7A74" opacity=".35"/><path d="M20 118 C60 118 70 96 100 98" fill="none" stroke="#0E3B43" stroke-width="5" stroke-linecap="round"/><path d="M100 98 C120 99 132 92 150 90" fill="none" stroke="#0E3B43" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 9"/><rect x="112" y="66" width="34" height="5" rx="2" fill="#A84F08"/><path d="M116 71v12M142 71v12M112 62h34" stroke="#A84F08" stroke-width="4" stroke-linecap="round"/><circle cx="160" cy="36" r="12" fill="#F5A142" opacity=".85"/></svg>
+<h2 id="rec-empty-h" tabindex="-1">조건에 꼭 맞는 올레길을 찾지 못했어요</h2>
+<p class="sub" id="rec-empty-why"></p>
+<div class="rfix" id="rec-fix"></div>
+<a class="btn primary" href="#pick" style="margin-top:14px">입력 바꾸기</a>
+<a class="btn line" href="#map" data-setf="wc">휠체어 구간 있는 코스 4곳 보기</a>
+<p class="sub" style="margin-top:12px;font-size:15px">길벗에게 물어봐도 좋아요. <a href="#chat" style="color:var(--ink);font-weight:700;display:inline-flex;align-items:center;min-height:44px">올레 길벗에게 묻기 ›</a></p>
+</div>
+</section>
+
 <!-- S4 해설 -->
 <section class="screen" id="story" aria-labelledby="t-story">
 <header class="top"><h1 id="t-story" tabindex="-1">외돌개 이야기</h1><a class="say" href="#voice">소리로</a></header>
@@ -417,7 +514,7 @@ select.pick{max-width:560px}
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
-var parentOf={course:'home'};
+var parentOf={course:'home',pick:'home',rec:'home'};
 function $(s){return document.querySelector(s)}
 // 제주올레 코스 (거리·시간·난이도: 공개 코스 안내 자료 2023 기준 / 휠체어 구간: 보도·이지제주 자료)
 var C=[
@@ -700,6 +797,8 @@ function show(){
   if(id==='map')openMap();
   if(id==='home'){openHome();if(window.QT)renderQuick()}
   if(id==='course')$('#course .back').setAttribute('href','#'+(lastId&&lastId!=='course'?lastId:'home'));
+  if(id==='pick'&&window.pref)paintPick();
+  if(id==='rec'&&window.pref)startRec(false);
   if(id)lastId=id;
   if(!id) id=localStorage.getItem('olle-mode')?'home':'start';
   if(!document.getElementById(id)) id='home';
@@ -769,6 +868,121 @@ $('#c-ask').addEventListener('click',function(){var c=getC(cur);location.hash='#
 document.querySelectorAll('#quick .chip').forEach(function(c){c.addEventListener('click',function(){ask(c.textContent)})});
 $('#ask').addEventListener('submit',function(e){e.preventDefault();ask($('#q').value.trim());$('#q').value=''});
 $('#other').addEventListener('click',function(){$('#cafe h2').textContent='15:30 [다른 카페 이름]에서 쉬기';$('#cafe .sub').textContent='경사로 · 장애인 화장실 · 넓은 통로 · 주차 2칸'});
+// 올레길 추천: 입력(취향) → 고르는 중 → 결과 3곳 / 맞는 곳 없음
+var PQ={theme:{'':'상관없어요',sea:'바다',forest:'숲·오름',village:'마을·이야기',island:'배 타고 가는 섬'},time:{'':'상관없어요',short:'짧게',half:'반나절',long:'하루'},cond:{'':'상관없어요',wc:'휠체어 구간',easy:'걷기 쉬운 길'},region:{'':'어디든',east:'동쪽',south:'남쪽',west:'서쪽',north:'북쪽'}};
+var TRX={sea:/해변|바다|해안|포구|해수욕장|바당|주상절리|외돌개|용두암|돌염전/,forest:/오름|숲|곶자왈|봉$|봉\(|산$|녹차|계곡|폭포|난대림|청보리/,village:/마을|거리|원도심|박물관|유적|기념관|별방진|관덕정|갤러리|사당|묘|비행장|혼인지|돌염전/};
+function defPref(){var m=JSON.parse(localStorage.getItem('olle-mode')||'null')||['휠체어'];return {theme:'',time:'',cond:m.indexOf('휠체어')>=0?'wc':(m.indexOf('보행보조')>=0?'easy':''),region:''}}
+var pref=JSON.parse(localStorage.getItem('olle-pref')||'null')||defPref();
+function cHours(c){return parseInt(c.t,10)}
+function cRegion(c){var g=GEO[c.id];if(!g)return '';if(g[1]>126.72)return 'east';if(g[1]<126.33)return 'west';return g[0]<33.36?'south':'north'}
+function themeHits(c,th){if(th==='island')return c.isl?[c.s[1]||c.s[0]]:[];var rx=TRX[th];return c.s.filter(function(x){return rx.test(x)})}
+function okC(c,p,skip){
+  if(skip!=='theme'&&p.theme&&!themeHits(c,p.theme).length)return false;
+  var h=cHours(c);
+  if(skip!=='time'&&p.time&&!((p.time==='short'&&h<=3)||(p.time==='half'&&h===4)||(p.time==='long'&&h>=5)))return false;
+  if(skip!=='cond'&&p.cond==='wc'&&!c.wc)return false;
+  if(skip!=='cond'&&p.cond==='easy'&&c.lv!=='하')return false;
+  if(skip!=='region'&&p.region&&cRegion(c)!==p.region)return false;
+  return true;
+}
+function recPool(p,skip){
+  return C.filter(function(c){return okC(c,p,skip)}).map(function(c,i){
+    var sc=(p.theme?themeHits(c,p.theme).length*2:0)+(c.wc?3:0)+(c.lv==='하'?1:c.lv==='상'?-1:0);return {c:c,sc:sc,i:i}
+  }).sort(function(a,b){return b.sc-a.sc||a.i-b.i}).map(function(x){return x.c});
+}
+function why(c,p){
+  var w=[],note='',TH={sea:'<b>바다</b>를 보며 걸어요',forest:'<b>숲과 오름</b>을 지나요',village:'<b>마을과 옛이야기</b>를 만나요'};
+  if(p.theme){var hs=themeHits(c,p.theme).slice(0,2);w.push(p.theme==='island'?'<b>배 타고 건너가는 섬</b> 길이에요':TH[p.theme]+': '+esc(hs.join(', ')))}
+  if(c.wc)w.push('<b>휠체어 구간</b>이 있어요: '+esc(c.wc.w));
+  else if(p.cond==='wc'||/휠체어/.test($('#mymode').textContent))note='휠체어 구간은 아직 확인하지 못했어요';
+  if(c.lv==='하')w.push('<b>걷기 쉬운</b> 길이에요');
+  if(p.time)w.push(c.t+'이면 다 걸어요');
+  if(w.length<2)w.unshift(esc(c.intro.split('. ')[0]));
+  return w.slice(0,2).concat(note?[note]:[]).join(' · ');
+}
+function imgName(c){return 'images/olle-course-'+c.id.toLowerCase()+'.png'}
+function recCard(c,n){
+  return '<article class="rc'+(c.wc?' wc':'')+'"><div class="rimg"><img src="'+imgName(c)+'" alt="'+cname(c)+' 풍경 그림" loading="lazy"><span class="rank">추천 '+n+'</span></div>'+
+    '<div class="rbody"><h2>'+cname(c)+'</h2><p class="route">'+esc(croute(c))+' · '+c.area+'</p>'+
+    '<p class="rwhy">'+why(c,pref)+'</p>'+
+    '<dl class="rstat"><div><dt>걷는 시간</dt><dd>'+c.t+'</dd></div><div><dt>거리</dt><dd>'+c.km+'km</dd></div><div><dt>난이도</dt><dd>'+LV[c.lv]+'</dd></div></dl>'+
+    '<a class="btn line" href="#course-'+c.id+'">'+cname(c)+' 자세히 보기</a></div></article>';
+}
+function noImg(){document.querySelectorAll('#rec-list img').forEach(function(im){function off(){if(!im.parentNode)return;var id=im.alt.split('코스')[0];var d=document.createElement('div');d.className='noimg';d.setAttribute('role','img');d.setAttribute('aria-label',id+'코스 그림은 준비 중이에요');d.innerHTML='<b aria-hidden="true">'+id+'</b><small aria-hidden="true">그림 준비 중</small>';im.replaceWith(d)}im.addEventListener('error',off);im.addEventListener('load',function(){im.classList.add('ok')});if(im.complete){im.naturalWidth?im.classList.add('ok'):off()}})}
+function prefTags(p){return ['theme','time','cond','region'].filter(function(k){return p[k]}).map(function(k){return '<span class="tag">'+PQ[k][p[k]]+'</span>'}).join('')||'<span class="tag">모두 상관없어요</span>'}
+var recShown=[],recOff=0,recKey='',recT=[];
+var LOADMSG=['고른 내용을 살펴보고 있어요','휠체어 구간과 걷기 난이도를 맞춰 보는 중이에요','쉬어 갈 만한 곳도 함께 보고 있어요'];
+function showLoad(on){
+  $('#rec-load').hidden=!on;$('#rec-out').hidden=true;$('#rec-empty').hidden=true;$('#rec-copybox').hidden=true;
+  recT.forEach(clearTimeout);recT=[];
+  if(!on)return;
+  $('#rec-msg').textContent=LOADMSG[0];$('#rec-live').textContent='올레길을 고르고 있어요. 잠시만 기다려 주세요.';
+  var sv=$('#rec-load svg'),calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(sv&&sv.pauseAnimations){calm?sv.pauseAnimations():sv.unpauseAnimations()}
+}
+function startRec(force){
+  var key=JSON.stringify(pref)+'|'+recOff;
+  if(!force&&key===recKey&&$('#rec-load').hidden)return;
+  recKey=key;showLoad(true);
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, d=calm?500:1800;
+  if(!calm){recT.push(setTimeout(function(){$('#rec-msg').textContent=LOADMSG[1]},600));recT.push(setTimeout(function(){$('#rec-msg').textContent=LOADMSG[2]},1200))}
+  recT.push(setTimeout(renderRec,d));
+}
+function renderRec(){
+  $('#rec-load').hidden=true;
+  var pool=recPool(pref);
+  if(!pool.length){renderEmpty();return}
+  if(recOff>=pool.length)recOff=0;
+  recShown=pool.slice(recOff,recOff+3);
+  if(recShown.length<3&&pool.length>=3)recShown=recShown.concat(pool.slice(0,3-recShown.length));
+  $('#rec-sum').innerHTML=prefTags(pref);
+  $('#rec-count').textContent=pool.length<=3?'조건에 맞는 올레길은 모두 '+pool.length+'곳이에요.':'조건에 맞는 올레길 '+pool.length+'곳 중 '+recShown.length+'곳이에요. ‘다시 받기’를 누르면 다른 곳을 보여 드려요.';
+  $('#rec-list').innerHTML=recShown.map(function(c,i){return recCard(c,i+1)}).join('');noImg();
+  $('#rec-copy').textContent=recShown.length===3?'결과 복사하기':'결과 복사하기 ('+recShown.length+'곳)';
+  $('#rec-out').hidden=false;
+  $('#rec-live').textContent='올레길 '+recShown.length+'곳을 골랐어요. 1번은 '+cname(recShown[0])+'예요.';
+  $('#t-rec').focus({preventScroll:true});
+}
+function renderEmpty(){
+  var keys=['theme','time','cond','region'].filter(function(k){return pref[k]});
+  var why0='고른 조건: '+keys.map(function(k){return PQ[k][pref[k]]}).join(' · ')+'. 이 조건을 모두 갖춘 올레길이 아직 없어요.';
+  if(pref.cond==='wc'&&pref.theme==='island')why0+=' 섬 코스에서는 휠체어 구간을 아직 확인하지 못했어요.';
+  $('#rec-empty-why').textContent=why0;
+  var fx=keys.map(function(k){return {k:k,n:recPool(pref,k).length}}).filter(function(x){return x.n>0}).sort(function(a,b){return b.n-a.n});
+  $('#rec-fix').innerHTML=fx.length?'<p class="sub" style="font-weight:700;color:var(--ink)">조건 하나만 빼면 찾을 수 있어요</p>'+fx.map(function(x){return '<button type="button" class="btn line" data-relax="'+x.k+'">‘'+PQ[x.k][pref[x.k]]+'’ 빼고 찾기 ('+x.n+'곳)</button>'}).join(''):'';
+  $('#rec-empty').hidden=false;
+  $('#rec-live').textContent='조건에 꼭 맞는 올레길을 찾지 못했어요. 조건을 하나 빼 볼 수 있어요.';
+  $('#rec-empty-h').focus({preventScroll:true});
+}
+function savePref(){localStorage.setItem('olle-pref',JSON.stringify(pref))}
+function paintPick(){document.querySelectorAll('#pick .chips[data-q]').forEach(function(g){var q=g.dataset.q;g.querySelectorAll('.chip').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===(pref[q]||''))})})}
+document.querySelectorAll('#pick .chips[data-q] .chip').forEach(function(b){b.addEventListener('click',function(){pref[b.parentNode.dataset.q]=b.dataset.v;paintPick()})});
+paintPick();
+$('#pick-go').addEventListener('click',function(){savePref();recOff=0;recKey='';location.hash='#rec'});
+$('#rec-again').addEventListener('click',function(){var pool=recPool(pref);if(pool.length<=3){toast('조건에 맞는 곳은 이 '+pool.length+'곳이 전부예요. ‘입력 바꾸기’로 조건을 바꿔 보세요.');return}recOff=(recOff+3)%pool.length;startRec(true);$('#rec').scrollTop=0});
+document.addEventListener('click',function(ev){var b=ev.target.closest('[data-relax]');if(!b)return;pref[b.dataset.relax]='';savePref();paintPick();recOff=0;startRec(true)});
+function recText(){
+  var url=location.href.split('#')[0];
+  var lines=['[모두의올레] 나에게 맞는 제주올레 '+recShown.length+'곳을 추천받았어요','고른 조건: '+(['theme','time','cond','region'].filter(function(k){return pref[k]}).map(function(k){return PQ[k][pref[k]]}).join(' · ')||'모두 상관없어요'),''];
+  recShown.forEach(function(c,i){
+    lines.push((i+1)+'. '+cname(c)+' ('+croute(c)+')');
+    lines.push('   걷는 시간 '+c.t+' · '+c.km+'km · 난이도 '+LV[c.lv]+(c.wc?' · 휠체어 구간 있음':''));
+    lines.push('   추천 이유: '+why(c,pref).replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&amp;/g,'&'));
+    lines.push('   자세히 보기: '+url+'#course-'+c.id);
+  });
+  lines.push('','쉬멍 걸으멍, 같이 걸어요!');
+  return lines.join('\n');
+}
+function oldCopy(t){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.top='0';a.style.opacity='0';document.body.appendChild(a);a.select();var r=false;try{r=document.execCommand('copy')}catch(e){}a.remove();return r}
+function copyText(t){
+  return new Promise(function(ok,no){
+    if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,function(){oldCopy(t)?ok():no()});
+    else oldCopy(t)?ok():no();
+  });
+}
+$('#rec-copy').addEventListener('click',function(){var t=recText(),box=$('#rec-copybox');
+  copyText(t).then(function(){box.hidden=true;toast('추천 '+recShown.length+'곳을 복사했어요. 카카오톡 대화창에 붙여 넣어 보내 보세요.')},
+  function(){box.hidden=false;var ta=$('#rec-copyta');ta.value=t;ta.focus();ta.select();toast('이 기기에서는 바로 복사가 안 돼요. 아래 글을 길게 눌러 복사해 주세요.')})});
+if(location.hash==='#rec'||location.hash==='#pick')show();
 // 제보
 $('#send').addEventListener('click',function(){$('#form').hidden=true;$('#thanks').hidden=false;$('#t-thanks').focus()});
 $('#again').addEventListener('click',function(){$('#form').hidden=false;$('#thanks').hidden=true;$('#t-report').focus()});
