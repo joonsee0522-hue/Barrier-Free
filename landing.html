@@ -55,6 +55,25 @@ h2{font-size:clamp(28px,4vw,40px);line-height:1.3;margin:0 0 16px;color:var(--in
 .final p{font-size:18px;color:var(--ink);margin:0 0 28px}
 .final .btns{justify-content:center}
 footer{padding:32px 0;font-size:14px;color:var(--sub)}
+.navlink{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;font-weight:700;color:var(--ink);text-decoration:none;font-size:16px}
+.navlink:hover{text-decoration:underline}
+header.bar nav{display:flex;align-items:center;gap:12px}
+.newpill{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:20px;padding:0 16px;border-radius:999px;background:#164B54;color:#fff;text-decoration:none;font-size:16px;font-weight:700}
+.newpill b{background:var(--tang);color:var(--ink);border-radius:999px;padding:1px 10px;font-size:13px}
+.newf{background:var(--tint);scroll-margin-top:64px}
+.newgrid{display:grid;grid-template-columns:minmax(0,1fr) 580px;gap:48px;align-items:center}
+.eyebrow2{display:inline-block;font-size:14px;font-weight:900;color:var(--ink);background:var(--tang);border-radius:999px;padding:2px 12px;margin:0 0 12px}
+.steps3{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps3 li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:17px;color:var(--sub)}
+.steps3 li::before{content:counter(s);flex:none;width:32px;height:32px;border-radius:16px;background:var(--ink);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+.steps3 b{color:var(--ink);margin-right:6px}
+.minis{margin:0 0 24px;padding-left:20px;font-size:17px;color:var(--ink)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pair figure{margin:0}
+.pair img{display:block;width:100%;height:auto;border-radius:28px;border:1px solid var(--line);box-shadow:0 16px 40px rgba(14,59,67,.15);background:#fff}
+.pair figcaption{margin-top:10px;text-align:center;font-weight:700;color:var(--ink);font-size:16px}
+@media (max-width:1100px){.newgrid{grid-template-columns:1fr}.pair{max-width:580px}}
+@media (max-width:520px){.navlink{display:none}.pair{gap:12px}.pair img{border-radius:18px}}
 @media (max-width:820px){
 .hero .wrap{grid-template-columns:1fr;padding-top:48px}
 .feature,.feature:nth-of-type(even){grid-template-columns:1fr;gap:24px}
@@ -65,7 +84,7 @@ section{padding:56px 0}
 </style>
 </head>
 <body>
-<header class="bar"><div class="wrap"><a class="logo" href="#top">모두의올레</a><a class="cta primary small" href="index.html">앱 미리 써 보기</a></div></header>
+<header class="bar"><div class="wrap"><a class="logo" href="#top">모두의올레</a><nav aria-label="바로 가기"><a class="navlink" href="#recommend">올레길 추천</a><a class="cta primary small" href="index.html">앱 미리 써 보기</a></nav></div></header>
 
 <main id="top">
 <div class="hero">
@@ -75,11 +94,33 @@ section{padding:56px 0}
 <h1>쉬멍 걸으멍,<br>쉬어 가도 괜찮은<br>제주 올레</h1>
 <p class="lead">휠체어로도, 소리로도, 수어로도. AI 길벗 "올레 길벗"이 갈 수 있는 길과 화장실, 쉬어 갈 카페까지 챙겨 드려요.</p>
 <div class="btns"><a class="cta accent" href="index.html">앱 미리 써 보기</a><a class="cta line" href="index.html#chat">카카오톡 챗봇 대화 보기</a></div>
+<a class="newpill" href="#recommend"><b>새 기능</b>나에게 맞는 올레길 추천 ›</a>
 </div>
 <div class="shot"><img src="images/screen-home.png" alt="모두의올레 앱 홈 화면: 지역이나 코스로 찾기 검색창, 한눈에 보는 올레 지도, 오늘의 추천 10코스 사계 해안 휠체어 구간"></div>
 </div>
 </div>
 
+<section class="newf" id="recommend" aria-labelledby="t-new">
+<div class="wrap newgrid">
+<div>
+<p class="eyebrow2">새 기능</p>
+<h2 id="t-new">나에게 맞는 올레길,<br>세 곳만 골라 드려요</h2>
+<p class="sublead" style="margin-bottom:24px">보고 싶은 풍경, 걷는 시간, 길 조건, 지역을 고르면 제주올레 29개 코스 가운데 3곳을 추천해요. 휠체어 구간이 확인된 길을 먼저 보여 주고, 확인하지 못한 곳은 솔직하게 알려 드려요.</p>
+<ol class="steps3">
+<li><span><b>고르기</b>네 가지만 눌러요. 안 골라도 괜찮아요.</span></li>
+<li><span><b>기다리기</b>올레길을 걷는 그림과 함께 쉬멍 골라요.</span></li>
+<li><span><b>받기</b>그림, 추천 이유, 걷는 시간, 난이도를 카드 3장으로 받아요.</span></li>
+</ol>
+<ul class="minis"><li>‘다시 받기’로 다른 3곳, ‘입력 바꾸기’로 조건 바꾸기</li><li>‘결과 복사하기’로 친구에게 카카오톡으로 보내기</li><li>맞는 곳이 없으면 조건 하나만 빼고 다시 찾기</li></ul>
+<div class="btns"><a class="cta primary" href="index.html#pick">올레길 추천받기</a><a class="cta line" href="index.html?theme=sea&amp;cond=wc#rec">예시 결과 보기</a></div>
+<p style="margin:10px 0 0;font-size:15px;color:var(--sub)">예시는 ‘바다 + 휠체어 구간이 있는 길’로 고른 결과예요.</p>
+</div>
+<div class="pair">
+<figure><img src="images/screen-pick.png" alt="입력 화면: 어떤 올레길이 좋으세요? 보고 싶은 것, 걷는 시간, 길 조건, 지역을 고르는 버튼. 숲·오름과 서쪽이 골라져 있음" loading="lazy"><figcaption>1. 입력 화면</figcaption></figure>
+<figure><img src="images/screen-rec.png" alt="결과 화면: 추천 1 14-1코스. 녹차밭 그림(AI로 만든 이미지), 숲과 오름을 지나는 추천 이유, 걷는 시간 3~4시간, 거리 9.3km, 난이도 쉬움" loading="lazy"><figcaption>2. 결과 화면</figcaption></figure>
+</div>
+</div>
+</section>
 <section>
 <div class="wrap">
 <h2>갈 수 있을지 몰라서,<br>떠나지 못했던 여행</h2>
@@ -128,7 +169,7 @@ section{padding:56px 0}
 <div class="wrap">
 <h2>오늘은 어디로 쉬멍 걸으멍 가 볼까요?</h2>
 <p>휴대폰 화면 시안을 지금 바로 눌러 볼 수 있어요.</p>
-<div class="btns"><a class="cta primary" href="index.html">앱 미리 써 보기</a><a class="cta line" href="index.html#chat">카카오톡 챗봇 대화 보기</a></div>
+<div class="btns"><a class="cta primary" href="index.html">앱 미리 써 보기</a><a class="cta line" href="index.html#pick">나에게 맞는 올레길 추천받기</a><a class="cta line" href="index.html#chat">카카오톡 챗봇 대화 보기</a></div>
 </div>
 </section>
 </main>
