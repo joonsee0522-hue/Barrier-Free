@@ -84,6 +84,22 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 nav.tabbar.off{display:none}
 .side{display:none}
 .pc-only{display:none!important}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.find{margin-top:14px}
+.find label.ql{display:block;font-size:17px;font-weight:700;color:var(--ink)}
+.search-in{width:100%;height:52px;border-radius:16px;border:2px solid var(--ink);padding:0 16px;font:17px 'Noto Sans KR',sans-serif;background:#fff;color:var(--ink);margin-top:8px}
+.qhint{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.count{font-size:15px;color:var(--sub);margin-top:10px;line-height:1.5}
+.ccard{display:block;text-decoration:none;color:inherit}
+.ccard.wc,.card.wc{border-left:6px solid var(--sea)}
+.chead{display:flex;gap:12px;align-items:center}
+.cno{flex:none;min-width:48px;height:48px;padding:0 6px;border-radius:14px;background:var(--ink);color:#fff;font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center}
+.ccard h2{margin:0;font-size:18px;line-height:1.35}
+.ccard .cintro{font-size:16px;line-height:1.6;margin-top:10px;color:#14302F}
+.src{font-size:13px;color:var(--sub);margin-top:10px;line-height:1.5}
+select.pick{width:100%;height:48px;border-radius:14px;border:2px solid var(--line);padding:0 12px;font:16px 'Noto Sans KR',sans-serif;background:#fff;color:var(--ink);margin-top:6px}
+#m-list .card{margin-top:10px}
 /* PC 버전: 1024px 이상에서는 휴대폰 틀 대신 왼쪽 메뉴 + 넓은 본문 */
 @media (min-width:1024px){
 body{display:block;min-height:0;background:var(--sand)}
@@ -120,6 +136,7 @@ header.top{margin-bottom:24px}
 .toast{left:auto;right:32px;bottom:32px;width:360px}
 .chat .msg{max-width:70%}
 .pc-only{display:block!important}
+select.pick{max-width:560px}
 }
 </style>
 </head>
@@ -171,22 +188,26 @@ header.top{margin-bottom:24px}
 <div class="pc-grid"><div class="pc-main">
 <p class="mine"><span>내 이동 방식: <b id="mymode">휠체어</b></span><a href="#start">바꾸기</a></p>
 <p style="font-size:18px;font-weight:700;color:var(--ink)">지현님, 오늘은 어디로<br>쉬멍 걸으멍 가 볼까요?</p>
+<div class="find" role="search" aria-label="올레 코스 찾기">
+<label class="ql" for="hq">지역이나 코스로 찾기</label>
+<input class="search-in" id="hq" type="search" placeholder="예: 성산, 우도, 7코스, 휠체어" autocomplete="off" aria-describedby="hq-help">
+<p class="sub" id="hq-help" style="font-size:14px;margin-top:6px">입력하면 바로 코스 소개가 나와요.</p>
+<div class="qhint" id="hq-hint"><button type="button" class="chip">성산</button><button type="button" class="chip">우도</button><button type="button" class="chip">서귀포</button><button type="button" class="chip">7코스</button><button type="button" class="chip">휠체어 구간</button></div>
+<p class="count" id="hq-status" role="status"></p>
+<div id="hq-res"></div>
+</div>
 <div class="card dark">
 <p class="sub" style="color:var(--tang);font-weight:700">오늘의 추천</p>
-<h2>7코스 외돌개 길 + 바다 카페</h2>
-<p class="sub">평평한 데크길 1.2km, 쉬어 갈 카페까지 묶었어요.</p>
-<div class="tags"><span class="tag ok">✓ 휠체어로 갈 수 있어요</span><span class="tag">화장실 2곳</span><span class="tag">쉼터 3곳</span></div>
-<a class="btn accent" href="#course">이 일정으로 떠나기</a>
+<h2>10코스 사계 해안 휠체어 구간</h2>
+<p class="sub">사계 해안에서 송악산 입구까지, 경사가 완만하고 인도가 넓어요. 산방산을 바라보며 걸어요.</p>
+<div class="tags"><span class="tag ok">✓ 휠체어 구간 있음</span><span class="tag">완만한 경사</span><span class="tag">넓은 인도</span></div>
+<a class="btn accent" href="#course-10">이 코스 자세히 보기</a>
 </div>
 <div class="card pc-only">
-<h2>오늘 일정 한눈에</h2>
-<ol class="steps">
-<li><b>14:00</b>출발 주차장 (장애인 주차 4칸)</li>
-<li><b>14:30</b>외돌개 이야기 지점 · 수어·자막 해설</li>
-<li><b>14:45</b>장애인 화장실</li>
-<li><b>15:30</b>[카페 이름]에서 쉬기 · 경사로 입구</li>
-<li><b>16:30</b>[무장애 관광지 이름] · 휠체어 대여</li>
-</ol>
+<h2>오늘 코스 한눈에</h2>
+<p class="sub" id="today-name"></p>
+<ol class="steps" id="today-steps"></ol>
+<a class="btn line" href="#course" style="margin-top:12px">코스 자세히 보기</a>
 </div>
 </div><div class="pc-side">
 <div class="notice" id="wind"><p>오후에 바람이 세져요. 해안 구간은 오전에 걸으면 좋아요.</p><button class="btn line" data-toast="해안 구간을 오전으로 옮겨 두었어요.">오전으로 옮겨 둘까요?</button></div>
@@ -211,53 +232,40 @@ header.top{margin-bottom:24px}
 </div></div>
 </section>
 
-<!-- S2 지도 -->
+<!-- S2 지도: 제주올레 코스별 -->
 <section class="screen" id="map" aria-labelledby="t-map">
 <header class="top"><h1 id="t-map" tabindex="-1">무장애 지도</h1><a class="say" href="#voice">소리로</a></header>
 <div class="pc-grid"><div class="pc-main">
-<input aria-label="장소 찾기" placeholder="어디를 찾을까요? (예: 성산읍)" style="width:100%;height:48px;border-radius:14px;border:2px solid var(--line);padding:0 14px;font:16px 'Noto Sans KR',sans-serif">
-<div class="chips" id="filters" role="group" aria-label="시설 종류">
-<button class="chip" aria-pressed="true">장애인 화장실</button><button class="chip" aria-pressed="false">경사로</button><button class="chip" aria-pressed="false">장애인 주차</button><button class="chip" aria-pressed="false">쉼터</button><button class="chip" aria-pressed="false">무장애 카페</button><button class="chip" aria-pressed="false">무장애 관광지</button>
+<label class="sr" for="mq">지역이나 코스 찾기</label>
+<input class="search-in" id="mq" type="search" placeholder="지역이나 코스 찾기 (예: 한림, 10코스)" autocomplete="off" style="margin-top:0;border-color:var(--line)">
+<div class="chips" id="filters" role="group" aria-label="코스 고르기 조건">
+<button class="chip" data-f="all" aria-pressed="true">전체</button><button class="chip" data-f="wc" aria-pressed="false">휠체어 구간 있음</button><button class="chip" data-f="easy" aria-pressed="false">쉬운 코스</button><button class="chip" data-f="island" aria-pressed="false">섬 코스</button>
 </div>
-<div class="map">
-<svg viewBox="0 0 350 230" width="100%" height="100%" role="img" aria-label="제주 지역별 장애인 화장실 분포 예시 그림. 서귀포시가 선택되어 있어요.">
-<ellipse cx="175" cy="115" rx="150" ry="70" fill="#F7F5EE" stroke="#8FB0AD" stroke-width="2"/>
-<path d="M40 110 Q60 60 120 52 L150 120 L60 150 Z" fill="#B8DAD4"/>
-<path d="M120 52 Q190 40 260 60 L230 118 L150 120 Z" fill="#1F7A74"/>
-<path d="M260 60 Q320 80 318 120 L230 118 Z" fill="#7FB8B1"/>
-<path d="M150 120 L230 118 L318 120 Q300 170 200 182 Q120 180 60 150 Z" fill="#0E3B43" stroke="#F5A142" stroke-width="4"/>
-<circle cx="170" cy="150" r="7" fill="#F5A142"/><circle cx="210" cy="145" r="7" fill="#F5A142"/><circle cx="250" cy="140" r="7" fill="#F5A142"/>
-</svg>
-<span class="maptag">예시 그림 · 실제 데이터 아님</span>
-</div>
-<p class="legend" aria-label="범례"><span><i style="background:#0E3B43"></i>많음</span><span><i style="background:#7FB8B1"></i>보통</span><span><i style="background:#B8DAD4"></i>적음</span><span><i style="background:#F5A142;border-radius:7px"></i>시설 위치</span></p>
+<div class="map"><svg id="olmap" viewBox="0 0 350 240" width="100%" height="100%" aria-hidden="true"></svg><span class="maptag" style="top:auto;left:auto;right:10px;bottom:10px">코스 위치는 대략 그린 그림이에요</span></div>
+<p class="legend"><span><i style="background:#1F7A74;border-radius:7px"></i>휠체어 구간 있음</span><span><i style="background:#fff;border:2px solid #0E3B43;border-radius:7px"></i>확인 전</span><span>흐린 번호: 조건 밖</span></p>
+<p class="sub" style="font-size:14px;margin-top:6px">지도의 번호를 누르거나, 아래 목록에서 코스를 골라요.</p>
 </div><div class="pc-side">
-<div class="row" style="margin-top:10px"><button class="btn line" data-toast="서귀포시 장애인 화장실 목록을 보여 드릴게요.">목록으로 보기</button><button class="btn line" data-toast="서귀포시 장애인 화장실 목록을 읽어 드릴게요.">목록 소리로 듣기</button></div>
-<div class="card">
-<h2>서귀포시</h2>
-<p class="sub">장애인 화장실 [__]곳 · 무장애 카페 [__]곳</p>
-<a class="btn primary" href="#course" style="margin-top:12px">이 지역 길 보기</a>
-</div>
+<p class="count" id="m-count" role="status"></p>
+<div id="m-list"></div>
 </div></div>
 </section>
 
-<!-- S3 코스 상세 -->
+<!-- S3 코스 상세: 고른 올레 코스 -->
 <section class="screen" id="course" aria-labelledby="t-course">
-<header class="top"><a class="back" href="#home" aria-label="뒤로"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1 id="t-course" tabindex="-1">7코스 외돌개 길</h1></header>
+<header class="top"><a class="back" href="#home" aria-label="뒤로"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1 id="t-course" tabindex="-1">올레 코스</h1></header>
+<label for="cpick" style="display:block;font-size:15px;font-weight:700;color:var(--ink)">다른 코스 고르기</label>
+<select id="cpick" class="pick"></select>
 <div class="pc-grid"><div class="pc-main">
-<p class="sub">1.2km · 약 40분 · 경사 완만</p>
-<div class="tags"><span class="tag ok">✓ 휠체어로 갈 수 있어요</span></div>
-<ol class="steps">
-<li><b>14:00</b>출발 주차장 (장애인 주차 4칸)</li>
-<li><b>14:15</b>쉼터 · 그늘 벤치</li>
-<li><b>14:30</b>외돌개 이야기 지점</li>
-<li><b>14:45</b>장애인 화장실</li>
-<li><b>15:30</b>[카페 이름]에서 쉬기 · 경사로 입구</li>
-</ol>
+<p class="sub" id="c-meta" style="margin-top:12px"></p>
+<div class="tags" id="c-tags"></div>
+<div class="card" style="margin-top:4px"><h2>코스 소개</h2><p id="c-intro" style="font-size:17px;line-height:1.7"></p></div>
+<div class="card"><h2>이 코스에서 만나는 곳</h2><ol class="steps" id="c-sights"></ol></div>
 </div><div class="pc-side">
-<div class="notice">300m 지점에 나무 데크 틈이 조금 있어요. 천천히 지나가세요.</div>
-<a class="btn primary" href="#story" style="margin-top:16px">길 안내 시작</a>
-<button class="btn line" style="margin-top:8px" data-confirm="보호자(어머니)에게 오늘 일정과 지금 위치를 보낼까요?" data-toast="보호자에게 일정을 보냈어요.">보호자에게 일정 보내기</button>
+<div class="card" id="c-wc"></div>
+<p class="src">거리·시간·걷기 난이도는 공개된 코스 안내 자료(2023) 기준이에요. 걷기 전에 제주올레 공식 안내에서 다시 확인해 주세요.</p>
+<a class="btn primary" href="#map" style="margin-top:12px">지도에서 다른 코스 보기</a>
+<button class="btn line" style="margin-top:8px" id="c-ask">길벗에게 이 코스 묻기</button>
+<button class="btn line" style="margin-top:8px" data-confirm="보호자(어머니)에게 오늘 코스와 지금 위치를 보낼까요?" data-toast="보호자에게 코스를 보냈어요.">보호자에게 코스 보내기</button>
 </div></div>
 </section>
 
@@ -269,7 +277,7 @@ header.top{margin-bottom:24px}
 <div class="tabs2" role="tablist" aria-label="해설 방식">
 <button role="tab" aria-selected="true" aria-controls="p-listen">들려주기</button><button role="tab" aria-selected="false" aria-controls="p-easy">쉬운 말</button><button role="tab" aria-selected="false" aria-controls="p-sign">수어</button><button role="tab" aria-selected="false" aria-controls="p-cap">자막</button>
 </div>
-<div class="panel on" id="p-listen" role="tabpanel"><button class="play" aria-label="이야기 듣기" data-toast="이야기를 들려 드리고 있어요."><svg viewBox="0 0 24 24" width="44" height="44" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><p class="sub" style="text-align:center;margin-top:10px">3분 · 다정한 목소리</p><div class="card"><p class="sub" style="font-weight:700;color:#A84F08">지금 들려주는 이야기</p><p style="font-size:17px;line-height:1.7;margin-top:6px">바다에 혼자 서 있는 바위예요. 고기 잡으러 간 할아버지를 기다리던 할머니가 바위가 되었다는 이야기가 전해져요.</p></div><div class="card"><p class="sub">다음 이야기 지점</p><h2 style="margin-top:4px">황우지 해안 · 600m</h2><p class="sub">휠체어로 갈 수 있어요 · 가는 길에 화장실 1곳</p></div></div>
+<div class="panel on" id="p-listen" role="tabpanel"><button class="play" aria-label="이야기 듣기" data-toast="이야기를 들려 드리고 있어요."><svg viewBox="0 0 24 24" width="44" height="44" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><p class="sub" style="text-align:center;margin-top:10px">3분 · 다정한 목소리</p><div class="card"><p class="sub" style="font-weight:700;color:#A84F08">지금 들려주는 이야기</p><p style="font-size:17px;line-height:1.7;margin-top:6px">바다에 혼자 서 있는 바위예요. 고기 잡으러 간 할아버지를 기다리던 할머니가 바위가 되었다는 이야기가 전해져요.</p></div><div class="card"><p class="sub">다음 이야기 지점</p><h2 style="margin-top:4px">황우지 해안 · 600m</h2><p class="sub">7코스 · 가는 길 상태는 현장에서 확인하고 있어요</p></div></div>
 <div class="panel" id="p-easy" role="tabpanel"><div class="card"><p style="font-size:17px;line-height:1.7">바다에 혼자 서 있는 바위예요.<br>할아버지를 기다리던 할머니가<br>바위가 되었다는 이야기가 있어요.</p></div></div>
 <div class="panel" id="p-sign" role="tabpanel"><div class="video">수어 해설 영상<p class="cap">바다에 혼자 서 있는 바위예요.</p></div></div>
 <div class="panel" id="p-cap" role="tabpanel"><div class="card"><p style="font-size:16px;line-height:1.6">외돌개는 바다 위에 홀로 솟은 바위입니다. 고기잡이를 나간 할아버지를 기다리던 할머니가 바위가 되었다는 이야기가 전해집니다.</p></div></div>
@@ -341,8 +349,181 @@ header.top{margin-bottom:24px}
 <script>
 var parentOf={course:'home'};
 function $(s){return document.querySelector(s)}
+// 제주올레 코스 (거리·시간·난이도: 공개 코스 안내 자료 2023 기준 / 휠체어 구간: 보도·이지제주 자료)
+var C=[
+{id:'1',from:'시흥초등학교',to:'광치기해변',km:'15.1',t:'4~5시간',lv:'중',area:'서귀포시 성산읍',k:'성산 시흥 종달 일출봉',ang:0,
+ intro:'제주올레가 처음 시작된 길이에요. 오름에 올라 성산일출봉과 우도를 내려다보고, 종달리 바닷가를 지나 광치기해변까지 걸어요.',
+ s:['말미오름(두산봉)','알오름','종달리 옛 소금밭','성산일출봉이 보이는 해안','광치기해변'],
+ wc:{w:'종달리 옛 소금밭 ~ 성산갑문 입구 (약 4.6km)',n:'자전거도로와 함께 쓰는 보행로라 자전거를 조심해요.',src:'제주도리 휠체어 코스 안내'}},
+{id:'1-1',from:'천진항',to:'천진항',km:'11.3',t:'4~5시간',lv:'중',area:'제주시 우도면',k:'우도 섬',ang:-15,r:1.15,isl:1,
+ intro:'배를 타고 건너가는 섬, 우도를 한 바퀴 도는 길이에요. 우도봉에 오르고 하얀 모래 해변과 검은 모래 해변을 함께 만나요.',
+ s:['천진항','서빈백사','하고수동해변','우도봉','검멀레해변']},
+{id:'2',from:'광치기해변',to:'온평포구',km:'15.6',t:'4~5시간',lv:'중',area:'서귀포시 성산읍',k:'성산 오조 고성 온평',ang:16,
+ intro:'광치기해변에서 온평포구까지 걷는 길이에요. 철새가 쉬어 가는 물가와 식산봉, 대수산봉을 지나 혼인지 전설이 있는 온평에 닿아요.',
+ s:['광치기해변','식산봉','대수산봉','혼인지','온평포구']},
+{id:'3-A',from:'온평포구',to:'표선해수욕장',km:'20.9',t:'6~7시간',lv:'상',area:'서귀포시 성산읍·표선면',k:'성산 표선 온평 중산간',ang:34,r:.78,
+ intro:'온평에서 표선까지 중산간으로 걷는 길이에요. 통오름과 독자봉에 오르고 김영갑갤러리두모악을 지나요. 오르막이 많은 긴 코스예요.',
+ s:['온평포구','통오름','독자봉','김영갑갤러리두모악','표선해수욕장']},
+{id:'3-B',from:'온평포구',to:'표선해수욕장',km:'14.6',t:'4~5시간',lv:'중',area:'서귀포시 성산읍·표선면',k:'성산 표선 온평 신산 신풍 바다목장',ang:32,
+ intro:'온평에서 표선까지 바닷가로 걷는 길이에요. 신산리와 신풍리 바닷길을 따라 표선해수욕장까지 이어져요.',
+ s:['온평포구','신산리 바닷가','신풍·신천 바다목장','표선해수욕장']},
+{id:'4',from:'표선해수욕장',to:'남원포구',km:'19.0',t:'5~6시간',lv:'중',area:'서귀포시 표선면·남원읍',k:'표선 남원 토산',ang:50,
+ intro:'표선해수욕장에서 남원포구까지 남쪽 바다를 따라가는 긴 길이에요. 바닷가 마을과 숲길이 번갈아 나와요.',
+ s:['표선해수욕장','바닷가 마을 길','토산리','남원포구']},
+{id:'5',from:'남원포구',to:'쇠소깍다리',km:'13.4',t:'4~5시간',lv:'중',area:'서귀포시 남원읍·서귀포 시내',k:'남원 위미 큰엉 쇠소깍 동백',ang:67,
+ intro:'남원포구에서 쇠소깍까지 걷는 길이에요. 바다 절벽 위 큰엉 산책로와 위미 동백나무 군락을 지나 민물과 바닷물이 만나는 쇠소깍에 닿아요.',
+ s:['남원포구','큰엉 해안경승지','위미 동백나무 군락','쇠소깍']},
+{id:'6',from:'쇠소깍다리',to:'제주올레 여행자센터',km:'11.0',t:'3~4시간',lv:'하',area:'서귀포시 서귀포 시내',k:'서귀포 쇠소깍 보목 정방폭포 이중섭',ang:83,
+ intro:'쇠소깍에서 서귀포 시내까지 짧고 편한 길이에요. 바다로 떨어지는 정방폭포와 이중섭거리를 만나요.',
+ s:['쇠소깍','보목포구','소정방폭포','정방폭포','이중섭거리']},
+{id:'7',from:'제주올레 여행자센터',to:'월평 아왜낭목',km:'17.6',t:'5~6시간',lv:'중',area:'서귀포시 서귀포 시내',k:'서귀포 외돌개 법환 강정 월평 황우지',ang:98,
+ intro:'서귀포 시내에서 월평까지 바닷가 절벽길을 걸어요. 바다에 홀로 선 바위 외돌개와 돔베낭길이 유명해요.',
+ s:['제주올레 여행자센터','외돌개','돔베낭길','법환포구','강정','월평 아왜낭목']},
+{id:'7-1',from:'서귀포 버스터미널',to:'제주올레 여행자센터',km:'15.7',t:'4~5시간',lv:'중',area:'서귀포시 서귀포 시내',k:'서귀포 월드컵경기장 엉또폭포 고근산 하논',ang:90,r:.68,
+ intro:'서귀포 월드컵경기장 앞에서 시작해 산 쪽으로 걷는 길이에요. 비 온 뒤에만 물이 떨어지는 엉또폭포와 고근산을 지나요.',
+ s:['서귀포 버스터미널','엉또폭포','고근산','하논 분화구','제주올레 여행자센터']},
+{id:'8',from:'월평 아왜낭목',to:'대평포구',km:'19.6',t:'5~6시간',lv:'중',area:'서귀포시 중문·안덕면',k:'서귀포 중문 주상절리 색달 대평 안덕',ang:114,
+ intro:'월평에서 대평포구까지 중문 바닷가를 걸어요. 육각기둥 바위가 늘어선 대포 주상절리와 중문색달해변을 지나요.',
+ s:['월평 아왜낭목','대포 주상절리','중문색달해변','논짓물','대평포구']},
+{id:'9',from:'대평포구',to:'화순금모래해변',km:'11.8',t:'3~4시간',lv:'상',area:'서귀포시 안덕면',k:'안덕 대평 박수기정 화순',ang:127,
+ intro:'대평포구에서 화순까지 짧지만 가파른 길이에요. 커다란 절벽 박수기정 위로 오르는 옛 말길을 걸어요.',
+ s:['대평포구','옛 말길(몰질)','박수기정','안덕계곡','화순금모래해변']},
+{id:'10',from:'화순금모래해변',to:'하모체육공원',km:'15.6',t:'5~6시간',lv:'중',area:'서귀포시 안덕면·대정읍',k:'안덕 대정 화순 산방산 용머리 사계 송악산 모슬포 알뜨르',ang:141,
+ intro:'화순에서 모슬포까지 산방산과 바다를 함께 보는 길이에요. 사계 해안과 송악산을 지나 일제강점기 비행장 자리인 알뜨르를 만나요.',
+ s:['화순금모래해변','산방산과 용머리해안','사계 해안','송악산','알뜨르비행장','하모체육공원'],
+ wc:{w:'사계 해안 ~ 송악산 입구',n:'경사가 완만하고 인도가 넓어 휠체어와 유모차가 다니기 좋아요. 2026년 열린 관광 페스타 행사가 열린 길이에요.',src:'야호펫·어반톡 보도 (2026)'}},
+{id:'10-1',from:'가파도 상동포구',to:'가파치안센터',km:'4.2',t:'1~2시간',lv:'하',area:'서귀포시 대정읍 가파도',k:'가파도 섬 대정 모슬포 청보리',ang:128,r:1.27,isl:1,
+ intro:'모슬포에서 배로 건너는 작은 섬 가파도를 걷는 짧은 길이에요. 봄에는 청보리밭이 섬을 덮어요.',
+ s:['상동포구','청보리밭','섬 가운데 길','가파치안센터']},
+{id:'11',from:'하모체육공원',to:'무릉외갓집',km:'17.3',t:'5~6시간',lv:'중',area:'서귀포시 대정읍',k:'대정 모슬포 모슬봉 곶자왈 무릉',ang:158,
+ intro:'모슬포에서 무릉까지 오름과 숲을 걷는 길이에요. 모슬봉에 오르고 정난주 마리아 묘와 곶자왈 숲을 지나요.',
+ s:['하모체육공원','모슬봉','정난주 마리아 묘','신평·무릉 곶자왈','무릉외갓집']},
+{id:'12',from:'무릉외갓집',to:'용수포구',km:'17.5',t:'5~6시간',lv:'중',area:'서귀포시 대정읍·제주시 한경면',k:'대정 한경 무릉 신도 수월봉 엉알길 차귀도 자구내 당산봉 용수',ang:176,
+ intro:'무릉에서 용수포구까지 서쪽 끝 바다로 가는 길이에요. 수월봉 해안 절벽 아래 엉알길을 걷고 차귀도를 바라봐요.',
+ s:['무릉외갓집','신도 바닷가','수월봉과 엉알길','자구내포구','당산봉','용수포구'],
+ wc:{w:'수월봉 엉알길 ~ 자구내포구 (약 1.1km)',n:'엉알길 초입은 경사가 있어 보조인의 도움이 조금 필요해요. 이 구간에는 장애인 화장실이 없어요.',src:'소셜포커스 보도 (몇 년 전 기사라 다시 확인 필요)'}},
+{id:'13',from:'용수포구',to:'저지예술정보화마을',km:'16.2',t:'4~5시간',lv:'중',area:'제주시 한경면',k:'한경 용수 낙천 의자마을 저지오름',ang:192,r:.82,
+ intro:'용수포구에서 저지마을까지 숲과 밭 사이를 걷는 길이에요. 의자 조형물이 많은 낙천리를 지나 저지오름에 올라요.',
+ s:['용수포구','용수저수지','낙천리 의자마을','저지오름','저지예술정보화마을']},
+{id:'14',from:'저지예술정보화마을',to:'한림항',km:'19.1',t:'6~7시간',lv:'중',area:'제주시 한경면·한림읍',k:'한경 한림 저지 월령 선인장 금능 협재',ang:203,
+ intro:'저지마을에서 한림항까지 숲을 지나 바다로 나오는 길이에요. 선인장이 자라는 월령 바닷가와 금능·협재해수욕장을 지나요.',
+ s:['저지예술정보화마을','숲길과 밭길','월령 선인장 군락','금능해수욕장','협재해수욕장','한림항'],
+ wc:{w:'일성비치콘도 ~ 금능해수욕장 (2.1km)',n:'금능해수욕장에 장애인 화장실이 있어요.',src:'이지제주 접근성 정보 (2020년 조사)'}},
+{id:'14-1',from:'저지예술정보화마을',to:'오설록 녹차밭',km:'9.3',t:'3~4시간',lv:'하',area:'제주시 한경면·서귀포시 안덕면',k:'한경 안덕 저지 문도지오름 곶자왈 오설록 서광 녹차',ang:178,r:.58,
+ intro:'저지마을에서 오설록 녹차밭까지 곶자왈 숲을 걷는 짧은 길이에요. 문도지오름에 오르면 숲이 바다처럼 펼쳐져요.',
+ s:['저지예술정보화마을','문도지오름','저지곶자왈','오설록 녹차밭']},
+{id:'15-A',from:'한림항',to:'고내포구',km:'16.5',t:'5~6시간',lv:'중',area:'제주시 한림읍·애월읍',k:'한림 애월 납읍 금산공원 중산간 고내',ang:222,r:.76,
+ intro:'한림항에서 고내포구까지 마을과 숲으로 돌아가는 길이에요. 난대림 숲이 있는 납읍을 지나요.',
+ s:['한림항','중산간 마을 길','납읍 난대림(금산공원)','고내포구']},
+{id:'15-B',from:'한림항',to:'고내포구',km:'13.0',t:'4~5시간',lv:'하',area:'제주시 한림읍·애월읍',k:'한림 애월 귀덕 곽지 한담 고내',ang:219,
+ intro:'한림항에서 고내포구까지 바닷가로 걷는 길이에요. 곽지해수욕장과 한담 해안산책로를 지나요.',
+ s:['한림항','귀덕 바닷가','곽지해수욕장','한담 해안산책로','고내포구']},
+{id:'16',from:'고내포구',to:'광령1리사무소',km:'15.8',t:'5~6시간',lv:'중',area:'제주시 애월읍',k:'애월 고내 구엄 수산봉 항파두리 광령',ang:237,
+ intro:'고내포구에서 광령까지 바다와 중산간을 함께 걷는 길이에요. 바위 위 돌염전과 고려 삼별초의 항파두리 유적을 만나요.',
+ s:['고내포구','구엄 돌염전','수산봉','항파두리 항몽유적지','광령1리사무소']},
+{id:'17',from:'광령1리사무소',to:'제주 원도심 간세라운지',km:'18.1',t:'6~7시간',lv:'중',area:'제주시 애월읍·제주 시내',k:'애월 제주시 광령 무수천 도두봉 용두암 용연 관덕정 원도심 공항',ang:256,
+ intro:'광령에서 제주 원도심까지 걷는 길이에요. 무수천 계곡과 도두봉을 지나 용두암, 용연, 관덕정에 닿아요.',
+ s:['광령1리사무소','무수천','도두봉','용두암','용연','관덕정·간세라운지']},
+{id:'18',from:'제주 원도심 간세라운지',to:'조천만세동산',km:'19.7',t:'6~7시간',lv:'중',area:'제주시 제주 시내·조천읍',k:'제주시 원도심 사라봉 별도봉 삼양 조천 연북정',ang:278,
+ intro:'제주 원도심에서 조천까지 걷는 길이에요. 사라봉과 별도봉을 넘고 삼양 검은모래해변을 지나 연북정에 닿아요.',
+ s:['간세라운지','사라봉','별도봉','삼양검은모래해변','연북정','조천만세동산']},
+{id:'18-1',from:'추자면사무소',to:'신양항',km:'11.4',t:'4~5시간',lv:'상',area:'제주시 추자면',k:'추자도 섬 나바론 최영',x:30,y:20,isl:1,
+ intro:'제주항에서 배로 가는 추자도의 길이에요. 바다 위 절벽 나바론 하늘길과 최영장군 사당을 지나요.',
+ s:['추자면사무소','최영장군 사당','나바론 하늘길','신양항']},
+{id:'18-2',from:'신양항',to:'추자면사무소',km:'9.7',t:'3~4시간',lv:'상',area:'제주시 추자면',k:'추자도 섬 하추자',x:64,y:20,isl:1,
+ intro:'추자도의 남쪽 섬 하추자도를 걷는 길이에요. 작은 마을과 바닷가, 산길을 이어 걸어요.',
+ s:['신양항','하추자도 마을','바닷가 산길','추자면사무소']},
+{id:'19',from:'조천만세동산',to:'김녕서포구',km:'19.4',t:'6~7시간',lv:'중',area:'제주시 조천읍·구좌읍',k:'조천 구좌 함덕 서우봉 북촌 너븐숭이 김녕',ang:299,
+ intro:'조천에서 김녕까지 걷는 길이에요. 푸른 함덕해수욕장과 서우봉을 지나 4·3의 아픔을 기억하는 북촌 너븐숭이를 만나요.',
+ s:['조천만세동산','함덕해수욕장','서우봉','북촌 너븐숭이 4·3기념관','김녕서포구']},
+{id:'20',from:'김녕서포구',to:'제주해녀박물관',km:'17.6',t:'5~6시간',lv:'중',area:'제주시 구좌읍',k:'구좌 김녕 월정 행원 풍력 세화 하도 해녀',ang:318,
+ intro:'김녕에서 하도까지 동쪽 바다를 따라 걷는 길이에요. 월정리 해변과 줄지어 선 풍력발전기를 지나요.',
+ s:['김녕서포구','김녕 해변','월정리 해변','행원 풍력발전단지','세화 해변','제주해녀박물관']},
+{id:'21',from:'제주해녀박물관',to:'종달바당',km:'11.3',t:'3~4시간',lv:'하',area:'제주시 구좌읍',k:'구좌 하도 해녀 별방진 지미봉 종달',ang:334,
+ intro:'해녀박물관에서 종달리까지 걷는 짧고 편한 길이에요. 옛 성곽 별방진과 지미봉을 지나 제주올레 한 바퀴가 끝나요.',
+ s:['제주해녀박물관','별방진','하도 해변','지미봉','종달바당']}
+];
+var LV={'하':'쉬움','중':'보통','상':'어려움'};
+function getC(id){for(var i=0;i<C.length;i++)if(C[i].id===id)return C[i];return null}
+function cname(c){return c.id+'코스'}
+function croute(c){return c.from===c.to?c.from+' 한 바퀴':c.from+' → '+c.to}
+function cmeta(c){return c.area+' · 약 '+c.km+'km · '+c.t+' · 걷기 난이도 '+LV[c.lv]}
+function norm(s){return (s||'').toLowerCase().replace(/\s+/g,'')}
+function findC(q){
+  var n=norm(q).replace(/코스|올레길|올레/g,'');
+  if(!n)return null;
+  if(/휠체어|무장애/.test(n))return C.filter(function(c){return c.wc});
+  if(n==='섬')return C.filter(function(c){return c.isl});
+  if(/^\d+$/.test(n))return C.filter(function(c){return c.id===n||c.id.indexOf(n+'-')===0});
+  if(/^\d+-\d+$/.test(n))return C.filter(function(c){return c.id===n});
+  if(/^\d+-?[ab]$/.test(n)){var id=n.replace(/-?([ab])$/,'-$1').toUpperCase();return C.filter(function(c){return c.id===id})}
+  return C.filter(function(c){return norm(c.area+c.from+c.to+c.k+c.s.join('')).indexOf(n)>=0});
+}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function ccard(c,full){
+  return '<a class="card ccard'+(c.wc?' wc':'')+'" href="#course-'+c.id+'"><div class="chead"><span class="cno" aria-hidden="true">'+c.id+'</span><div><h2>'+cname(c)+' · '+croute(c)+'</h2><p class="sub" style="font-size:15px;margin-top:2px">'+cmeta(c)+'</p></div></div>'+
+    (full?'<p class="cintro">'+c.intro+'</p>':'')+
+    '<p style="margin-top:8px">'+(c.wc?'<span class="tag ok">✓ 휠체어 구간 있음</span> ':'<span class="tag">무장애 정보 확인 전</span> ')+(c.isl?'<span class="tag">섬 코스</span> ':'')+(full?'<span class="tag">자세히 보기 ›</span>':'')+'</p></a>';
+}
+// 고른 코스 (오늘 코스)
+var cur=getC(localStorage.getItem('olle-course')||'')?localStorage.getItem('olle-course'):'10';
+function setCourse(id){if(!getC(id))return;cur=id;localStorage.setItem('olle-course',id);renderCourse()}
+function renderCourse(){
+  var c=getC(cur);
+  $('#t-course').innerHTML=cname(c)+'<span class="sr">: </span><br><span style="font-size:18px;font-weight:700">'+esc(croute(c))+'</span>';
+  $('#cpick').value=c.id;
+  $('#c-meta').textContent=cmeta(c);
+  $('#c-tags').innerHTML=(c.wc?'<span class="tag ok">✓ 휠체어 구간 있음</span>':'<span class="tag">무장애 정보 확인 전</span>')+'<span class="tag">걷기 난이도 '+LV[c.lv]+'</span>'+(c.isl?'<span class="tag">섬 코스 · 배로 이동</span>':'');
+  $('#c-intro').textContent=c.intro;
+  $('#c-sights').innerHTML=c.s.map(function(x,i){return '<li><b>'+(i===0?'출발':i===c.s.length-1?'도착':i)+'</b>'+esc(x)+'</li>'}).join('');
+  var w=$('#c-wc');
+  if(c.wc){w.className='card wc';w.innerHTML='<h2>휠체어 구간</h2><p style="font-size:17px;font-weight:700;color:var(--ink);line-height:1.5">'+c.wc.w+'</p><p class="sub" style="margin-top:6px">'+c.wc.n+'</p><p class="src">출처: '+c.wc.src+'. 가기 전에 현장 상황을 한 번 더 확인해 주세요.</p>'}
+  else{w.className='card';w.innerHTML='<h2>무장애 정보</h2><p class="sub">이 코스는 아직 휠체어로 갈 수 있는 구간을 확인하지 못했어요. 현장 조사와 장애인 단체 검증 뒤에 알려 드릴게요.</p><a class="btn line" href="#map" data-setf="wc" style="margin-top:10px">휠체어 구간 있는 코스 보기</a>'}
+  $('#today-name').textContent=cname(c)+' · '+croute(c);
+  $('#today-steps').innerHTML=c.s.map(function(x,i){return '<li><b>'+(i+1)+'</b>'+esc(x)+'</li>'}).join('');
+}
+$('#cpick').innerHTML=C.map(function(c){return '<option value="'+c.id+'">'+cname(c)+' · '+esc(croute(c))+'</option>'}).join('');
+$('#cpick').addEventListener('change',function(){location.hash='#course-'+this.value});
+// 지도: 코스 위치 그림과 목록
+var mf='all';
+function pos(c){if(c.x)return [c.x,c.y];var a=c.ang*Math.PI/180,r=c.r||1;return [168+138*r*Math.cos(a),122+70*r*Math.sin(a)]}
+function renderMap(){
+  var q=$('#mq').value, hit=findC(q);
+  var list=C.filter(function(c){return (mf==='all')||(mf==='wc'&&c.wc)||(mf==='easy'&&c.lv==='하')||(mf==='island'&&c.isl)}).filter(function(c){return !hit||hit.indexOf(c)>=0});
+  var svg='<rect x="10" y="6" width="78" height="40" rx="8" fill="#E3EEEC" stroke="#8FB0AD" stroke-dasharray="3 3"/><text x="49" y="42" font-size="8" text-anchor="middle" fill="#44585A">추자도 (북쪽 바다)</text>'+
+    '<ellipse cx="168" cy="122" rx="138" ry="70" fill="#F7F5EE" stroke="#8FB0AD" stroke-width="2"/>'+
+    '<path d="M156 128 L168 108 L180 128 Z" fill="#B8DAD4"/><text x="168" y="140" font-size="9" text-anchor="middle" fill="#44585A">한라산</text>'+
+    '<text x="330" y="20" font-size="9" font-weight="700" text-anchor="middle" fill="#44585A">↑ 북</text>';
+  C.forEach(function(c){
+    var p=pos(c), on=list.indexOf(c)>=0, w=10+c.id.length*5.6;
+    svg+='<a href="#course-'+c.id+'" tabindex="-1"><g opacity="'+(on?1:.25)+'"><rect x="'+(p[0]-w/2)+'" y="'+(p[1]-8)+'" width="'+w+'" height="16" rx="8" fill="'+(c.wc?'#1F7A74':'#fff')+'" stroke="'+(c.id===cur?'#F5A142':'#0E3B43')+'" stroke-width="'+(c.id===cur?3:1.5)+'"/><text x="'+p[0]+'" y="'+(p[1]+3.5)+'" font-size="9" font-weight="700" text-anchor="middle" fill="'+(c.wc?'#fff':'#0E3B43')+'">'+c.id+'</text></g></a>';
+  });
+  $('#olmap').innerHTML=svg;
+  $('#m-count').textContent='제주올레 코스 '+C.length+'개 중 '+list.length+'개'+(list.length?'':' · 조건을 바꿔 보세요');
+  $('#m-list').innerHTML=list.map(function(c){return ccard(c,false)}).join('');
+}
+function setFilter(f){mf=f;document.querySelectorAll('#filters .chip').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===f)});renderMap()}
+document.querySelectorAll('#filters .chip').forEach(function(b){b.addEventListener('click',function(){setFilter(b.dataset.f)})});
+$('#mq').addEventListener('input',renderMap);
+document.addEventListener('click',function(ev){var a=ev.target.closest('[data-setf]');if(a){$('#mq').value='';setFilter(a.dataset.setf)}});
+// 홈: 지역·코스 검색
+function renderFind(){
+  var q=$('#hq').value, r=findC(q);
+  if(r===null){$('#hq-status').textContent='';$('#hq-res').innerHTML='';$('#hq-hint').hidden=false;return}
+  $('#hq-hint').hidden=r.length>0;
+  var wcN=r.filter(function(c){return c.wc}).length;
+  $('#hq-status').textContent=r.length?'‘'+q.trim()+'’ 올레 코스 '+r.length+'개'+(wcN?' · 휠체어 구간 있는 코스 '+wcN+'개':''):'‘'+q.trim()+'’에 맞는 코스가 없어요. 지역 이름(예: 한림, 애월)이나 코스 번호로 찾아보세요.';
+  $('#hq-res').innerHTML=r.map(function(c){return ccard(c,true)}).join('');
+}
+$('#hq').addEventListener('input',renderFind);
+document.querySelectorAll('#hq-hint .chip').forEach(function(b){b.addEventListener('click',function(){$('#hq').value=b.textContent;renderFind();$('#hq').focus()})});
+renderCourse();renderMap();
+var lastId=null;
 function show(){
   var id=(location.hash||'').slice(1);
+  var cm=id.match(/^course-(.+)$/);if(cm){setCourse(decodeURIComponent(cm[1]));renderMap();id='course'}
+  if(id==='course')$('#course .back').setAttribute('href','#'+(lastId&&lastId!=='course'?lastId:'home'));
+  if(id)lastId=id;
   if(!id) id=localStorage.getItem('olle-mode')?'home':'start';
   if(!document.getElementById(id)) id='home';
   document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('on',s.id===id)});
@@ -361,7 +542,7 @@ document.addEventListener('click',function(ev){
   if(b.dataset.confirm&&!confirm(b.dataset.confirm))return;
   toast(b.dataset.toast);
 });
-document.querySelectorAll('.opt[aria-pressed],.chip[aria-pressed]').forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')})});
+document.querySelectorAll('#modes .opt[aria-pressed]').forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')})});
 document.querySelectorAll('[role=radio]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('[role=radio]').forEach(function(x){x.setAttribute('aria-checked',x===b)})})});
 document.querySelectorAll('[role=tab]').forEach(function(t){t.addEventListener('click',function(){
   t.parentNode.querySelectorAll('[role=tab]').forEach(function(x){x.setAttribute('aria-selected',x===t);document.getElementById(x.getAttribute('aria-controls')).classList.toggle('on',x===t)})})});
@@ -375,7 +556,13 @@ $('#go').addEventListener('click',function(){var m=modeText();localStorage.setIt
 // 길벗
 var answers={'근처 화장실':'350m 앞에 장애인 화장실이 있어요. 지금 열려 있고, 입구에 경사로가 있어요.','쉬어 갈 곳':'200m 앞 쉼터에 그늘 벤치가 있어요. 휠체어 자리도 넉넉해요.','이야기 듣기':'외돌개 이야기를 들려 드릴게요. 해설 탭에서 수어와 자막으로도 볼 수 있어요.','일정 다시 짜기':'바람이 세지기 전에 해안 구간을 먼저 걷도록 바꿔 볼게요.'};
 function say(cls,t){var p=document.createElement('p');p.className='msg '+cls;p.textContent=t;$('#log').appendChild(p);var s=$('#chat');s.scrollTop=s.scrollHeight}
-function ask(t){if(!t)return;say('me',t);setTimeout(function(){say('bot',answers[t]||'알아볼게요. 조금만 기다려 주세요. 확실하지 않으면 솔직하게 말씀드릴게요.')},400)}
+function courseAnswer(t){
+  var m=t.match(/(\d+(?:-\d|-?[AaBb])?)\s*코스/);if(!m)return null;
+  var r=findC(m[1]);if(!r||!r.length)return null;var c=r[0];
+  return cname(c)+'는 '+croute(c)+', 약 '+c.km+'km('+c.t+')예요. '+(c.wc?'휠체어 구간이 있어요: '+c.wc.w+'. '+c.wc.n:'휠체어로 갈 수 있는 구간은 아직 확인하지 못했어요. 휠체어 구간이 있는 1·10·12·14코스를 먼저 추천해요.');
+}
+function ask(t){if(!t)return;say('me',t);setTimeout(function(){say('bot',answers[t]||courseAnswer(t)||'알아볼게요. 조금만 기다려 주세요. 확실하지 않으면 솔직하게 말씀드릴게요.')},400)}
+$('#c-ask').addEventListener('click',function(){var c=getC(cur);location.hash='#chat';setTimeout(function(){ask(cname(c)+' 휠체어로 걸을 수 있어?')},60)});
 document.querySelectorAll('#quick .chip').forEach(function(c){c.addEventListener('click',function(){ask(c.textContent)})});
 $('#ask').addEventListener('submit',function(e){e.preventDefault();ask($('#q').value.trim());$('#q').value=''});
 $('#other').addEventListener('click',function(){$('#cafe h2').textContent='15:30 [다른 카페 이름]에서 쉬기';$('#cafe .sub').textContent='경사로 · 장애인 화장실 · 넓은 통로 · 주차 2칸'});
