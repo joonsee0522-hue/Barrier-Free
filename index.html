@@ -131,11 +131,12 @@ select.pick{width:100%;height:48px;border-radius:14px;border:2px solid var(--lin
 .hmap{padding-bottom:14px}
 .hmap-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .hmap-head a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--sea);font-size:16px}
-#homemap{height:220px;margin-top:6px}
+#homemap,#homemap.leaflet-container{height:220px;margin-top:6px;background:#AAD3DF url(images/jeju-map.jpg) center/cover no-repeat}
+#homemap .map-off{position:absolute;left:8px;right:8px;bottom:8px;margin:0;padding:8px 10px;background:rgba(255,255,255,.92);border-radius:10px;font-size:14px}
 #homemap .leaflet-control-attribution{font-size:10px}
 .hmap .legend{margin-top:8px;flex-wrap:wrap}
 .hmap-btns{margin-top:10px}
-.hmap-btns .btn{flex:1;font-size:15px}
+.hmap-btns .btn{flex:1;font-size:15px;padding:0 6px;white-space:nowrap}
 /* PC 버전: 1024px 이상에서는 휴대폰 틀 대신 왼쪽 메뉴 + 넓은 본문 */
 @media (min-width:1024px){
 body{display:block;min-height:0;background:var(--sand)}
@@ -243,7 +244,7 @@ select.pick{max-width:560px}
 <div class="hmap-head"><h2>한눈에 보는 올레 지도</h2><a href="#map">크게 보기 ›</a></div>
 <div class="map" id="homemap" aria-hidden="true"></div>
 <p class="legend"><span><i style="background:#1F7A74;border-radius:7px"></i>휠체어 구간 있음</span><span><i style="background:#fff;border:3px solid #F5A142;border-radius:7px"></i>오늘 코스</span></p>
-<div class="row hmap-btns"><a class="btn line" href="#map" data-setf="wc">휠체어 구간 4곳</a><a class="btn line" href="#map" data-setf="rent">휠체어 대여</a><a class="btn line" href="#map" data-setv="list">코스 목록</a></div>
+<div class="row hmap-btns"><a class="btn line" href="#map" data-setf="wc" aria-label="휠체어 구간 있는 코스 4곳 보기">휠체어 구간</a><a class="btn line" href="#map" data-setf="rent" aria-label="휠체어 빌리는 곳 보기">휠체어 대여</a><a class="btn line" href="#map" data-setv="list" aria-label="코스 목록 보기">코스 목록</a></div>
 </div>
 <div class="card dark">
 <p class="sub" style="color:var(--tang);font-weight:700">오늘의 추천</p>
@@ -593,6 +594,7 @@ function initMap(){
     m.bindPopup(gr.cs.map(function(c){return '<b>'+cname(c)+'</b><br>'+esc(croute(c))+'<br>약 '+c.km+'km · '+c.t+'<br>'+(c.wc?'✓ 휠체어 구간 있음':'무장애 정보 확인 전')+'<br><a class="pop" href="#course-'+c.id+'">'+cname(c)+' 자세히 보기 ›</a>'}).join('<hr style="border:none;border-top:1px solid #D8D3C4;margin:6px 0">'));
     m.addTo(lmap);marks[k]={m:m,cs:gr.cs};
   });
+  if(window.ResizeObserver){var mel=$('#olmap'),mw=0;new ResizeObserver(function(){var w=mel.clientWidth;if(w&&w!==mw){mw=w;lmap.invalidateSize();renderMap()}}).observe(mel)}
   rmarks={};
   R.forEach(function(r){var m=L.marker(r.g,{keyboard:false,title:r.n,icon:L.divIcon({className:'',html:'<span class="olr'+(r.k==='water'?' water':'')+'">'+(r.k==='water'?'수상':'대여')+'</span>',iconSize:null,iconAnchor:[18,12]})});m.bindPopup('<b>'+r.n+'</b><br>'+(r.k==='water'?'바다용 수상휠체어':'일반 휠체어')+' · '+r.fee+'<br>'+r.how+'<br>'+r.h+(r.tel?'<br><a class="pop" href="tel:'+r.tel.replace(/-/g,'')+'">전화 '+r.tel+'</a>':''));m.addTo(lmap);rmarks[r.id]=m});
 }
@@ -631,7 +633,7 @@ function openMap(){initMap();if(lmap)setTimeout(function(){lmap.invalidateSize()
 // 홈: 한눈에 보는 올레 지도 (보기용 작은 지도, 누르면 코스 열기)
 var hmap=null, HOMEB=[[33.20,126.16],[33.56,126.96]];
 function openHome(){
-  if(!window.L){if(!hmap){hmap=1;$('#homemap').innerHTML='<p class="map-off">지도를 불러오지 못했어요. 아래 "코스 목록 보기"를 눌러 주세요.</p>'}return}
+  if(!window.L){if(!hmap){hmap=1;$('#homemap').innerHTML='<p class="map-off">번호 지도를 불러오지 못했어요. 아래 버튼으로 코스를 찾아보세요. (지도 © OpenStreetMap 기여자)</p>'}return}
   if(hmap&&hmap!==1){setTimeout(function(){hmap.invalidateSize();hmap.fitBounds(HOMEB,{padding:[10,30]});paintHome()},0);return}
   hmap=L.map('homemap',{zoomControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,touchZoom:false,boxZoom:false,keyboard:false,zoomSnap:0.25,attributionControl:true}).fitBounds(ISLAND);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(hmap);
@@ -646,6 +648,8 @@ function openHome(){
   });
 
   setTimeout(function(){hmap.invalidateSize();hmap.fitBounds(HOMEB,{padding:[10,30]});paintHome()},0);
+  // 화면이 숨겨진 채로 만들어졌거나 크기가 바뀌면 다시 그리기
+  if(window.ResizeObserver){var hel=$('#homemap'),hw=0;new ResizeObserver(function(){var w=hel.clientWidth;if(w&&w!==hw){hw=w;hmap.invalidateSize();hmap.fitBounds(HOMEB,{padding:[10,30]});paintHome()}}).observe(hel)}
 }
 function paintHome(){
   if(!hmap||hmap===1)return;
