@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모두의올레 발표자료: 쉬멍 걸으멍</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{--ink:#0E3B43;--sea:#1F7A74;--tang:#F5A142;--sand:#F7F5EE;--line:#D8D3C4;--sub:#44585A;--tint:#E3EEEC;--peach:#FBE3C4;--eye:#A84F08;--deep:#164B54}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0A2A30;font-family:'Noto Sans KR',sans-serif;word-break:keep-all;color:#14302F}
+a{color:inherit}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:4px solid var(--tang);outline-offset:2px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;z-index:10;background:#fff;color:var(--ink);padding:10px 14px;border-radius:10px}
+.deck{position:fixed;left:0;right:0;top:0;bottom:64px;overflow:hidden}
+.stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%);transform-origin:center;background:var(--sand);overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.slide{position:absolute;inset:0;padding:52px 72px 64px;display:none;flex-direction:column}
+.slide.on{display:flex}
+.slide.dark{background:var(--ink);color:#fff}
+.eyebrow{font-size:17px;font-weight:700;color:var(--eye);letter-spacing:.04em;margin:0 0 10px}
+.dark .eyebrow{color:var(--tang)}
+h1{font-size:88px;font-weight:900;margin:0;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:40px;font-weight:900;margin:0 0 26px;color:var(--ink);line-height:1.25}
+.dark h2{color:#fff}
+h3{margin:0 0 8px;font-size:22px;color:var(--ink);line-height:1.35}
+.dark h3{color:#fff}
+p{margin:0}
+.lead{font-size:23px;line-height:1.6;color:var(--sub)}
+.dark .lead{color:#CFE3E0}
+.small{font-size:15px;color:var(--sub);line-height:1.5}
+.dark .small{color:#CFE3E0}
+.body{flex:1;min-height:0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.split{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center}
+.split.r{grid-template-columns:1fr 1.35fr}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+.card p,.card li{font-size:18px;line-height:1.6;color:var(--sub)}
+.card ul{margin:6px 0 0;padding-left:20px}
+.dark .card{background:var(--deep);border-color:var(--deep)}
+.dark .card p,.dark .card li{color:#CFE3E0}
+.card.ink{background:var(--ink);border-color:var(--ink)}
+.card.ink h3{color:#fff}.card.ink p{color:#CFE3E0}
+.card.peach{background:var(--peach);border-color:var(--peach)}
+.card.peach p{color:#4A2A08}
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:36px;padding:0 10px;border-radius:18px;background:var(--tint);color:var(--ink);font-weight:900;font-size:16px;margin-bottom:10px}
+.dark .badge{background:var(--tang);color:var(--ink)}
+.card.ink .badge{background:var(--tang)}
+.tag{display:inline-block;font-size:14px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--tint);color:var(--ink);margin:2px 4px 2px 0}
+.tag.ok{background:var(--sea);color:#fff}
+.foot{position:absolute;left:72px;right:72px;bottom:22px;display:flex;justify-content:space-between;font-size:14px;color:var(--sub)}
+.dark .foot{color:#8FB0AD}
+/* 그림 */
+.phones{display:flex;gap:28px;justify-content:center;align-items:flex-start}
+.phones figure{margin:0;text-align:center}
+.phones img{display:block;height:430px;width:auto;border-radius:30px;border:6px solid var(--ink);box-shadow:0 16px 36px rgba(14,59,67,.22);background:#fff}
+figcaption{margin-top:12px;font-size:18px;font-weight:700;color:var(--ink)}
+figcaption span{display:block;font-size:15px;font-weight:400;color:var(--sub);margin-top:2px}
+.browser{border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(14,59,67,.25);background:#fff;border:1px solid var(--line)}
+.browser .bar{height:28px;background:#E9E5DA;display:flex;align-items:center;gap:6px;padding:0 12px}
+.browser .bar i{width:10px;height:10px;border-radius:5px;background:#C9C2B1}
+.browser .bar span{margin-left:10px;font-size:12px;color:var(--sub)}
+.browser img{display:block;width:100%;height:auto}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.shots figure{margin:0}
+.shots figcaption{font-size:17px}
+/* 표 */
+.tbl{width:100%;border-collapse:collapse;font-size:18px;background:#fff;border-radius:16px;overflow:hidden}
+.tbl th,.tbl td{padding:9px 14px;border-bottom:1px solid var(--line);text-align:left;line-height:1.45}
+.tbl th{background:var(--ink);color:#fff;font-size:16px}
+.tbl td.c,.tbl th.c{text-align:center;width:90px}
+.tbl tr:last-child td{border-bottom:none}
+.yes{color:var(--sea);font-weight:900}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* 숫자 그래프 */
+.stat{font-size:52px;font-weight:900;color:var(--ink);line-height:1}
+.dark .stat{color:var(--tang)}
+.bars .row{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:12px;font-size:17px;margin-top:12px;color:var(--ink)}
+.track{height:26px;background:var(--tint);border-radius:6px;overflow:hidden}
+.fill{height:100%;background:var(--sea);border-radius:0 6px 6px 0}
+.fill.t{background:var(--tang)}
+.bars .v{font-weight:900;text-align:right}
+.donut{width:170px;height:170px;border-radius:50%;background:conic-gradient(var(--sea) 0 31.5%,var(--tint) 0);position:relative;margin:6px auto 0}
+.donut::after{content:"";position:absolute;inset:34px;border-radius:50%;background:#fff}
+.donut b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1;font-size:30px;font-weight:900;color:var(--ink)}
+/* 흐름 */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:f}
+.flow .card{position:relative}
+.arrow{font-size:28px;color:var(--tang);font-weight:900;display:flex;align-items:center;justify-content:center}
+.steps4{display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr 40px 1fr;align-items:stretch}
+.steps3{display:grid;grid-template-columns:1fr 48px 1fr 48px 1fr;align-items:stretch}
+.tree{display:flex;flex-direction:column;align-items:center;gap:16px}
+.node{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:14px 16px;font-size:21px;font-weight:700;color:var(--ink);text-align:center}
+.node.main{background:var(--ink);color:#fff}
+.node small{display:block;font-size:15px;font-weight:400;color:var(--sub);margin-top:2px}
+.node.main small{color:#CFE3E0}
+.tabsrow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;width:100%}
+.down{font-size:17px;color:var(--eye);font-weight:700}
+.sw{display:flex;gap:12px;margin-top:8px}
+.sw div{flex:1;border-radius:14px;padding:46px 12px 10px;font-size:14px;font-weight:700}
+.links li{font-size:19px;line-height:1.5;margin:6px 0}
+.links a{color:var(--ink);font-weight:700}
+.links span{color:var(--sub);font-size:15px;display:block;word-break:break-all}
+.big-q{font-size:26px;line-height:1.6;color:var(--ink);font-weight:700}
+.hr{height:4px;width:72px;background:var(--tang);border-radius:2px;margin:22px 0}
+/* 아래 조작 막대 */
+.ctrl{position:fixed;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;justify-content:center;gap:12px;background:#0A2A30;color:#CFE3E0;font-size:15px}
+.ctrl button{width:48px;height:44px;border-radius:12px;border:1px solid #2E5A60;background:var(--deep);color:#fff;font-size:22px;cursor:pointer}
+.ctrl button:hover{background:var(--sea)}
+.ctrl select{height:44px;border-radius:12px;border:1px solid #2E5A60;background:var(--deep);color:#fff;font:15px 'Noto Sans KR',sans-serif;padding:0 10px;max-width:360px}
+.ctrl .count{min-width:70px;text-align:center;font-weight:700;color:#fff}
+.ctrl .hint{color:#8FB0AD}
+.progress{position:fixed;left:0;bottom:64px;height:4px;background:var(--tang);transition:width .2s}
+/* 휴대폰처럼 좁은 화면: 슬라이드를 위아래로 이어서 보기 */
+@media (max-width:760px){
+  html,body{height:auto;background:var(--sand)}
+  .deck{position:static}
+  .stage{position:static;width:auto;height:auto;transform:none!important;box-shadow:none}
+  .slide{display:flex!important;position:relative;padding:40px 20px 56px;border-bottom:6px solid var(--line)}
+  .g2,.g3,.g4,.split,.split.r,.shots,.flow,.tabsrow{grid-template-columns:1fr}
+  .steps4,.steps3{grid-template-columns:1fr}
+  .steps4 .arrow,.steps3 .arrow{transform:rotate(90deg);height:36px}
+  .phones{flex-wrap:wrap}
+  .phones img{height:auto;width:200px}
+  h1{font-size:48px}h2{font-size:28px}.lead{font-size:18px}
+  .foot{left:20px;right:20px;bottom:16px}
+  .ctrl,.progress{display:none}
+  .tbl{font-size:15px}
+  .split,.g4,.g3,.g2{grid-template-columns:1fr!important;grid-template-rows:none!important}
+  .card[style*="grid-column"]{grid-column:auto!important}
+  .hero-art{height:auto!important}
+  .hero-art .browser{position:static!important;width:100%!important}
+  .hero-art>img{display:none}
+  .sw{flex-wrap:wrap}.sw div{flex:1 1 45%}
+  .tbl th,.tbl td{padding:8px}
+}
+@media print{
+  html,body{height:auto;background:#fff}
+  .deck{position:static}
+  .stage{position:static;transform:none!important;box-shadow:none;width:1280px;height:auto}
+  .slide{display:flex!important;position:relative;height:720px;break-after:page}
+  .ctrl,.progress{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#ctrl">슬라이드 조작 버튼으로 바로 가기</a>
+<main class="deck" id="deck">
+<div class="stage" id="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark" aria-label="표지">
+<div class="split" style="flex:1">
+<div>
+<p class="eyebrow">제주 무장애 올레 AI Agent 서비스 기획</p>
+<h1>모두의올레</h1>
+<p class="lead" style="font-size:30px;color:#fff;margin-top:14px;font-weight:700">쉬멍 걸으멍,<br>쉬어 가도 괜찮은 제주 올레</p>
+<div class="hr"></div>
+<p class="lead">장애인과 이동약자가 올레길을 쉬어 가며 끝까지 즐기도록<br>동선·화장실·해설을 먼저 챙기는 무장애 AI 길벗</p>
+<p class="small" style="margin-top:22px">모바일 앱 + 카카오톡 챗봇 · AI Agent "올레 길벗"</p>
+</div>
+<div class="hero-art" style="position:relative;height:520px">
+<div class="browser" style="position:absolute;right:0;top:30px;width:560px"><div class="bar"><i></i><i></i><i></i><span>모두의올레 앱 · PC</span></div><img src="images/pc-app-home.jpg" alt="모두의올레 앱 PC 화면. 왼쪽 메뉴와 오늘의 추천 일정이 보여요."></div>
+<img src="images/screen-home.png" alt="모두의올레 앱 휴대폰 홈 화면" style="position:absolute;left:0;bottom:0;height:360px;border-radius:26px;border:6px solid #0A2A30;box-shadow:0 18px 40px rgba(0,0,0,.4)">
+</div>
+</div>
+</section>
+
+<!-- 2 차례 -->
+<section class="slide" aria-label="차례">
+<p class="eyebrow">차례</p>
+<h2>오늘 이야기할 것</h2>
+<div class="g3 body" style="grid-template-rows:1fr 1fr">
+<div class="card"><span class="badge">01</span><h3>왜 필요한가</h3><p>숫자로 본 문제, 현장의 다섯 가지 어려움, 우리가 만난 사람들</p></div>
+<div class="card"><span class="badge">02</span><h3>무엇을 만드나</h3><p>해결 방법, 콘셉트 "쉬멍 걸으멍", 올레 길벗이 하는 일, 기능 9가지</p></div>
+<div class="card"><span class="badge">03</span><h3>어떻게 생겼나</h3><p>앱 휴대폰 화면, 앱 PC 버전, 카카오톡 챗봇, 서비스 웹사이트</p></div>
+<div class="card"><span class="badge">04</span><h3>어떻게 만들었나</h3><p>화면 점검 v1→v3, 접근성 기준, 3일간의 과정, 산출물</p></div>
+<div class="card"><span class="badge">05</span><h3>앞으로</h3><p>데이터와 도구, 협력 기관, 보완 방향, 운영 단계, 기대 효과</p></div>
+<div class="card ink"><span class="badge">▶</span><h3>직접 보기</h3><p>모든 결과물은 GitHub Pages 인터넷 주소로 바로 열어 볼 수 있어요.</p></div>
+</div>
+</section>
+
+<!-- 3 구분 -->
+<section class="slide dark" aria-label="01 왜 필요한가">
+<div style="margin:auto 0"><p class="eyebrow">01</p><h1 style="font-size:72px">왜 필요한가</h1><p class="lead" style="margin-top:18px">"갈 수 있을지 몰라서 아예 안 가는 곳이 많아요."<br><span class="small">페르소나 박지현 (휠체어 이용자)</span></p></div>
+</section>
+
+<!-- 4 숫자로 본 문제 -->
+<section class="slide" aria-label="숫자로 본 문제">
+<p class="eyebrow">숫자로 본 문제</p>
+<h2>장애인 10명 중 9명이 여행이 불편하다고 답했어요</h2>
+<div class="g3 body">
+<div class="card">
+<h3>여행이 불편한 이유</h3>
+<p class="small">장애인 응답자 %, 100% 기준</p>
+<div class="bars" style="margin-top:8px">
+<div class="row"><span>여행 여건 불편</span><div class="track"><div class="fill" style="width:87.4%"></div></div><span class="v">87.4%</span></div>
+<div class="row"><span>이동 편의시설 부족</span><div class="track"><div class="fill" style="width:74.1%"></div></div><span class="v">74.1%</span></div>
+</div>
+<p class="small" style="margin-top:20px">출처: 한국소비자원 장애인 여행실태 조사 (2015)</p>
+</div>
+<div class="card">
+<h3>여행 서비스 만족도</h3>
+<p class="small">5점 만점</p>
+<div class="bars" style="margin-top:8px">
+<div class="row" style="grid-template-columns:90px 1fr 56px"><span>장애인</span><div class="track"><div class="fill t" style="width:48%"></div></div><span class="v">2.4점</span></div>
+<div class="row" style="grid-template-columns:90px 1fr 56px"><span>국민 평균</span><div class="track"><div class="fill" style="width:76%"></div></div><span class="v">3.8점</span></div>
+</div>
+<p style="margin-top:16px;font-weight:700;color:var(--ink)">국민 평균보다 1.4점 낮아요.</p>
+<p class="small" style="margin-top:8px">출처: 한국관광공사 조사, 세계일보 보도 (2014)</p>
+</div>
+<div class="card" style="text-align:center">
+<h3>국민 중 교통약자</h3>
+<div class="donut" role="img" aria-label="국민 중 교통약자 비율 31.5%"><b>31.5%</b></div>
+<p style="margin-top:12px;font-weight:700;color:var(--ink)">세 명 중 한 명, 약 1,613만 명</p>
+<p class="small" style="margin-top:8px">출처: 국토교통부 발표, 뉴시스 보도 (2024년 기준)</p>
+</div>
+</div>
+</section>
+
+<!-- 5 다섯 가지 문제 -->
+<section class="slide" aria-label="현장의 다섯 가지 어려움">
+<p class="eyebrow">현장의 어려움</p>
+<h2>가 보기 전에는 알 수 없는 것이 너무 많아요</h2>
+<div class="g3 body" style="grid-template-rows:1fr 1fr">
+<div class="card"><span class="badge">1</span><h3>정보가 흩어져 있어요</h3><p>기관 누리집, 지자체 자료, 블로그와 커뮤니티를 여행 전에 직접 모아야 해요.</p></div>
+<div class="card"><span class="badge">2</span><h3>동선을 미리 알 수 없어요</h3><p>구간마다 경사, 노면, 계단, 길 폭이 다르지만 "휠체어로 갈 수 있나"를 한눈에 알려 주는 곳이 드물어요.</p></div>
+<div class="card peach"><span class="badge">3</span><h3>화장실이 가장 큰 걱정이에요</h3><p>위치, 개방 시간, 고장·잠김 여부를 현장에 가서야 알게 돼요.</p></div>
+<div class="card"><span class="badge">4</span><h3>해설이 눈으로 읽는 글뿐이에요</h3><p>작은 글자와 어려운 말의 안내판은 시각장애인, 발달장애인, 고령자에게 닿지 않아요.</p></div>
+<div class="card"><span class="badge">5</span><h3>현장 상황이 자주 바뀌어요</h3><p>공사, 강풍, 시설 고장처럼 바뀐 정보가 제때 반영되지 않아요.</p></div>
+<div class="card ink"><h3>그래서</h3><p>떠나기 전부터 걷는 동안까지, 한 곳에서 미리 알려 주는 길벗이 필요해요.</p></div>
+</div>
+</section>
+
+<!-- 6 페르소나 -->
+<section class="slide" aria-label="우리가 만난 사람들">
+<p class="eyebrow">페르소나 (공개 조사를 바탕으로 만든 가상의 인물)</p>
+<h2>방식은 달라도, 같은 올레를 걷고 싶어요</h2>
+<div class="g4 body">
+<div class="card"><span class="tag ok">휠체어</span><h3 style="margin-top:8px">박지현 (34)</h3><p>친구와 2박 3일 렌터카 여행</p><p style="margin-top:10px;color:var(--ink)"><b>필요한 것</b><br>갈 수 있는 구간·화장실·카페를 묶은 일정</p><p class="small" style="margin-top:12px">"갈 수 있을지 몰라서 아예 안 가는 곳이 많아요."</p></div>
+<div class="card"><span class="tag ok">시각</span><h3 style="margin-top:8px">이도윤 (52)</h3><p>전맹, 안내견과 함께 가까운 올레</p><p style="margin-top:10px;color:var(--ink)"><b>필요한 것</b><br>화면 없이 말로 묻고 소리로 듣기</p><p class="small" style="margin-top:12px">"눈 대신 귀로 제주를 보고 싶어요."</p></div>
+<div class="card"><span class="tag ok">청각</span><h3 style="margin-top:8px">최하늘 (27)</h3><p>농인, 한국수어가 첫 언어, 혼자 여행</p><p style="margin-top:10px;color:var(--ink)"><b>필요한 것</b><br>수어·자막 해설, 글로 묻는 챗봇</p><p class="small" style="margin-top:12px">"소리 없이도 이야기를 즐길 수 있으면 좋겠어요."</p></div>
+<div class="card"><span class="tag ok">보호자</span><h3 style="margin-top:8px">정은숙 (61)</h3><p>보행보조기 쓰는 어머니와 동행</p><p style="margin-top:10px;color:var(--ink)"><b>필요한 것</b><br>쉼터·화장실 간격, 위치 공유</p><p class="small" style="margin-top:12px">자주 쉬어야 하고, 일정을 짜는 사람</p></div>
+</div>
+</section>
+
+<!-- 7 원칙 -->
+<section class="slide" aria-label="서비스 원칙">
+<p class="eyebrow">페르소나에서 나온 원칙</p>
+<h2>네 가지 약속</h2>
+<div class="g2 body" style="grid-template-rows:1fr 1fr">
+<div class="card"><span class="badge">1</span><h3>갈 수 있는지 먼저</h3><p>모든 장소에 경사로, 화장실, 길 상태를 먼저 보여 줘요.</p></div>
+<div class="card"><span class="badge">2</span><h3>보지 않아도, 듣지 않아도</h3><p>음성 우선 모드와 수어·자막 해설로 같은 이야기를 전해요.</p></div>
+<div class="card"><span class="badge">3</span><h3>앱이 없어도 카카오톡으로</h3><p>앱을 설치하기 전에도 챗봇으로 묻고 일정을 받아요.</p></div>
+<div class="card"><span class="badge">4</span><h3>쉬어 가도 괜찮게</h3><p>올레 구간 사이에 무장애 카페와 쉼터를 넣어 하루 여행으로 묶어요.</p></div>
+</div>
+</section>
+
+<!-- 8 구분 -->
+<section class="slide dark" aria-label="02 무엇을 만드나">
+<div style="margin:auto 0"><p class="eyebrow">02</p><h1 style="font-size:72px">무엇을 만드나</h1><p class="lead" style="margin-top:18px">모바일 앱 + 카카오톡 챗봇, 그리고 AI Agent "올레 길벗"</p></div>
+</section>
+
+<!-- 9 해결 -->
+<section class="slide" aria-label="해결 방법">
+<p class="eyebrow">해결 방법</p>
+<h2>알고, 고르고, 쓰고, 나눠요</h2>
+<div class="steps4">
+<div class="card"><span class="badge">알기</span><h3>지역별 무장애 현황</h3><p>읍·면·동별 관광지·화장실·쉼터 분포를 지도로</p><p class="small" style="margin-top:8px">앱 지도</p></div>
+<div class="arrow" aria-hidden="true">→</div>
+<div class="card"><span class="badge">고르기</span><h3>내 몸에 맞는 일정</h3><p>올레 구간 + 주변 관광지 + 쉬어 갈 카페를 하루로</p><p class="small" style="margin-top:8px">앱 + 챗봇</p></div>
+<div class="arrow" aria-hidden="true">→</div>
+<div class="card"><span class="badge">쓰기</span><h3>걷는 동안 바로</h3><p>다음 화장실, 남은 경사, 현장 이야기를 음성·쉬운 말로</p><p class="small" style="margin-top:8px">앱 해설 + 챗봇</p></div>
+<div class="arrow" aria-hidden="true">→</div>
+<div class="card"><span class="badge">나누기</span><h3>제보로 새로 고침</h3><p>사진 제보와 후기로 정보를 계속 최신으로</p><p class="small" style="margin-top:8px">앱 제보</p></div>
+</div>
+<div class="card peach" style="margin-top:24px"><p><b>올레</b>는 제주어로 "큰길에서 집 앞까지 이어지는 좁은 골목길"이에요. 모두의올레는 그 말 그대로 <b>누구에게나 집 앞까지 이어지는 길</b>을 목표로 해요.</p></div>
+</section>
+
+<!-- 10 콘셉트 -->
+<section class="slide" aria-label="콘셉트 쉬멍 걸으멍">
+<p class="eyebrow">콘셉트</p>
+<h2>쉬멍 걸으멍: 쉬면서, 걸으면서</h2>
+<div class="g2 body">
+<div>
+<p class="lead">빨리, 멀리 가는 여행이 아니라 <b style="color:var(--ink)">내 몸에 맞는 속도로 쉬어 가며 끝까지 즐기는 올레</b>를 약속해요.</p>
+<div style="margin-top:18px"><span class="tag ok">안심: 가기 전에 알 수 있다</span> <span class="tag ok">다정함: 재촉하지 않는다</span> <span class="tag ok">함께: 방식이 달라도 같은 이야기</span></div>
+<div class="sw" style="margin-top:22px">
+<div style="background:#0E3B43;color:#fff">현무암 밤바다<br>#0E3B43</div>
+<div style="background:#1F7A74;color:#fff">올레 바다<br>#1F7A74</div>
+<div style="background:#F5A142;color:#0E3B43">감귤<br>#F5A142</div>
+<div style="background:#F7F5EE;color:#0E3B43;border:1px solid #D8D3C4">모래<br>#F7F5EE</div>
+</div>
+</div>
+<div class="card">
+<h3>말투: 다정한 존댓말, 짧고 쉬운 말</h3>
+<p style="margin-top:8px"><s>접근 불가 구간입니다</s></p>
+<p style="color:var(--ink);font-weight:700">→ 이 구간은 계단이 있어요. 옆길로 갈까요?</p>
+<p style="margin-top:12px"><s>오류가 발생했습니다</s></p>
+<p style="color:var(--ink);font-weight:700">→ 잠깐 연결이 끊겼어요. 다시 해 볼게요.</p>
+<p style="margin-top:12px">제주어는 한 스푼: "혼저옵서예, 어서 오세요"</p>
+<p class="small" style="margin-top:12px">앱은 걷는 동안 손에 든 지도와 해설사, 카카오톡 챗봇은 떠나기 전과 걷다가 묻는 길벗이에요.</p>
+</div>
+</div>
+</section>
+
+<!-- 11 Agent -->
+<section class="slide" aria-label="올레 길벗이 스스로 하는 일">
+<p class="eyebrow">AI Agent "올레 길벗"</p>
+<h2>하나하나 시키지 않아도 알아서 해요</h2>
+<div class="g4 body" style="grid-template-rows:1fr 1fr">
+<div class="card"><span class="badge">1</span><h3>내 몸에 맞게 기억</h3><p>처음 고른 이동 방식을 모든 추천에 반영</p></div>
+<div class="card"><span class="badge">2</span><h3>동선 짜기</h3><p>올레 구간 + 무장애 관광지 + 카페를 하루 일정으로</p></div>
+<div class="card"><span class="badge">3</span><h3>화장실 간격 맞추기</h3><p>일정 안에 장애인 화장실이 들어오게, 가까워지면 미리 알림</p></div>
+<div class="card"><span class="badge">4</span><h3>현장 해설 틀기</h3><p>이야기 지점에서 음성·자막 자동 재생, 쉬운 말로 바꾸기</p></div>
+<div class="card"><span class="badge">5</span><h3>상황 바뀌면 다시 짜기</h3><p>비, 강풍, 공사, 고장 제보가 오면 대체 구간 제안</p></div>
+<div class="card"><span class="badge">6</span><h3>시설 정보 확인</h3><p>"마지막 확인 3일 전"처럼 출처와 날짜를 함께</p></div>
+<div class="card"><span class="badge">7</span><h3>쉬어 가기 제안</h3><p>걸은 시간과 거리를 보고 가까운 쉼터·그늘 안내</p></div>
+<div class="card ink"><h3>하지 않는 일</h3><p>길이 안전한지 최종 판단하지 않아요. 위험할 수 있으면 경고하고 현장 확인을 권해요.</p></div>
+</div>
+</section>
+
+<!-- 12 기능 -->
+<section class="slide" aria-label="기능 9가지">
+<p class="eyebrow">기능 목록</p>
+<h2>앱과 챗봇이 나눠 맡는 기능 9가지</h2>
+<table class="tbl">
+<thead><tr><th style="width:70px">번호</th><th>기능</th><th class="c">앱</th><th class="c">챗봇</th></tr></thead>
+<tbody>
+<tr><td>F1</td><td>내 이동 방식 설정 (휠체어, 보행보조, 시각, 청각, 쉬운 말)</td><td class="c yes">●<span class="sr">있음</span></td><td class="c yes">●<span class="sr">있음</span></td></tr>
+<tr><td>F2</td><td>무장애 지도 (시설 분포, 필터, 목록으로 보기·듣기)</td><td class="c yes">●<span class="sr">있음</span></td><td class="c"></td></tr>
+<tr><td>F3</td><td>맞춤 하루 일정 (올레 구간 + 무장애 카페·관광지 + 화장실)</td><td class="c yes">●<span class="sr">있음</span></td><td class="c yes">●<span class="sr">있음</span></td></tr>
+<tr><td>F4</td><td>가까운 장애인 화장실 찾기</td><td class="c yes">●<span class="sr">있음</span></td><td class="c yes">●<span class="sr">있음</span></td></tr>
+<tr><td>F5</td><td>현장 이야기 해설 (음성, 쉬운 말, 수어, 자막)</td><td class="c yes">●<span class="sr">있음</span></td><td class="c yes">●<span class="sr">있음</span></td></tr>
+<tr><td>F6</td><td>음성 우선 모드 (화면 전체가 말하기 버튼, 진동 길 안내)</td><td class="c yes">●<span class="sr">있음</span></td><td class="c"></td></tr>
+<tr><td>F7</td><td>상황 알림과 일정 다시 짜기 (강풍, 공사, 고장)</td><td class="c yes">●<span class="sr">있음</span></td><td class="c yes">●<span class="sr">있음</span></td></tr>
+<tr><td>F8</td><td>제보하기 (사진, 고장, 공사, 후기)</td><td class="c yes">●<span class="sr">있음</span></td><td class="c yes">●<span class="sr">있음</span></td></tr>
+<tr><td>F9</td><td>보호자에게 위치 공유</td><td class="c yes">●<span class="sr">있음</span></td><td class="c"></td></tr>
+</tbody>
+</table>
+</section>
+
+<!-- 13 메뉴 구조 -->
+<section class="slide" aria-label="화면 구성">
+<p class="eyebrow">메뉴 구조</p>
+<h2>화면 8개, 아래쪽 탭 5개</h2>
+<div class="split body" style="grid-template-columns:1.5fr 1fr;align-items:start">
+<div class="tree">
+<div class="node main">S0 시작<small>나는 이렇게 다녀요: 이동 방식 고르기</small></div>
+<p class="down">↓ 고른 방식이 모든 화면에 반영돼요</p>
+<div class="tabsrow">
+<div class="node">S1 홈<small>추천 일정</small></div>
+<div class="node">S2 지도<small>시설 분포</small></div>
+<div class="node">S4 해설<small>4가지 방식</small></div>
+<div class="node">S5 길벗<small>챗봇</small></div>
+<div class="node">S6 제보<small>사진·후기</small></div>
+</div>
+<p class="down">↓ 홈·지도·길벗에서 이어져요</p>
+<div class="node">S3 코스 상세<small>주차 → 쉼터 → 이야기 → 화장실 → 카페</small></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div class="card ink"><h3>S7 음성 우선 모드</h3><p>모든 화면 위쪽 "소리로" 버튼으로 바로 가요.</p></div>
+<div class="card"><h3>카카오톡 채널</h3><p>S5 길벗과 같은 대화를 이어 가요.</p></div>
+<div class="card peach"><h3>PC에서는</h3><p>아래쪽 탭이 왼쪽 메뉴로 바뀌어요.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 14 사용 흐름 -->
+<section class="slide" aria-label="지현의 하루">
+<p class="eyebrow">사용 흐름</p>
+<h2>휠체어를 타는 지현의 하루</h2>
+<div class="g4 body" style="grid-template-rows:1fr 1fr">
+<div class="card"><span class="badge">1</span><h3>공항에서</h3><p>시작 화면에서 "휠체어로 다녀요"를 골라요.</p></div>
+<div class="card"><span class="badge">2</span><h3>홈</h3><p>"7코스 외돌개 길 + 바다 카페" 추천을 받아요.</p></div>
+<div class="card"><span class="badge">3</span><h3>길벗에게 묻기</h3><p>"다른 카페 보여 줘" 하면 일정 카드를 바꿔 줘요.</p></div>
+<div class="card"><span class="badge">4</span><h3>코스 상세</h3><p>장애인 주차 4칸, 쉼터, 화장실, 데크 틈 주의를 확인해요.</p></div>
+<div class="card"><span class="badge">5</span><h3>길 안내</h3><p>오후 바람 소식에 해안 구간을 오전으로 옮겨요.</p></div>
+<div class="card"><span class="badge">6</span><h3>외돌개 도착</h3><p>이야기가 음성과 자막으로 자동 재생돼요.</p></div>
+<div class="card"><span class="badge">7</span><h3>카페에서 쉬기</h3><p>경사로 입구와 장애인 화장실이 있는 곳이에요.</p></div>
+<div class="card ink"><span class="badge">8</span><h3>제보</h3><p>돌아오는 길, 공사 중인 경사로를 알려 다음 사람을 도와요.</p></div>
+</div>
+</section>
+
+<!-- 15 구분 -->
+<section class="slide dark" aria-label="03 어떻게 생겼나">
+<div style="margin:auto 0"><p class="eyebrow">03</p><h1 style="font-size:72px">어떻게 생겼나</h1><p class="lead" style="margin-top:18px">앱 휴대폰 화면 · 앱 PC 버전 · 카카오톡 챗봇 · 서비스 웹사이트</p></div>
+</section>
+
+<!-- 16 앱 화면 1 -->
+<section class="slide" aria-label="앱 화면 시작 홈 지도">
+<p class="eyebrow">앱 화면 ① 휴대폰</p>
+<h2>고르면, 추천받고, 지도로 살펴요</h2>
+<div class="phones body">
+<figure><img src="images/screen-start.png" alt="시작 화면. 혼저옵서예! 어떻게 다니세요? 이동 방식 다섯 가지를 고를 수 있어요."><figcaption>S0 시작<span>이동 방식 여러 개 고르기</span></figcaption></figure>
+<figure><img src="images/screen-home.png" alt="홈 화면. 오늘의 추천 7코스 외돌개 길과 바다 카페, 바람 알림, 가까운 장애인 화장실."><figcaption>S1 홈<span>오늘의 추천과 상황 알림</span></figcaption></figure>
+<figure><img src="images/screen-map.png" alt="무장애 지도 화면. 시설 종류 필터와 지역별 분포 지도, 범례, 목록으로 보기와 듣기 버튼."><figcaption>S2 무장애 지도<span>필터, 범례, 목록 듣기</span></figcaption></figure>
+</div>
+</section>
+
+<!-- 17 앱 화면 2 -->
+<section class="slide" aria-label="앱 화면 해설 길벗 음성">
+<p class="eyebrow">앱 화면 ② 휴대폰</p>
+<h2>듣고, 묻고, 소리만으로도 걸어요</h2>
+<div class="phones body">
+<figure><img src="images/screen-story.png" alt="외돌개 이야기 해설 화면. 들려주기, 쉬운 말, 수어, 자막 탭과 큰 재생 버튼."><figcaption>S4 이야기 해설<span>들려주기·쉬운 말·수어·자막</span></figcaption></figure>
+<figure><img src="images/screen-chat.png" alt="올레 길벗 챗봇 화면. 휠체어로 들어갈 수 있는 카페를 묻고 일정 카드로 답해요."><figcaption>S5 올레 길벗<span>일정 카드와 빠른 질문</span></figcaption></figure>
+<figure><img src="images/screen-voice.png" alt="음성 우선 모드 화면. 화면 대부분이 두 번 두드려 말하기 버튼이에요."><figcaption>S7 음성 우선 모드<span>두 번 두드려 말하기</span></figcaption></figure>
+</div>
+</section>
+
+<!-- 18 감각 -->
+<section class="slide" aria-label="감각에 맞춘 화면">
+<p class="eyebrow">감각에 맞춘 화면</p>
+<h2>한 앱 안에서, 내 몸에 맞는 방식으로</h2>
+<div class="g3 body">
+<div class="card"><span class="badge">시각</span><h3>보지 않아도</h3><ul><li>화면 어디든 두 번 두드려 말하기</li><li>"10미터 앞에서 오른쪽" 음성·진동 길 안내</li><li>계단·공사 구간 미리 경고</li><li>VoiceOver·TalkBack과 함께, 화면이 바뀌면 제목으로 포커스</li></ul></div>
+<div class="card"><span class="badge">청각</span><h3>듣지 않아도</h3><ul><li>이야기 지점에서 수어 영상 + 자막</li><li>소리 대신 진동과 화면 깜빡임 알림</li><li>직원과 글로 대화하기</li><li>수어 통역(손말이음센터 107) 연결</li></ul></div>
+<div class="card"><span class="badge">인지</span><h3>쉬운 말로</h3><ul><li>쉬운 말 해설로 바꿔 듣기</li><li>그림 카드형 일정</li><li>짧은 문장, 한 화면에 핵심 3가지</li><li>보호자에게 일정과 위치 공유</li></ul></div>
+</div>
+</section>
+
+<!-- 19 PC 버전 -->
+<section class="slide" aria-label="앱 PC 버전">
+<p class="eyebrow">앱 PC 버전</p>
+<h2>넓은 화면에서는 왼쪽 메뉴와 2단 본문으로</h2>
+<div class="split r body" style="align-items:start">
+<div style="display:flex;flex-direction:column;gap:14px">
+<div class="card"><h3>왼쪽 메뉴</h3><p>홈, 지도, 오늘 코스, 해설, 길벗, 제보와 내 이동 방식, 음성 우선 모드 버튼</p></div>
+<div class="card"><h3>2단 본문</h3><p>왼쪽엔 주요 내용, 오른쪽엔 알림과 버튼. 홈에 "오늘 일정 한눈에" 카드를 더했어요.</p></div>
+<div class="card peach"><h3>한 파일, 두 화면</h3><p>창이 1024px 이상이면 PC 화면, 좁으면 휴대폰 화면 그대로예요.</p></div>
+</div>
+<div class="browser"><div class="bar"><i></i><i></i><i></i><span>index.html · 1440 × 900</span></div><img src="images/pc-app-home.jpg" alt="앱 PC 버전 홈. 왼쪽 짙은 메뉴, 가운데 오늘의 추천과 오늘 일정 한눈에, 오른쪽 바람 알림과 화장실, 다음 이야기 지점 카드."></div>
+</div>
+</section>
+
+<!-- 20 PC 화면들 -->
+<section class="slide" aria-label="앱 PC 화면 모음">
+<p class="eyebrow">앱 PC 버전 화면</p>
+<h2>지도는 크게, 대화는 읽기 좋게</h2>
+<div class="shots body">
+<figure><div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="images/pc-app-map.jpg" alt="PC 무장애 지도. 큰 지도와 오른쪽 서귀포시 현황 카드."></div><figcaption>무장애 지도<span>지도를 크게, 지역 현황은 오른쪽에</span></figcaption></figure>
+<figure><div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="images/pc-app-story.jpg" alt="PC 이야기 해설. 해설 탭과 재생 버튼, 오른쪽 다시 듣기 버튼."></div><figcaption>이야기 해설<span>해설과 버튼을 나란히</span></figcaption></figure>
+<figure><div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="images/pc-app-chat.jpg" alt="PC 올레 길벗 대화. 가운데 한 줄로 대화와 일정 카드, 아래 입력창."></div><figcaption>올레 길벗<span>가운데 한 줄로 읽기 좋게</span></figcaption></figure>
+</div>
+<p class="small">점검: 1440×900에서 8개 화면 모두 가로 넘침 없음, 누르는 곳 44px 이상 · 375px 휴대폰에서는 아래 탭 그대로</p>
+</section>
+
+<!-- 21 챗봇 -->
+<section class="slide" aria-label="카카오톡 챗봇">
+<p class="eyebrow">카카오톡 채널 챗봇</p>
+<h2>앱이 없어도 카카오톡으로 올레 길벗</h2>
+<div class="split body" style="grid-template-columns:1fr 1.3fr">
+<div class="phones"><figure><img src="images/screen-kakao.png" alt="카카오톡 채널 챗봇 화면. 이동 방식 버튼, 오늘 일정 카드, 빠른 질문 버튼." style="height:450px"></figure></div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div class="card"><h3>이렇게 물어요</h3><p>"오늘 오후에 휠체어로 7코스 걷고 싶어. 쉬어 갈 카페도 알려 줘"</p></div>
+<div class="card"><h3>카드와 버튼으로 답해요</h3><p>긴 글 대신 접근성 표시가 있는 일정 카드와 빠른 질문 버튼</p></div>
+<div class="card"><h3>믿을 수 있게</h3><p>시설 정보에 출처와 마지막 확인 날짜. 오래된 정보는 "카페에 한 번 더 물어볼까요?"</p></div>
+<div class="card peach"><h3>앱과 이어져요</h3><p>앱의 길벗 탭과 같은 대화를 이어 가고, 글·말·소리 모두 지원해요.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 22 웹사이트 -->
+<section class="slide" aria-label="서비스 웹사이트">
+<p class="eyebrow">서비스 웹사이트 (site/)</p>
+<h2>누구나 읽을 수 있는 서비스 소개 웹사이트</h2>
+<div class="split r body" style="align-items:start">
+<div style="display:flex;flex-direction:column;gap:14px">
+<div class="card"><h3>4쪽 구성</h3><p>홈 · 서비스(앱 화면·챗봇·올레 길벗) · 근거와 계획(조사 그래프·보완 방향) · 함께하기(콘셉트·협력 기관·데이터)</p></div>
+<div class="card"><h3>보기 설정</h3><p>모든 쪽에 "글자 크게", "고대비" 버튼. 다른 쪽으로 가도 설정이 유지돼요.</p></div>
+<div class="card"><h3>PC·휴대폰</h3><p>PC에서는 기능 5개를 한 줄로, 휴대폰에서는 한 줄씩. 본문 바로 가기 링크.</p></div>
+</div>
+<div class="browser"><div class="bar"><i></i><i></i><i></i><span>site/index.html</span></div><img src="images/pc-site.jpg" alt="서비스 웹사이트 홈. 쉬멍 걸으멍, 쉬어 가도 괜찮은 제주 올레 제목과 앱 화면, 위쪽에 글자 크게와 고대비 버튼."></div>
+</div>
+</section>
+
+<!-- 23 함께 만든 자료 -->
+<section class="slide" aria-label="함께 만든 자료">
+<p class="eyebrow">함께 만든 자료</p>
+<h2>조사 리포트, 콘셉트 보드, 홍보 랜딩페이지</h2>
+<div class="shots body">
+<figure><div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="images/pc-report.jpg" alt="조사 리포트. 장애인과 이동약자에게 제주 여행은 왜 어려울까 제목과 숫자 카드 4개."></div><figcaption>조사 리포트<span>report.html · 공개 조사 숫자와 출처</span></figcaption></figure>
+<figure><div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="images/pc-concept.jpg" alt="콘셉트 보드. 쉬멍 걸으멍 제목, 키워드, 색 4가지."></div><figcaption>콘셉트 보드<span>concept.html · 키워드, 색, 말투, 버튼</span></figcaption></figure>
+<figure><div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="images/pc-landing.jpg" alt="홍보 랜딩페이지. 쉬멍 걸으멍, 쉬어 가도 괜찮은 제주 올레 제목과 앱 홈 화면."></div><figcaption>홍보 랜딩페이지<span>landing.html · 앱 미리 써 보기</span></figcaption></figure>
+</div>
+</section>
+
+<!-- 24 구분 -->
+<section class="slide dark" aria-label="04 어떻게 만들었나">
+<div style="margin:auto 0"><p class="eyebrow">04</p><h1 style="font-size:72px">어떻게 만들었나</h1><p class="lead" style="margin-top:18px">만들고, 점검하고, 고치고, 저장해서 올리기</p></div>
+</section>
+
+<!-- 25 화면 점검 -->
+<section class="slide" aria-label="화면 점검 과정">
+<p class="eyebrow">화면 점검 (docs/점검.md)</p>
+<h2>화면 v1 → v2 → v3 → PC 버전</h2>
+<div class="steps4">
+<div class="card"><span class="badge">v1</span><h3>화면 8개</h3><p>화면 목록 S0~S7, 아래쪽 탭 5개, 콘셉트 색과 스토리 문구</p></div>
+<div class="arrow" aria-hidden="true">→</div>
+<div class="card"><span class="badge">v2</span><h3>UX 점검 12가지</h3><p>모든 화면에서 음성 우선 모드로, 이동 방식 기억, 뒤로 가기, 보내기 전 확인, 제보 완료 화면, 포커스 이동</p></div>
+<div class="arrow" aria-hidden="true">→</div>
+<div class="card"><span class="badge">v3</span><h3>UI 점검 9가지</h3><p>이모지 대신 선 아이콘, 본문 17px, 버튼 52px·칩 44px, 포커스 표시, 지도 범례, 글자 대비</p></div>
+<div class="arrow" aria-hidden="true">→</div>
+<div class="card ink"><span class="badge">PC</span><h3>앱 PC 버전</h3><p>왼쪽 메뉴, 2단 본문, PC 전용 카드. 1440px·375px 두 크기에서 점검</p></div>
+</div>
+<div class="card peach" style="margin-top:22px"><p>예: "갈 수 있어요" 표시가 감귤색이라 경고처럼 보였어요 → 올레 바다색 + ✓ 아이콘 + 글자로 고쳤어요.</p></div>
+</section>
+
+<!-- 26 접근성 기준 -->
+<section class="slide" aria-label="접근성 기준">
+<p class="eyebrow">모든 화면에 지킨 기준</p>
+<h2>보기 좋은 것보다, 쓸 수 있는 것을 먼저</h2>
+<div class="g3 body" style="grid-template-rows:1fr 1fr">
+<div class="card"><p class="stat">17px</p><h3 style="margin-top:12px">본문 글자 크기 이상</h3><p>보조 글 16px, 탭 글자 13px 굵게</p></div>
+<div class="card"><p class="stat">52px</p><h3 style="margin-top:12px">버튼 높이</h3><p>칩·링크도 누르는 곳 44px 이상</p></div>
+<div class="card"><p class="stat">4.5:1</p><h3 style="margin-top:12px">글자 대비 이상</h3><p>꺼진 탭 글자도 진한 색으로</p></div>
+<div class="card"><h3>색만으로 뜻을 전하지 않기</h3><p>색 + 아이콘 + 글자를 함께. 지도엔 범례와 "예시 그림" 표시</p></div>
+<div class="card"><h3>키보드와 화면 읽기</h3><p>감귤색 굵은 포커스 테두리, 화면이 바뀌면 제목으로 포커스, 탭·라디오 역할 표시</p></div>
+<div class="card"><h3>한 번 더 묻기</h3><p>보호자에게 보내기·전화처럼 되돌리기 어려운 일은 보내기 전에 확인</p></div>
+</div>
+</section>
+
+<!-- 27 과정 -->
+<section class="slide" aria-label="3일간의 과정">
+<p class="eyebrow">만든 과정 (README 개발일지)</p>
+<h2>3일 동안, 단계마다 저장하고 GitHub에 올렸어요</h2>
+<div class="g3 body">
+<div class="card"><span class="badge">1일차</span><h3>기획</h3><ul><li>주제와 이름: 모두의올레, 올레 길벗</li><li>형태: 앱 + 카카오톡 챗봇</li><li>기획서, 발표자료, 3분 대본</li></ul></div>
+<div class="card"><span class="badge">2일차</span><h3>Git과 첫 시안</h3><ul><li>Git·GitHub 설정, 비밀 파일 제외</li><li>소개글, 협력 기관 계획</li><li>홈·지도·챗봇·음성 우선·수어 시안</li></ul></div>
+<div class="card"><span class="badge">3일차</span><h3>콘셉트와 화면</h3><ul><li>조사 리포트, 페르소나, 화면 목록</li><li>콘셉트 "쉬멍 걸으멍", 스토리</li><li>화면 v1→v3, 챗봇, 랜딩, 웹사이트</li><li>그래프·보완 방향, 앱 PC 버전</li></ul></div>
+</div>
+<p class="small" style="margin-top:16px">규칙: 화면을 확인한 뒤 바꾼 내용을 한국어 제목으로 저장하고 GitHub에 올린다. .env 같은 비밀 파일은 올리지 않는다.</p>
+</section>
+
+<!-- 28 산출물 -->
+<section class="slide" aria-label="산출물 한눈에">
+<p class="eyebrow">산출물 한눈에</p>
+<h2>문서와 화면, 모두 GitHub에</h2>
+<div class="g2 body">
+<table class="tbl">
+<thead><tr><th>문서 (docs/)</th><th>내용</th></tr></thead>
+<tbody>
+<tr><td>기획서.md</td><td>서비스 기획 전체, 그래프, 보완 방향</td></tr>
+<tr><td>페르소나.md</td><td>페르소나 4명과 원칙</td></tr>
+<tr><td>화면목록.md</td><td>기능·화면 목록, 구조도, 흐름도</td></tr>
+<tr><td>콘셉트.md · 스토리.md</td><td>쉬멍 걸으멍, 화면별 문구</td></tr>
+<tr><td>점검.md</td><td>UX 12 · UI 9 · PC 점검</td></tr>
+<tr><td>소개글.md · 발표대본.md</td><td>소개글, 3분 대본</td></tr>
+</tbody>
+</table>
+<table class="tbl">
+<thead><tr><th>화면</th><th>내용</th></tr></thead>
+<tbody>
+<tr><td>index.html</td><td>앱 (휴대폰 + PC 버전)</td></tr>
+<tr><td>chatbot.html</td><td>카카오톡 챗봇 시안</td></tr>
+<tr><td>site/</td><td>서비스 웹사이트 4쪽</td></tr>
+<tr><td>report.html</td><td>조사 리포트</td></tr>
+<tr><td>concept.html</td><td>콘셉트 보드</td></tr>
+<tr><td>landing.html</td><td>홍보 랜딩페이지</td></tr>
+<tr><td>presentation.html</td><td>이 발표자료</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- 29 구분 -->
+<section class="slide dark" aria-label="05 앞으로">
+<div style="margin:auto 0"><p class="eyebrow">05</p><h1 style="font-size:72px">앞으로</h1><p class="lead" style="margin-top:18px">시안에서 서비스로: 데이터, 협력, 보완, 운영</p></div>
+</section>
+
+<!-- 30 데이터 -->
+<section class="slide" aria-label="데이터와 도구">
+<p class="eyebrow">쓰고 싶은 데이터와 도구</p>
+<h2>공공데이터 위에 제보와 현장 조사를 더해요</h2>
+<div class="g3 body">
+<div class="card"><h3>공공데이터</h3><ul><li>한국관광공사 TourAPI 무장애 여행 정보</li><li>전국공중화장실표준데이터</li><li>제주 데이터허브 등 도 공개 자료</li><li>기상청 단기예보 API</li></ul></div>
+<div class="card"><h3>협력으로 받을 데이터</h3><ul><li>제주올레 코스 정보 (구간, 쉼터)</li><li>관광협회 회원사 접근성 체크리스트</li><li>이용자 제보·후기, 현장 실측</li></ul></div>
+<div class="card"><h3>기술</h3><ul><li>대규모 언어모델 (예: Claude): 대화, 일정 구성, 쉬운 말 변환</li><li>음성인식·음성합성</li><li>카카오맵 또는 네이버 지도 API</li><li>카카오톡 채널 챗봇</li></ul></div>
+</div>
+<p class="small" style="margin-top:14px">※ 각 데이터의 제공 범위, 상업적 이용 조건, 갱신 주기는 개발 착수 전에 확인해요.</p>
+</section>
+
+<!-- 31 협력 -->
+<section class="slide" aria-label="협력 기관">
+<p class="eyebrow">협력 기관과 제휴 계획</p>
+<h2>혼자 모으기 어려운 정보, 함께 만들어요</h2>
+<div class="split body" style="grid-template-columns:1.4fr 1fr;align-items:start">
+<table class="tbl">
+<thead><tr><th>기관</th><th style="width:100px">순위</th><th>기대하는 협력</th></tr></thead>
+<tbody>
+<tr><td>(사)제주올레</td><td>1순위</td><td>코스 데이터, 구간별 현장 공동 조사</td></tr>
+<tr><td>도내 장애인 단체</td><td>1순위</td><td>시안 검증, 이용자 시험, 수어 해설 제작</td></tr>
+<tr><td>비짓제주</td><td>2순위</td><td>관광지 정보 연동, 공동 홍보</td></tr>
+<tr><td>제주특별자치도관광협회</td><td>2순위</td><td>회원사 접근성 정보 수집</td></tr>
+<tr><td>한국관광공사</td><td>확인 필요</td><td>열린관광지 등 사업 연계</td></tr>
+</tbody>
+</table>
+<div class="card ink"><h3>우리가 드리는 것</h3><ul style="color:#CFE3E0"><li style="color:#CFE3E0">이용자 제보 데이터: 고장 난 화장실, 막힌 경사로</li><li style="color:#CFE3E0">무장애 관광 이용 통계: 많이 찾는 곳, 포기하는 지점</li><li style="color:#CFE3E0">기관 정보를 수어·음성·쉬운 말로</li></ul></div>
+</div>
+</section>
+
+<!-- 32 보완 방향 -->
+<section class="slide" aria-label="보완 방향">
+<p class="eyebrow">보완 방향</p>
+<h2>지금은 시안, 서비스로 가려면 채울 네 가지</h2>
+<table class="tbl">
+<thead><tr><th style="width:220px">보완할 점</th><th>지금 상태</th><th>할 일</th></tr></thead>
+<tbody>
+<tr><td><b>직접 묻고 확인하기</b></td><td>공개 조사 숫자만 있고 자체 설문은 없음</td><td>장애인 단체와 자체 설문, 올레길 현장 동행 조사</td></tr>
+<tr><td><b>데이터 채우기</b></td><td>시안 속 시설 이름과 숫자가 [__]로 비어 있음</td><td>공공데이터를 실제로 받고, 현장 실측과 제보 검수로 정확도 높이기</td></tr>
+<tr><td><b>함께 만들기</b></td><td>협력 기관에 아직 제안하지 않음</td><td>제주올레, 비짓제주, 관광협회, 장애인 단체와 정보 제휴</td></tr>
+<tr><td><b>직접 써 보게 하기</b></td><td>팀 안에서만 점검함</td><td>스크린리더, 수어 영상, 음성 우선 모드를 실제 이용자와 시험</td></tr>
+</tbody>
+</table>
+<div class="card peach" style="margin-top:20px"><p>조심할 점: "갈 수 있음" 표시가 틀리면 이용자가 현장에서 곤란해져요. 정보마다 출처와 마지막 확인 날짜를 함께 보여 줘요.</p></div>
+</section>
+
+<!-- 33 운영 단계 -->
+<section class="slide" aria-label="운영 단계">
+<p class="eyebrow">운영 단계</p>
+<h2>한 코스에서 시작해 제주 전역으로</h2>
+<div class="steps3">
+<div class="card"><span class="badge">1단계</span><h3>7코스 시범 운영</h3><p>한 코스로 정보를 검증해요. 공개 데이터로 만들고 장애인 단체 2~3곳에 의견 받기.</p></div>
+<div class="arrow" aria-hidden="true">→</div>
+<div class="card"><span class="badge">2단계</span><h3>주요 코스로 확대</h3><p>제보가 쌓인 코스부터 넓혀요. 제주올레와 현장 조사, 무장애 구간 데이터 만들기.</p></div>
+<div class="arrow" aria-hidden="true">→</div>
+<div class="card ink"><span class="badge">3단계</span><h3>제주 전역, 지자체 연계</h3><p>시범 결과로 업무협약을 제안하고, 제보 데이터를 시설 개선 근거로 공유해요.</p></div>
+</div>
+<div class="g4" style="margin-top:22px">
+<div class="card"><h3>성과 지표</h3><p class="small">목표값은 시범 운영 뒤 정해요</p></div>
+<div class="card"><p>월 이용자 수, 챗봇 질문 수</p></div>
+<div class="card"><p>시설 정보 확인 비율</p></div>
+<div class="card"><p>제보 반영까지 걸린 날, 만족도</p></div>
+</div>
+</section>
+
+<!-- 34 기대 효과 -->
+<section class="slide" aria-label="기대 효과">
+<p class="eyebrow">기대 효과</p>
+<h2>걱정 없이 떠나는 여행이 지역을 바꿔요</h2>
+<div class="g4 body" style="grid-template-rows:1fr auto">
+<div class="card"><span class="badge">이용자</span><h3>걱정 없이 떠나는 자신감</h3><p>정보 찾는 시간이 줄고 "갈 수 있을까" 걱정 없이 여행</p></div>
+<div class="card"><span class="badge">가족·보호자</span><h3>미리 알고 짜는 안심 일정</h3><p>화장실·쉼터를 알고 일정을 짜서 부담이 줄어요</p></div>
+<div class="card"><span class="badge">지역</span><h3>올레 주변에 새 손님</h3><p>무장애 관광객이 카페·식당·관광지까지 들러요</p></div>
+<div class="card"><span class="badge">지자체</span><h3>제보로 보는 개선 순서</h3><p>쌓인 제보가 어디를 먼저 고칠지 알려 줘요</p></div>
+<div class="card ink" style="grid-column:1/-1"><p style="font-size:20px">그리고 해녀, 설문대할망, 마을 이야기가 음성과 수어, 쉬운 말로 더 많은 사람에게 전해져요.</p></div>
+</div>
+</section>
+
+<!-- 35 링크 -->
+<section class="slide" aria-label="직접 보기 링크">
+<p class="eyebrow">직접 보기</p>
+<h2>인터넷 주소로 바로 열어 보세요</h2>
+<div class="g2 body">
+<ul class="links card" style="margin:0;list-style:none;padding:20px 24px">
+<li><a href="index.html">앱 (휴대폰 + PC 버전)</a><span>joonsee0522-hue.github.io/Barrier-Free/</span></li>
+<li><a href="chatbot.html">카카오톡 챗봇 시안</a><span>…/Barrier-Free/chatbot.html</span></li>
+<li><a href="site/">서비스 웹사이트</a><span>…/Barrier-Free/site/</span></li>
+<li><a href="presentation.html">이 발표자료</a><span>…/Barrier-Free/presentation.html</span></li>
+</ul>
+<ul class="links card" style="margin:0;list-style:none;padding:20px 24px">
+<li><a href="report.html">조사 리포트</a><span>…/Barrier-Free/report.html</span></li>
+<li><a href="concept.html">콘셉트 보드</a><span>…/Barrier-Free/concept.html</span></li>
+<li><a href="landing.html">홍보 랜딩페이지</a><span>…/Barrier-Free/landing.html</span></li>
+<li><a href="https://github.com/joonsee0522-hue/Barrier-Free">GitHub 저장소 (기획서·대본·점검 기록)</a><span>github.com/joonsee0522-hue/Barrier-Free</span></li>
+</ul>
+</div>
+</section>
+
+<!-- 36 맺음 -->
+<section class="slide dark" aria-label="맺음">
+<div style="margin:auto 0;text-align:center">
+<p class="eyebrow">모두의올레</p>
+<h1 style="font-size:80px">쉬멍 걸으멍</h1>
+<p class="lead" style="margin-top:20px;font-size:26px">휠체어로도, 소리로도, 수어로도<br>쉬어 가도 괜찮은 제주 올레를 함께 걷겠습니다.</p>
+<div class="hr" style="margin:28px auto"></div>
+<p style="font-size:34px;font-weight:900">감사합니다</p>
+</div>
+</section>
+
+</div>
+</main>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<nav class="ctrl" id="ctrl" aria-label="슬라이드 조작">
+<button id="prev" aria-label="이전 슬라이드">‹</button>
+<span class="count" id="count" aria-live="polite"></span>
+<button id="next" aria-label="다음 슬라이드">›</button>
+<select id="jump" aria-label="슬라이드로 바로 가기"></select>
+<span class="hint">← → 키로 넘겨요</span>
+</nav>
+<script>
+var slides=[].slice.call(document.querySelectorAll('.slide')), n=slides.length, cur=0;
+var stage=document.getElementById('stage'), deck=document.getElementById('deck');
+slides.forEach(function(s,i){
+  s.setAttribute('aria-roledescription','슬라이드');
+  var f=document.createElement('div');f.className='foot';
+  f.innerHTML='<span>모두의올레 · 쉬멍 걸으멍</span><span>'+(i+1)+' / '+n+'</span>';
+  s.appendChild(f);
+  var o=document.createElement('option');o.value=i+1;o.textContent=(i+1)+'. '+s.getAttribute('aria-label');
+  document.getElementById('jump').appendChild(o);
+});
+function fit(){
+  if(innerWidth<=760){stage.style.transform='';return}
+  var s=Math.min(deck.clientWidth/1280,deck.clientHeight/720);
+  stage.style.transform='translate(-50%,-50%) scale('+s+')';
+}
+function go(i,fromHash){
+  cur=Math.max(0,Math.min(n-1,i));
+  slides.forEach(function(s,k){var on=k===cur;s.classList.toggle('on',on);if(innerWidth>760)s.setAttribute('aria-hidden',!on);else s.removeAttribute('aria-hidden')});
+  document.getElementById('count').textContent=(cur+1)+' / '+n;
+  document.getElementById('jump').value=cur+1;
+  document.getElementById('progress').style.width=((cur+1)/n*100)+'%';
+  if(!fromHash&&location.hash!=='#'+(cur+1))history.replaceState(null,'','#'+(cur+1));
+}
+function fromHash(){var k=parseInt(location.hash.slice(1),10);go(isNaN(k)?0:k-1,true)}
+document.getElementById('prev').onclick=function(){go(cur-1)};
+document.getElementById('next').onclick=function(){go(cur+1)};
+document.getElementById('jump').onchange=function(){go(this.value-1)};
+document.addEventListener('keydown',function(e){
+  if(innerWidth<=760||e.target.tagName==='SELECT')return;
+  var k=e.key;
+  if(k==='ArrowRight'||k==='PageDown'||(k===' '&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='A')){e.preventDefault();go(cur+1)}
+  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1)}
+  else if(k==='Home'){go(0)}else if(k==='End'){go(n-1)}
+});
+var tx=null;
+deck.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+deck.addEventListener('touchend',function(e){if(tx===null||innerWidth<=760)return;var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur+(d<0?1:-1));tx=null});
+addEventListener('resize',function(){fit();go(cur,true)});
+addEventListener('hashchange',fromHash);
+fit();fromHash();
+</script>
+</body>
+</html>
