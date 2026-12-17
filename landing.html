@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모두의올레: 쉬어 가도 괜찮은 제주 올레</title>
+<meta name="description" content="장애인과 이동약자를 위한 제주 무장애 올레 앱과 카카오톡 챗봇, 모두의올레">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{--ink:#0E3B43;--sea:#1F7A74;--tang:#F5A142;--sand:#F7F5EE;--line:#D8D3C4;--sub:#44585A;--tint:#E3EEEC}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sand);color:#14302F;font-family:'Noto Sans KR',sans-serif;word-break:keep-all;line-height:1.6}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header.bar{position:sticky;top:0;z-index:5;background:rgba(247,245,238,.94);border-bottom:1px solid var(--line)}
+header.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:900;font-size:20px;color:var(--ink);text-decoration:none}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:16px;font-weight:700;font-size:17px;text-decoration:none;border:2px solid transparent}
+.cta.primary{background:var(--ink);color:#fff}
+.cta.accent{background:var(--tang);color:var(--ink)}
+.cta.line{border-color:var(--ink);color:var(--ink);background:#fff}
+.cta.small{min-height:44px;padding:0 16px;font-size:15px}
+.cta:focus-visible,a:focus-visible{outline:4px solid var(--tang);outline-offset:3px}
+.hero{background:var(--ink);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-top:64px;padding-bottom:0}
+.eyebrow{font-size:15px;font-weight:700;letter-spacing:.08em;color:var(--tang);margin:0}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.12;margin:12px 0 20px;font-weight:900}
+.hero p.lead{font-size:20px;color:#CFE3E0;margin:0 0 28px;max-width:520px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.hero .cta.line{background:transparent;color:#fff;border-color:#fff}
+.hero .shot{align-self:end;justify-self:center}
+.shot img{display:block;width:300px;height:auto;border-radius:32px 32px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+section{padding:80px 0}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.3;margin:0 0 16px;color:var(--ink)}
+.sublead{font-size:18px;color:var(--sub);margin:0 0 40px;max-width:680px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;border-top:6px solid var(--sea)}
+.stat b{display:block;font-size:44px;font-weight:900;color:var(--ink);line-height:1.1}
+.stat span{display:block;margin-top:8px;font-size:16px;color:var(--sub)}
+.stat small{display:block;margin-top:8px;font-size:13px;color:#5E6E6F}
+.feature{display:grid;grid-template-columns:320px 1fr;gap:56px;align-items:center;padding:40px 0;border-top:1px solid var(--line)}
+.feature:nth-of-type(even){grid-template-columns:1fr 320px}
+.feature:nth-of-type(even) .shot{order:2}
+.feature .shot img{width:300px;border-radius:32px;border:1px solid var(--line);box-shadow:0 16px 40px rgba(14,59,67,.15)}
+.num{font-size:15px;font-weight:900;color:#A84F08;margin:0 0 8px}
+.feature h3{font-size:30px;line-height:1.3;margin:0 0 12px;color:var(--ink)}
+.feature p{font-size:18px;color:var(--sub);margin:0 0 16px}
+.feature ul{margin:0;padding-left:20px;font-size:17px;color:var(--ink)}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.who div{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}
+.who h3{margin:0 0 6px;font-size:20px;color:var(--ink)}
+.who p{margin:0;color:var(--sub);font-size:16px}
+.final{background:var(--tang);text-align:center}
+.final h2{margin-bottom:12px}
+.final p{font-size:18px;color:var(--ink);margin:0 0 28px}
+.final .btns{justify-content:center}
+footer{padding:32px 0;font-size:14px;color:var(--sub)}
+@media (max-width:820px){
+.hero .wrap{grid-template-columns:1fr;padding-top:48px}
+.feature,.feature:nth-of-type(even){grid-template-columns:1fr;gap:24px}
+.feature:nth-of-type(even) .shot{order:0}
+.feature .shot{justify-self:center}
+section{padding:56px 0}
+}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><a class="logo" href="#top">모두의올레</a><a class="cta primary small" href="index.html">앱 미리 써 보기</a></div></header>
+
+<main id="top">
+<div class="hero">
+<div class="wrap">
+<div style="padding-bottom:64px">
+<p class="eyebrow">제주 무장애 올레 · 앱 + 카카오톡 챗봇</p>
+<h1>쉬멍 걸으멍,<br>쉬어 가도 괜찮은<br>제주 올레</h1>
+<p class="lead">휠체어로도, 소리로도, 수어로도. AI 길벗 "올레 길벗"이 갈 수 있는 길과 화장실, 쉬어 갈 카페까지 챙겨 드려요.</p>
+<div class="btns"><a class="cta accent" href="index.html">앱 미리 써 보기</a><a class="cta line" href="index.html#chat">카카오톡 챗봇 대화 보기</a></div>
+</div>
+<div class="shot"><img src="images/screen-home.png" alt="모두의올레 앱 홈 화면: 내 이동 방식 휠체어, 오늘의 추천 7코스 외돌개 길과 바다 카페, 강풍 알림, 가까운 장애인 화장실"></div>
+</div>
+</div>
+
+<section>
+<div class="wrap">
+<h2>갈 수 있을지 몰라서,<br>떠나지 못했던 여행</h2>
+<p class="sublead">공개된 조사에서 장애인 열 명 중 아홉 명이 여행이 불편하다고 답했어요. 가장 큰 이유는 이동 편의시설 부족이었어요.</p>
+<div class="stats">
+<div class="stat"><b>87.4%</b><span>"여행 여건이 불편하다"</span><small>한국소비자원 장애인 여행실태 조사 (2015)</small></div>
+<div class="stat"><b>74.1%</b><span>가장 큰 불편: 이동 편의시설 부족</span><small>한국소비자원 장애인 여행실태 조사 (2015)</small></div>
+<div class="stat"><b>2.4점</b><span>여행 서비스 만족도 (5점 만점, 국민 평균 3.8점)</span><small>한국관광공사 조사, 2014 보도</small></div>
+<div class="stat"><b>31.5%</b><span>우리 국민 중 교통약자 비율</span><small>국토교통부, 2024년 기준</small></div>
+</div>
+<p style="margin-top:16px;font-size:15px"><a href="report.html">조사 리포트에서 출처 보기 ›</a></p>
+</div>
+</section>
+
+<section style="padding-top:0">
+<div class="wrap">
+<h2>모두의올레가 하는 일</h2>
+<div class="feature">
+<div class="shot"><img src="images/screen-map.png" alt="무장애 지도 화면: 장애인 화장실 필터, 지역별 분포 지도와 범례, 목록으로 보기와 소리로 듣기 버튼, 서귀포시 현황 카드"></div>
+<div><p class="num">01</p><h3>떠나기 전에, 갈 수 있는 곳부터</h3><p>무장애 지도에서 장애인 화장실, 경사로, 주차, 쉼터, 무장애 카페가 어디에 얼마나 있는지 봐요. 지도가 불편하면 목록으로 보거나 소리로 들어요.</p><ul><li>색과 글자를 함께 쓰는 지도</li><li>마지막 확인 날짜가 붙은 시설 정보</li></ul></div>
+</div>
+<div class="feature">
+<div class="shot"><img src="images/screen-chat.png" alt="올레 길벗 챗봇 화면: 휠체어로 들어갈 수 있는 카페를 묻자 경사로와 장애인 화장실이 있는 카페 일정 카드로 답함"></div>
+<div><p class="num">02</p><h3>카카오톡으로 묻고, 일정 카드로 받아요</h3><p>"근처에 휠체어로 들어갈 수 있는 카페 있어?" 올레 길벗이 올레 구간 사이에 쉬어 갈 카페와 관광지를 묶어 하루 일정을 짜 드려요. 앱을 깔지 않아도 카카오톡에서 바로 써요.</p><ul><li>빠른 질문 버튼과 말로 묻기</li><li>바람·공사 소식에 맞춰 일정 다시 짜기</li></ul></div>
+</div>
+<div class="feature">
+<div class="shot"><img src="images/screen-story.png" alt="외돌개 이야기 해설 화면: 들려주기, 쉬운 말, 수어, 자막 탭과 재생 버튼, 지금 들려주는 이야기 글"></div>
+<div><p class="num">03</p><h3>보지 않아도, 듣지 않아도 즐기는 이야기</h3><p>외돌개에 도착하면 이야기가 자동으로 시작돼요. 소리로 듣고, 쉬운 말로 읽고, 수어 영상과 자막으로 봐요. 시각장애인은 화면 전체가 말하기 버튼인 음성 우선 모드로 써요.</p><ul><li>들려주기 · 쉬운 말 · 수어 · 자막</li><li>소리 대신 진동과 화면 깜빡임 알림</li></ul></div>
+</div>
+</div>
+</section>
+
+<section style="padding-top:0">
+<div class="wrap">
+<h2>이런 분과 함께 걸어요</h2>
+<div class="who">
+<div><h3>휠체어를 타는 지현님</h3><p>길과 화장실, 카페 입구 턱까지 미리 알고 떠나요.</p></div>
+<div><h3>안내견과 걷는 도윤님</h3><p>화면을 보지 않고 말로 묻고 소리로 들어요.</p></div>
+<div><h3>수어를 쓰는 하늘님</h3><p>수어와 자막으로 제주 이야기를 봐요.</p></div>
+<div><h3>어머니와 여행하는 은숙님</h3><p>쉼터와 화장실 간격에 맞춰 천천히 걸어요.</p></div>
+</div>
+</div>
+</section>
+
+<section class="final">
+<div class="wrap">
+<h2>오늘은 어디로 쉬멍 걸으멍 가 볼까요?</h2>
+<p>휴대폰 화면 시안을 지금 바로 눌러 볼 수 있어요.</p>
+<div class="btns"><a class="cta primary" href="index.html">앱 미리 써 보기</a><a class="cta line" href="index.html#chat">카카오톡 챗봇 대화 보기</a></div>
+</div>
+</section>
+</main>
+<footer><div class="wrap">모두의올레 · 제주 무장애 AI 여행 서비스 기획 (부트캠프 프로젝트) · 화면은 시안이며 [__] 표시는 아직 채우지 않은 값이에요.</div></footer>
+</body>
+</html>
