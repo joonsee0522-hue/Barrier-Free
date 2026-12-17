@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>모두의올레: 쉬멍 걸으멍</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
 :root{--ink:#0E3B43;--sea:#1F7A74;--tang:#F5A142;--sand:#F7F5EE;--line:#D8D3C4;--sub:#44585A;--tint:#E3EEEC;--peach:#FBE3C4}
 *{box-sizing:border-box}
@@ -44,7 +45,7 @@ p{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chip{min-height:44px;border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font:700 15px 'Noto Sans KR',sans-serif;color:var(--ink);cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.map{margin-top:12px;height:230px;border-radius:18px;background:#CFE3E8;position:relative;overflow:hidden}
+.map{margin-top:12px;height:230px;border-radius:18px;background:#CFE3E8;position:relative;overflow:hidden;isolation:isolate}
 .steps{list-style:none;margin:12px 0 0;padding:0}
 .steps li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
 .steps li b{width:52px;flex:none;color:#A84F08}
@@ -100,6 +101,30 @@ nav.tabbar.off{display:none}
 .src{font-size:13px;color:var(--sub);margin-top:10px;line-height:1.5}
 select.pick{width:100%;height:48px;border-radius:14px;border:2px solid var(--line);padding:0 12px;font:16px 'Noto Sans KR',sans-serif;background:#fff;color:var(--ink);margin-top:6px}
 #m-list .card{margin-top:10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--tint);border-radius:14px;padding:4px;margin-bottom:12px}
+.seg button{min-height:44px;border:none;background:none;border-radius:10px;font:700 16px 'Noto Sans KR',sans-serif;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+#map .map{height:360px}
+#map.v-map #m-list{display:none}
+#map.v-list #m-mapv{display:none}
+.olm{display:flex;align-items:center;justify-content:center;height:24px;padding:0 7px;border-radius:12px;background:#fff;border:2px solid var(--ink);color:var(--ink);font:700 12px 'Noto Sans KR',sans-serif;white-space:nowrap;box-shadow:0 2px 6px rgba(14,59,67,.3)}
+.olm.wc{background:var(--sea);border-color:var(--sea);color:#fff}
+.olm.cur{border:3px solid var(--tang)}
+.olm.off{opacity:.3}
+.leaflet-container{font-family:'Noto Sans KR',sans-serif}
+.leaflet-popup-content{font-size:15px;line-height:1.5;color:#14302F;margin:12px 14px}
+.leaflet-popup-content b{color:var(--ink);font-size:16px}
+.leaflet-popup-content a.pop{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--ink)}
+.map-off{padding:16px;font-size:15px;color:var(--sub);line-height:1.6}
+.toast{z-index:2000}
+.hmap{padding-bottom:14px}
+.hmap-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hmap-head a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--sea);font-size:16px}
+#homemap{height:220px;margin-top:6px}
+#homemap .leaflet-control-attribution{font-size:10px}
+.hmap .legend{margin-top:8px;flex-wrap:wrap}
+.hmap-btns{margin-top:10px}
+.hmap-btns .btn{flex:1;font-size:15px}
 /* PC 버전: 1024px 이상에서는 휴대폰 틀 대신 왼쪽 메뉴 + 넓은 본문 */
 @media (min-width:1024px){
 body{display:block;min-height:0;background:var(--sand)}
@@ -137,6 +162,13 @@ header.top{margin-bottom:24px}
 .chat .msg{max-width:70%}
 .pc-only{display:block!important}
 select.pick{max-width:560px}
+.mwrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+#map .map{height:calc(100vh - 330px);min-height:420px}
+#map.v-map #m-list{display:block;max-height:calc(100vh - 230px);overflow-y:auto;padding-right:4px}
+#map.v-list .mwrap{display:block}
+#map.v-list #m-list{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.seg{max-width:420px}
+#homemap{height:320px}
 }
 </style>
 </head>
@@ -196,6 +228,12 @@ select.pick{max-width:560px}
 <p class="count" id="hq-status" role="status"></p>
 <div id="hq-res"></div>
 </div>
+<div class="card hmap">
+<div class="hmap-head"><h2>한눈에 보는 올레 지도</h2><a href="#map">크게 보기 ›</a></div>
+<div class="map" id="homemap" aria-hidden="true"></div>
+<p class="legend"><span><i style="background:#1F7A74;border-radius:7px"></i>휠체어 구간 있음</span><span><i style="background:#fff;border:3px solid #F5A142;border-radius:7px"></i>오늘 코스</span></p>
+<div class="row hmap-btns"><a class="btn line" href="#map" data-setf="wc">휠체어 구간 4곳 보기</a><a class="btn line" href="#map" data-setv="list">코스 목록 보기</a></div>
+</div>
 <div class="card dark">
 <p class="sub" style="color:var(--tang);font-weight:700">오늘의 추천</p>
 <h2>10코스 사계 해안 휠체어 구간</h2>
@@ -232,22 +270,24 @@ select.pick{max-width:560px}
 </div></div>
 </section>
 
-<!-- S2 지도: 제주올레 코스별 -->
-<section class="screen" id="map" aria-labelledby="t-map">
+<!-- S2 지도: 제주올레 코스별 (실제 지도) -->
+<section class="screen v-map" id="map" aria-labelledby="t-map">
 <header class="top"><h1 id="t-map" tabindex="-1">무장애 지도</h1><a class="say" href="#voice">소리로</a></header>
-<div class="pc-grid"><div class="pc-main">
+<div class="seg" role="group" aria-label="보기 방식"><button type="button" data-v="map" aria-pressed="true">지도로 보기</button><button type="button" data-v="list" aria-pressed="false">목록으로 보기</button></div>
 <label class="sr" for="mq">지역이나 코스 찾기</label>
 <input class="search-in" id="mq" type="search" placeholder="지역이나 코스 찾기 (예: 한림, 10코스)" autocomplete="off" style="margin-top:0;border-color:var(--line)">
 <div class="chips" id="filters" role="group" aria-label="코스 고르기 조건">
 <button class="chip" data-f="all" aria-pressed="true">전체</button><button class="chip" data-f="wc" aria-pressed="false">휠체어 구간 있음</button><button class="chip" data-f="easy" aria-pressed="false">쉬운 코스</button><button class="chip" data-f="island" aria-pressed="false">섬 코스</button>
 </div>
-<div class="map"><svg id="olmap" viewBox="0 0 350 240" width="100%" height="100%" aria-hidden="true"></svg><span class="maptag" style="top:auto;left:auto;right:10px;bottom:10px">코스 위치는 대략 그린 그림이에요</span></div>
-<p class="legend"><span><i style="background:#1F7A74;border-radius:7px"></i>휠체어 구간 있음</span><span><i style="background:#fff;border:2px solid #0E3B43;border-radius:7px"></i>확인 전</span><span>흐린 번호: 조건 밖</span></p>
-<p class="sub" style="font-size:14px;margin-top:6px">지도의 번호를 누르거나, 아래 목록에서 코스를 골라요.</p>
-</div><div class="pc-side">
 <p class="count" id="m-count" role="status"></p>
+<div class="mwrap">
+<div id="m-mapv">
+<div class="map" id="olmap" aria-label="제주올레 코스 출발 지점 지도. 같은 코스를 목록으로 보기에서 고를 수 있어요."></div>
+<p class="legend"><span><i style="background:#1F7A74;border-radius:7px"></i>휠체어 구간 있음</span><span><i style="background:#fff;border:2px solid #0E3B43;border-radius:7px"></i>확인 전</span><span><i style="background:#fff;border:3px solid #F5A142;border-radius:7px"></i>오늘 코스</span></p>
+<p class="sub" style="font-size:14px;margin-top:6px">번호는 각 코스의 출발 지점(대략 위치)이에요. 번호를 누르면 코스 소개가 열려요.</p>
+</div>
 <div id="m-list"></div>
-</div></div>
+</div>
 </section>
 
 <!-- S3 코스 상세: 고른 올레 코스 -->
@@ -346,6 +386,7 @@ select.pick{max-width:560px}
 <a href="#report" data-tab="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M4 15v5h16v-5"/></svg>제보</a>
 </nav>
 </div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
 var parentOf={course:'home'};
 function $(s){return document.querySelector(s)}
@@ -484,28 +525,93 @@ function renderCourse(){
 }
 $('#cpick').innerHTML=C.map(function(c){return '<option value="'+c.id+'">'+cname(c)+' · '+esc(croute(c))+'</option>'}).join('');
 $('#cpick').addEventListener('change',function(){location.hash='#course-'+this.value});
-// 지도: 코스 위치 그림과 목록
-var mf='all';
-function pos(c){if(c.x)return [c.x,c.y];var a=c.ang*Math.PI/180,r=c.r||1;return [168+138*r*Math.cos(a),122+70*r*Math.sin(a)]}
-function renderMap(){
-  var q=$('#mq').value, hit=findC(q);
-  var list=C.filter(function(c){return (mf==='all')||(mf==='wc'&&c.wc)||(mf==='easy'&&c.lv==='하')||(mf==='island'&&c.isl)}).filter(function(c){return !hit||hit.indexOf(c)>=0});
-  var svg='<rect x="10" y="6" width="78" height="40" rx="8" fill="#E3EEEC" stroke="#8FB0AD" stroke-dasharray="3 3"/><text x="49" y="42" font-size="8" text-anchor="middle" fill="#44585A">추자도 (북쪽 바다)</text>'+
-    '<ellipse cx="168" cy="122" rx="138" ry="70" fill="#F7F5EE" stroke="#8FB0AD" stroke-width="2"/>'+
-    '<path d="M156 128 L168 108 L180 128 Z" fill="#B8DAD4"/><text x="168" y="140" font-size="9" text-anchor="middle" fill="#44585A">한라산</text>'+
-    '<text x="330" y="20" font-size="9" font-weight="700" text-anchor="middle" fill="#44585A">↑ 북</text>';
-  C.forEach(function(c){
-    var p=pos(c), on=list.indexOf(c)>=0, w=10+c.id.length*5.6;
-    svg+='<a href="#course-'+c.id+'" tabindex="-1"><g opacity="'+(on?1:.25)+'"><rect x="'+(p[0]-w/2)+'" y="'+(p[1]-8)+'" width="'+w+'" height="16" rx="8" fill="'+(c.wc?'#1F7A74':'#fff')+'" stroke="'+(c.id===cur?'#F5A142':'#0E3B43')+'" stroke-width="'+(c.id===cur?3:1.5)+'"/><text x="'+p[0]+'" y="'+(p[1]+3.5)+'" font-size="9" font-weight="700" text-anchor="middle" fill="'+(c.wc?'#fff':'#0E3B43')+'">'+c.id+'</text></g></a>';
+// 지도: 실제 지도(오픈스트리트맵) 위 코스 출발 지점과 목록
+// 출발 지점 좌표는 대략 위치 [위도, 경도]
+var GEO={'1':[33.4797,126.9050],'1-1':[33.4930,126.9455],'2':[33.4502,126.9221],'3-A':[33.4005,126.9010],'3-B':[33.4005,126.9010],
+'4':[33.3260,126.8410],'5':[33.2760,126.7190],'6':[33.2525,126.6235],'7':[33.2470,126.5640],'7-1':[33.2465,126.5100],
+'8':[33.2410,126.4460],'9':[33.2310,126.3610],'10':[33.2400,126.3370],'10-1':[33.1760,126.2730],'11':[33.2160,126.2510],
+'12':[33.2890,126.2150],'13':[33.3250,126.1670],'14':[33.3360,126.2680],'14-1':[33.3360,126.2680],'15-A':[33.4130,126.2610],
+'15-B':[33.4130,126.2610],'16':[33.4680,126.3360],'17':[33.4550,126.4300],'18':[33.5130,126.5220],'18-1':[33.9620,126.2990],
+'18-2':[33.9450,126.3250],'19':[33.5370,126.6370],'20':[33.5580,126.7540],'21':[33.5230,126.8620]};
+var mf='all', lmap=null, marks={}, ISLAND=[[33.17,126.14],[33.57,126.98]];
+function mapList(){
+  var hit=findC($('#mq').value);
+  return C.filter(function(c){return (mf==='all')||(mf==='wc'&&c.wc)||(mf==='easy'&&c.lv==='하')||(mf==='island'&&c.isl)}).filter(function(c){return !hit||hit.indexOf(c)>=0});
+}
+function initMap(){
+  if(lmap)return;
+  if(!window.L){$('#olmap').innerHTML='<p class="map-off">지도를 불러오지 못했어요. 인터넷 연결을 확인하거나 "목록으로 보기"를 눌러 주세요.</p>';return}
+  lmap=L.map('olmap',{zoomControl:true,scrollWheelZoom:false,zoomSnap:0.25}).fitBounds(ISLAND);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 기여자'}).addTo(lmap);
+  // 출발 지점이 같은 코스(3-A·3-B 등)는 번호 하나로 묶기
+  var groups={};
+  C.forEach(function(c){var g=GEO[c.id];if(!g)return;var k=g.join(',');(groups[k]=groups[k]||{g:g,cs:[]}).cs.push(c)});
+  Object.keys(groups).forEach(function(k){
+    var gr=groups[k], label=gr.cs.map(function(c){return c.id}).join(' · ');
+    var m=L.marker(gr.g,{keyboard:false,title:gr.cs.map(cname).join(', '),icon:L.divIcon({className:'',html:'<span class="olm">'+label+'</span>',iconSize:null,iconAnchor:[10+label.length*3,12]})});
+    m.bindPopup(gr.cs.map(function(c){return '<b>'+cname(c)+'</b><br>'+esc(croute(c))+'<br>약 '+c.km+'km · '+c.t+'<br>'+(c.wc?'✓ 휠체어 구간 있음':'무장애 정보 확인 전')+'<br><a class="pop" href="#course-'+c.id+'">'+cname(c)+' 자세히 보기 ›</a>'}).join('<hr style="border:none;border-top:1px solid #D8D3C4;margin:6px 0">'));
+    m.addTo(lmap);marks[k]={m:m,cs:gr.cs};
   });
-  $('#olmap').innerHTML=svg;
+}
+function paintMarks(list,fit){
+  if(!lmap)return;
+  var pts=[];
+  Object.keys(marks).forEach(function(k){
+    var mk=marks[k], on=mk.cs.some(function(c){return list.indexOf(c)>=0});
+    var wc=mk.cs.some(function(c){return c.wc}), isCur=mk.cs.some(function(c){return c.id===cur});
+    var el=mk.m.getElement();if(el){el.querySelector('.olm').className='olm'+(wc?' wc':'')+(isCur?' cur':'')+(on?'':' off')}
+    mk.m.setZIndexOffset(on?1000:0);
+    if(on)pts.push(mk.m.getLatLng());
+  });
+  if(fit){
+    var all=(mf==='all'&&!norm($('#mq').value));
+    if(all||!pts.length)lmap.fitBounds(ISLAND);
+    else if(pts.length===1)lmap.setView(pts[0],13);
+    else lmap.fitBounds(pts,{padding:[30,30],maxZoom:13});
+  }
+}function renderMap(fit){
+  var list=mapList();
   $('#m-count').textContent='제주올레 코스 '+C.length+'개 중 '+list.length+'개'+(list.length?'':' · 조건을 바꿔 보세요');
   $('#m-list').innerHTML=list.map(function(c){return ccard(c,false)}).join('');
+  paintMarks(list,fit!==false);
+}
+function setView(v){
+  var s=$('#map');s.classList.toggle('v-map',v==='map');s.classList.toggle('v-list',v==='list');
+  document.querySelectorAll('.seg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===v)});
+  if(v==='map'&&lmap)setTimeout(function(){lmap.invalidateSize();renderMap()},0);
+}
+document.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){setView(b.dataset.v)})});
+function openMap(){initMap();if(lmap)setTimeout(function(){lmap.invalidateSize();renderMap()},0)}
+// 홈: 한눈에 보는 올레 지도 (보기용 작은 지도, 누르면 코스 열기)
+var hmap=null, HOMEB=[[33.20,126.16],[33.56,126.96]];
+function openHome(){
+  if(!window.L){if(!hmap){hmap=1;$('#homemap').innerHTML='<p class="map-off">지도를 불러오지 못했어요. 아래 "코스 목록 보기"를 눌러 주세요.</p>'}return}
+  if(hmap&&hmap!==1){setTimeout(function(){hmap.invalidateSize();hmap.fitBounds(HOMEB,{padding:[10,30]});paintHome()},0);return}
+  hmap=L.map('homemap',{zoomControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,touchZoom:false,boxZoom:false,keyboard:false,zoomSnap:0.25,attributionControl:true}).fitBounds(ISLAND);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(hmap);
+  var groups={};
+  C.forEach(function(c){var g=GEO[c.id];if(!g)return;var k=g.join(',');(groups[k]=groups[k]||{g:g,cs:[]}).cs.push(c)});
+  hmap._olm=[];
+  Object.keys(groups).forEach(function(k){
+    var gr=groups[k], label=gr.cs.map(function(c){return c.id}).join(' · ');
+    var m=L.marker(gr.g,{keyboard:false,icon:L.divIcon({className:'',html:'<span class="olm">'+label+'</span>',iconSize:null,iconAnchor:[10+label.length*3,12]})});
+    m.on('click',function(){location.hash='#course-'+gr.cs[0].id});
+    m.addTo(hmap);hmap._olm.push({m:m,cs:gr.cs});
+  });
+  setTimeout(function(){hmap.invalidateSize();hmap.fitBounds(HOMEB,{padding:[10,30]});paintHome()},0);
+}
+function paintHome(){
+  if(!hmap||hmap===1)return;
+  hmap._olm.forEach(function(o){
+    var wc=o.cs.some(function(c){return c.wc}), isCur=o.cs.some(function(c){return c.id===cur});
+    var el=o.m.getElement();if(el)el.querySelector('.olm').className='olm'+(wc?' wc':'')+(isCur?' cur':'');
+    o.m.setZIndexOffset(wc||isCur?1000:0);
+  });
 }
 function setFilter(f){mf=f;document.querySelectorAll('#filters .chip').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===f)});renderMap()}
 document.querySelectorAll('#filters .chip').forEach(function(b){b.addEventListener('click',function(){setFilter(b.dataset.f)})});
-$('#mq').addEventListener('input',renderMap);
-document.addEventListener('click',function(ev){var a=ev.target.closest('[data-setf]');if(a){$('#mq').value='';setFilter(a.dataset.setf)}});
+$('#mq').addEventListener('input',function(){renderMap()});
+document.addEventListener('click',function(ev){var a=ev.target.closest('[data-setf]');if(a){$('#mq').value='';setView('map');setFilter(a.dataset.setf)}var v=ev.target.closest('[data-setv]');if(v){$('#mq').value='';setFilter('all');setView(v.dataset.setv)}});
 // 홈: 지역·코스 검색
 function renderFind(){
   var q=$('#hq').value, r=findC(q);
@@ -521,7 +627,9 @@ renderCourse();renderMap();
 var lastId=null;
 function show(){
   var id=(location.hash||'').slice(1);
-  var cm=id.match(/^course-(.+)$/);if(cm){setCourse(decodeURIComponent(cm[1]));renderMap();id='course'}
+  var cm=id.match(/^course-(.+)$/);if(cm){setCourse(decodeURIComponent(cm[1]));renderMap(false);id='course'}
+  if(id==='map')openMap();
+  if(id==='home')openHome();
   if(id==='course')$('#course .back').setAttribute('href','#'+(lastId&&lastId!=='course'?lastId:'home'));
   if(id)lastId=id;
   if(!id) id=localStorage.getItem('olle-mode')?'home':'start';
