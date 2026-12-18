@@ -140,6 +140,32 @@ select.pick{width:100%;height:48px;border-radius:14px;border:2px solid var(--lin
 .rbox{margin-top:14px}
 .rhead{font-size:19px;color:var(--ink);margin-bottom:2px}
 .rcard{margin-top:10px}
+.qopts{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start;max-width:92%}
+.qopts .chip.on,.qopts .chip:disabled.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.qopts .chip:disabled{opacity:.55;cursor:default}
+.qopts .chip:disabled.on{opacity:1}
+.rbot{align-self:stretch}
+.rbot .rcard{margin-top:0;margin-bottom:10px}
+.rbot .rbtns{margin-top:4px}
+.rwarn{margin-top:8px;padding:8px 10px;border-radius:10px;background:#FBE3C4;color:#5A2A04;font-size:15px;font-weight:700}
+.rnote{font-size:15px;color:var(--sub);margin:0 0 10px}
+.agwork{align-self:stretch;margin-top:0;background:var(--sand)}
+.agwork .agh{font-weight:800;color:var(--ink);font-size:16px}
+.agwork ol{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.agwork li{position:relative;padding-left:28px;font-size:15px;color:var(--sub)}
+.agwork li::before{content:"";position:absolute;left:2px;top:3px;width:16px;height:16px;border-radius:50%;border:2px solid var(--line);box-sizing:border-box}
+.agwork li.ok{color:var(--ink)}
+.agwork li.ok::before{background:var(--sea);border-color:var(--sea)}
+.agwork li.ok::after{content:"";position:absolute;left:7px;top:6px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.agplan{margin:0 0 10px;border:2px solid var(--sea)}
+.agplan h2{font-size:19px}
+.agplan ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.agplan li{font-size:16px;line-height:1.5}
+.agplan li b{color:var(--ink);margin-right:4px}
+.agplan li.bad{color:#8A2A05}
+.agtodo{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--tint);font-size:16px}
+.agtodo a{color:var(--ink);font-weight:800}
+@media (prefers-reduced-motion:reduce){.agwork li{transition:none}}
 .rcard .rno{flex:none;display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;background:#FBE3C4;color:#7A3A06;font-weight:900;font-size:14px}
 .rcard.water .rno{background:#D6ECF5;color:#123F52}
 .rinfo{font-size:16px;line-height:1.6;margin-top:8px;color:#14302F}
@@ -465,7 +491,7 @@ select.pick{max-width:560px}
 <div class="card" id="cafe" style="margin-top:0"><h2>15:30 [카페 이름]에서 쉬기</h2><p class="sub">경사로 · 장애인 화장실 · 바다 전망</p><div class="row" style="margin-top:10px"><a class="btn primary" href="#course">여기로 길 안내</a><button class="btn line" id="other">다른 카페 보기</button></div></div>
 <p class="msg bot">3일 전 제보로는 화장실을 쓸 수 있어요. 카페에 한 번 더 물어볼까요?</p>
 </div>
-<div class="chips" id="quick"><button class="chip">근처 화장실</button><button class="chip">쉬어 갈 곳</button><button class="chip">이야기 듣기</button><button class="chip">일정 다시 짜기</button></div>
+<div class="chips" id="quick"><button class="chip">휠체어 빌리기</button><button class="chip">근처 화장실</button><button class="chip">쉬어 갈 곳</button><button class="chip">이야기 듣기</button><button class="chip">일정 다시 짜기</button></div>
 <form class="input" id="ask"><input id="q" aria-label="길벗에게 보낼 말" placeholder="궁금한 걸 물어보세요"><button type="button" class="round" style="background:var(--tang)" aria-label="말로 묻기" data-toast="듣고 있어요. 말씀해 주세요."><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="round" style="background:var(--ink);color:#fff" aria-label="보내기"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form>
 </section>
 
@@ -864,7 +890,148 @@ function courseAnswer(t){
   var r=findC(m[1]);if(!r||!r.length)return null;var c=r[0];
   return cname(c)+'는 '+croute(c)+', 약 '+c.km+'km('+c.t+')예요. '+(c.wc?'휠체어 구간이 있어요: '+c.wc.w+'. '+c.wc.n:'휠체어로 갈 수 있는 구간은 아직 확인하지 못했어요. 휠체어 구간이 있는 1·10·12·14코스를 먼저 추천해요.');
 }
-function ask(t){if(!t)return;say('me',t);setTimeout(function(){say('bot',answers[t]||courseAnswer(t)||'알아볼게요. 조금만 기다려 주세요. 확실하지 않으면 솔직하게 말씀드릴게요.')},400)}
+// 휠체어 대여 Agent: 문장에서 조건(장소·날짜·종류·쓰실 분)을 읽고, 빠진 것만 되묻고, 앱 자료와 날씨 예보를 직접 모아 빌리기 계획까지 정리한다
+// 틀리면 안 되는 대여처 정보(전화·여는 시간·자격)는 앱 자료(R, RCALL)에서만 쓴다. 날씨는 경고만 더하고 대여처 정보를 바꾸지 않는다
+var RPLACE={city:{t:'제주시·공항 근처',g:[33.5000,126.4900]},east:{t:'동쪽 (성산·표선)',g:[33.4100,126.8900]},south:{t:'남쪽 (서귀포·중문)',g:[33.2500,126.5000]},west:{t:'서쪽 (한림·대정)',g:[33.3200,126.2600]}};
+var RKEY=[['city',/공항|제주시|연동|노형|이호|탑동|원도심|용두암|애월|조천|함덕/],['east',/성산|표선|우도|구좌|세화|김녕|월정|종달|일출봉|광치기|온평|사려니/],['south',/서귀포|중문|남원|위미|쇠소깍|외돌개|안덕|사계|산방|화순|대평/],['west',/한림|협재|금능|대정|모슬포|한경|저지|가파도|수월봉|오설록/]];
+var WDAY=['일','월','화','수','목','금','토'];
+var ag=null;// Agent가 기억하는 조건: {c,place,date,kind,who,wait}
+function jo(s){var c=s.charCodeAt(s.length-1)-44032;return (c>=0&&c<11172&&c%28)?'은':'는'}
+function ga(s){var c=s.charCodeAt(s.length-1)-44032;return (c>=0&&c<11172&&c%28)?'이':'가'}
+function d0(d){var x=new Date(d);x.setHours(0,0,0,0);return x}
+function addD(n){var d=d0(new Date());d.setDate(d.getDate()+n);return d}
+function dTxt(d){return (d.getMonth()+1)+'월 '+d.getDate()+'일('+WDAY[d.getDay()]+')'}
+function dKind(d){var w=d.getDay();return w===0?'sun':(w===6?'sat':'wd')}
+function pDate(t){
+  if(/오늘/.test(t))return addD(0);if(/모레/.test(t))return addD(2);if(/내일/.test(t))return addD(1);
+  var m=t.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일/);if(m){var y=new Date().getFullYear(),d=new Date(y,+m[1]-1,+m[2]);if(d<addD(0))d=new Date(y+1,+m[1]-1,+m[2]);return d}
+  m=t.match(/(다음\s*주\s*)?(월|화|수|목|금|토|일)요일/);if(!m&&/주말/.test(t))m=[0,'','토'];
+  if(m){var want=WDAY.indexOf(m[2]),n=(want-new Date().getDay()+7)%7;if(m[1])n+=7;return addD(n)}
+  return null;
+}
+function pPlace(t){
+  var m=t.match(/(\d+(?:-\d|-?[AaBb])?)\s*코스/),c=m&&findC(m[1]);if(c&&c[0])return {c:c[0]};
+  for(var i=0;i<RKEY.length;i++)if(RKEY[i][1].test(t))return {place:RKEY[i][0]};
+  return null;
+}
+function pKind(t){if(/수상|바다에\s*들어|해수욕|물에/.test(t))return 'water';if(/일반\s*휠체어|그냥\s*휠체어/.test(t))return 'land';return null}
+function pWho(t){
+  if(/아니|관광객|여행객|해당\s*안|비장애/.test(t))return 'any';
+  var a=t.match(/(\d{2,3})\s*(세|살)/);if(a)return +a[1]>=65?'reg':'any';
+  if(/장애인|장애|복지카드|등록|네|맞아|해당돼/.test(t))return 'reg';
+  return null;
+}
+function agMerge(t,first){
+  var p=pPlace(t);if(p){ag.c=p.c||null;ag.place=p.place||null}
+  var d=pDate(t);if(d)ag.date=d;
+  var k=pKind(t);if(k)ag.kind=k;
+  if(/장애|\d{2,3}\s*(세|살)|관광객|여행객/.test(t)){var w=pWho(t);if(w)ag.who=w}
+  return !!(p||d||k);
+}
+function agOpts(opts,key){
+  var d=document.createElement('div');d.className='qopts';d.setAttribute('role','group');
+  opts.forEach(function(o){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=o[1];b.addEventListener('click',function(){
+    d.querySelectorAll('button').forEach(function(x){x.disabled=true});b.classList.add('on');say('me',o[1]);
+    setTimeout(function(){if(key==='date')ag.date=o[0];else ag[key]=o[0];if(key==='place'){ag.c=null}agNext()},350)});d.appendChild(b)});
+  $('#log').appendChild(d);var s=$('#chat');s.scrollTop=s.scrollHeight;setTimeout(function(){var f=d.querySelector('button');if(f)f.focus({preventScroll:true})},50);
+}
+function agAsk(key,text,opts){ag.wait=key;say('bot',text);agOpts(opts,key)}
+function startAgent(t){
+  ag={c:null,place:null,date:null,kind:null,who:null,wait:null};
+  agMerge(t||'',true);
+  var got=[];if(ag.c)got.push(cname(ag.c));if(ag.place)got.push(RPLACE[ag.place].t);if(ag.date)got.push(dTxt(ag.date));if(ag.kind==='water')got.push('수상휠체어');
+  say('bot',got.length?'알겠어요. '+got.join(' · ')+' 조건으로 휠체어 빌리는 계획을 세워 볼게요.':'휠체어 빌리는 계획을 같이 세워 볼게요. 필요한 것만 몇 가지 여쭤볼게요.');
+  agNext();
+}
+function agPoint(){return ag.c?GEO[ag.c.id]:RPLACE[ag.place].g}
+function agWhere(){return ag.c?cname(ag.c)+' 출발 지점':RPLACE[ag.place].t}
+function agOpen(r,d){var k=dKind(d),mo=d.getMonth()+1;if(r.k==='water')return (mo>=7&&mo<=8)?null:false;if(r.id==='r-sgp')return k!=='sun';if(r.id==='r-air'||r.id==='r-info')return true;return null}
+function agNext(){
+  if(!ag.c&&!ag.place)return agAsk('place','휠체어를 어디서 쓰실 건가요? 코스 번호나 동네 이름으로 말씀해 주셔도 돼요.',[['city',RPLACE.city.t],['east',RPLACE.east.t],['south',RPLACE.south.t],['west',RPLACE.west.t]]);
+  if(!ag.date){var sat=addD((6-new Date().getDay()+7)%7),sun=addD((7-new Date().getDay())%7);
+    return agAsk('date','언제 빌리실 건가요? "12월 20일"처럼 날짜로 말씀해 주셔도 돼요.',[[addD(0),'오늘 '+dTxt(addD(0))],[addD(1),'내일 '+dTxt(addD(1))],[sat,'토요일 '+dTxt(sat)],[sun,'일요일 '+dTxt(sun)]])}
+  if(!ag.kind)ag.kind='land';
+  if(ag.kind==='land'&&!ag.who){// 가장 가까운 곳이 자격이 필요한 곳일 때만 묻는다
+    var near=R.filter(function(r){return r.k==='land'&&agOpen(r,ag.date)!==false}).map(function(r){return {r:r,km:dkm(agPoint(),r.g)}}).sort(function(a,b){return a.km-b.km});
+    if(near.slice(0,2).some(function(x){return x.r.id==='r-sgp'}))return agAsk('who','쓰실 분이 등록 장애인이거나 만 65세 이상인가요? 가까운 서귀포시 보조기기 대여센터는 이분들만 빌릴 수 있어서 여쭤봐요.',[['reg','네, 해당돼요'],['any','아니요, 관광객이에요']]);
+    ag.who='any';
+  }
+  ag.wait=null;agRun();
+}
+function agWeather(g,d){// 외부 정보: 날씨 예보. 위치(대략 좌표)와 날짜만 보낸다
+  var days=Math.round((d0(d)-addD(0))/864e5);if(days<0||days>6)return Promise.resolve({skip:'7일보다 먼 날은 아직 날씨 예보가 없어요.'});
+  var ds=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+  var url='https://api.open-meteo.com/v1/forecast?latitude='+g[0].toFixed(2)+'&longitude='+g[1].toFixed(2)+'&daily=precipitation_probability_max,wind_speed_10m_max&wind_speed_unit=ms&timezone=Asia%2FSeoul&start_date='+ds+'&end_date='+ds;
+  var t=new Promise(function(_,no){setTimeout(function(){no('timeout')},5000)});
+  return Promise.race([fetch(url).then(function(r){return r.json()}),t]).then(function(j){var w=j.daily.wind_speed_10m_max[0],p=j.daily.precipitation_probability_max[0];return {w:w,p:p}}).catch(function(){return {fail:true}});
+}
+function agRun(){
+  var steps=['앱 대여처 자료 8곳에서 가까운 곳 찾기','그날 여는지 확인하기','빌릴 수 있는 사람인지 확인하기',ag.c?cname(ag.c)+' 휠체어 구간 확인하기':'코스 정보는 건너뛰기','날씨 예보 가져오기 (외부 정보)','빌리기 계획 정리하기'];
+  var box=document.createElement('div');box.className='card agwork';box.setAttribute('role','status');
+  box.innerHTML='<p class="agh">길벗이 직접 알아보는 중이에요</p><ol>'+steps.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ol>';
+  $('#log').appendChild(box);var sc=$('#chat');sc.scrollTop=sc.scrollHeight;
+  var li=box.querySelectorAll('li'),i=0;function tick(){if(i<li.length){li[i].classList.add('ok');i++}}
+  var g=agPoint(),d=ag.date;
+  var all=R.filter(function(r){return r.k===ag.kind}).map(function(r){return {r:r,km:dkm(g,r.g)}}).sort(function(a,b){return a.km-b.km});
+  setTimeout(tick,250);setTimeout(tick,500);setTimeout(tick,750);setTimeout(tick,1000);
+  var wp=agWeather(g,d);
+  Promise.all([wp,new Promise(function(ok){setTimeout(ok,1250)})]).then(function(a){tick();setTimeout(function(){tick();box.querySelector('.agh').textContent='다 알아봤어요';agPlan(all,a[0])},250)});
+}
+function agPlan(all,wx){
+  var d=ag.date,k=dKind(d),mon=d.getMonth()+1;
+  var ok=all.filter(function(x){return agOpen(x.r,d)!==false&&(ag.kind==='water'||x.r.id!=='r-sgp'||ag.who==='reg')});
+  var out=all.filter(function(x){return ok.indexOf(x)<0&&(!ok.length||all.indexOf(x)<all.indexOf(ok[0])+1)});
+  var best=ok[0],alt=ok[1],lines=[];
+  lines.push('<li><b>날짜</b> '+dTxt(d)+' · '+agWhere()+'</li>');
+  if(best){var o=agOpen(best.r,d);
+    lines.push('<li><b>빌릴 곳</b> '+esc(best.r.n)+' (약 '+(best.km<1?'1km 안':Math.round(best.km)+'km')+', '+best.r.fee+')</li>');
+    lines.push('<li><b>여는 시간</b> '+(o===null?'정해진 자료가 없어요. 전화로 꼭 확인해야 해요':esc(best.r.h)+(best.r.id==='r-sgp'&&k==='sat'?' → 이날은 토요일이라 <b>낮 12시까지</b>':''))+'</li>');
+    lines.push('<li><b>빌리는 방법</b> '+esc(best.r.how)+(/신분증/.test(best.r.how)?' → <b>신분증 챙기기</b>':'')+'</li>');
+  }else lines.push('<li><b>빌릴 곳</b> 조건에 맞는 곳을 앱 자료에서 찾지 못했어요</li>');
+  if(ag.kind==='water'&&(mon<7||mon>8))lines.push('<li class="bad"><b>주의</b> 수상휠체어는 해수욕장을 여는 여름철에만 빌려요. '+mon+'월에는 빌리기 어려워요</li>');
+  if(k==='wd'&&best&&best.r.id==='r-sgp')lines.push('<li><b>주의</b> 이날이 공휴일이면 쉬어요</li>');
+  if(ag.c)lines.push('<li><b>'+cname(ag.c)+'</b> '+(ag.c.wc?'휠체어 구간: '+esc(ag.c.wc.w):'휠체어로 갈 수 있는 구간은 아직 확인하지 못했어요. 휠체어 구간이 있는 1·10·12·14코스를 함께 생각해 보세요')+'</li>');
+  var wl;if(wx.skip)wl=wx.skip;else if(wx.fail)wl='날씨 예보를 가져오지 못했어요. 출발 전에 날씨를 한 번 더 확인해 주세요.';
+  else{wl='바람 최대 '+wx.w.toFixed(0)+'m/s, 비 올 확률 '+wx.p+'%';var warn=[];if(wx.w>=9)warn.push('바람이 세요. 해안 구간'+(ag.kind==='water'?'과 수상휠체어':'')+'은 피하세요');if(wx.p>=60)warn.push('비 소식이 있어요. 우비와 바퀴 미끄럼에 조심하세요');wl+=warn.length?' → <b>'+warn.join('. ')+'</b>':' → 다니기 괜찮은 날씨로 예보돼요';}
+  lines.push('<li><b>날씨</b> '+wl+'</li>');
+  var html='<div class="card agplan"><h2>'+dTxt(d)+' 휠체어 빌리기 계획</h2><ul>'+lines.join('')+'</ul>'+
+    (best?'<p class="agtodo"><b>지금 할 일</b> 빌리러 가기 전에 '+(best.r.tel?'<a href="tel:'+best.r.tel.replace(/-/g,'')+'">'+best.r.tel+'</a>에':(ag.kind==='land'?'<a href="tel:15664669">1566-4669</a>에':'해수욕장 종합상황실에'))+' 전화해서 남은 휠체어가 있는지 물어보세요.</p>':'')+
+    '<p class="src">대여처 정보: 앱 자료(출처는 아래 카드). 날씨: Open-Meteo 예보(외부 정보, 기상청 아님). 날씨는 주의할 점만 더하고, 대여처 정보를 바꾸지 않아요.</p></div>';
+  var cards=ok.slice(0,2).map(function(x){return rcard(x.r,x.km)}).join('');
+  var note=out.length?'<p class="rnote">'+out.map(function(x){return (ok.length?'더 가까운 ':'')+x.r.n+jo(x.r.n)+' '+(agOpen(x.r,d)===false?dTxt(d)+'에 열지 않아요':'등록 장애인·만 65세 이상만 빌릴 수 있어요')+'.'}).join(' ')+'</p>':'';
+  var box=document.createElement('div');box.className='rbot';
+  box.innerHTML=html+note+cards+(ag.kind==='land'?rcall():'')+
+    '<div class="row rbtns">'+(!best&&ag.kind==='water'?'<button type="button" class="btn primary" data-ag="land">일반 휠체어로 찾기</button>':'<button type="button" class="btn primary" data-ag="copy">계획 복사하기</button>')+'<button type="button" class="btn line" data-ag="date">다른 날로</button><button type="button" class="btn line" data-ag="again">처음부터</button></div>';
+  say('bot',best?dTxt(d)+'에는 '+best.r.n+ga(best.r.n)+' 가장 알맞아요. 계획을 정리했어요.':(ag.kind==='water'?'수상휠체어는 여름철(7~8월) 해수욕장을 열 때만 빌릴 수 있어서 '+mon+'월에는 빌릴 곳이 없어요. 일반 휠체어로 바꿔서 찾아 볼까요?':'조건에 맞는 곳을 찾지 못했어요. 아래 센터에 전화로 물어보시는 게 가장 빨라요.'));
+  $('#log').appendChild(box);var s=$('#chat');s.scrollTop=s.scrollHeight;
+  ag.last={best:best,lines:lines,ok:ok};
+  say('bot','다른 날이나 다른 곳이 궁금하면 "토요일은?", "성산 쪽은?"처럼 편하게 말씀하세요.');
+}
+function agText(){var l=ag.last,t='[모두의올레] '+dTxt(ag.date)+' 휠체어 빌리기 계획\n';
+  l.lines.forEach(function(x){t+='- '+x.replace(/<[^>]+>/g,'')+'\n'});
+  l.ok.slice(0,2).forEach(function(x){t+='· '+x.r.n+(x.r.tel?' '+x.r.tel:'')+' ('+x.r.h+')\n'});
+  if(ag.kind==='land')t+='· '+RCALL.n+' '+RCALL.tel+' (전화 예약)\n';
+  return t+'빌리러 가기 전에 꼭 전화로 확인하세요.'}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-ag]');if(!b||!ag)return;var v=b.dataset.ag;
+  if(v==='copy'){copyText(agText()).then(function(){toast('계획을 복사했어요. 카카오톡에 붙여 넣어 보내 보세요.')},function(){toast('복사하지 못했어요. 화면을 길게 눌러 복사해 주세요.')});return}
+  if(v==='again'){say('me','처음부터');setTimeout(function(){startAgent('')},300)}
+  if(v==='date'){say('me','다른 날로');ag.date=null;setTimeout(agNext,300)}
+  if(v==='land'){say('me','일반 휠체어로 찾기');ag.kind='land';ag.who=null;setTimeout(agNext,300)}});
+function agFollow(t){// 대화를 이어 가며 조건을 바꾼다
+  var before=JSON.stringify([ag.c&&ag.c.id,ag.place,ag.date&&+ag.date,ag.kind,ag.who]);
+  if(ag.wait==='who'){var w=pWho(t);if(w)ag.who=w}
+  agMerge(t,false);
+  if(ag.wait==='place'&&!ag.c&&!ag.place){say('bot','어느 쪽인지 잘 모르겠어요. 아래에서 골라 주시거나 "성산", "10코스"처럼 말씀해 주세요.');return true}
+  if(ag.wait==='date'&&!ag.date){say('bot','날짜를 잘 모르겠어요. "내일", "토요일", "12월 20일"처럼 말씀해 주세요.');return true}
+  var after=JSON.stringify([ag.c&&ag.c.id,ag.place,ag.date&&+ag.date,ag.kind,ag.who]);
+  if(before===after&&!ag.wait)return false;
+  if(!ag.wait)say('bot','바뀐 조건으로 다시 알아볼게요.');
+  agNext();return true;
+}
+function ask(t){if(!t)return;var rent=isRentQ(t)||/휠체어\s*빌리기/.test(t);
+  if(ag&&(ag.wait||!rent)){say('me',t);setTimeout(function(){if(!agFollow(t))say('bot',answers[t]||courseAnswer(t)||'알아볼게요. 조금만 기다려 주세요. 확실하지 않으면 솔직하게 말씀드릴게요.')},400);return}
+  if(rent){say('me',t);setTimeout(function(){startAgent(t)},400);return}
+  say('me',t);setTimeout(function(){say('bot',answers[t]||courseAnswer(t)||'알아볼게요. 조금만 기다려 주세요. 확실하지 않으면 솔직하게 말씀드릴게요.')},400)}
 $('#c-ask').addEventListener('click',function(){var c=getC(cur);location.hash='#chat';setTimeout(function(){ask(cname(c)+' 휠체어로 걸을 수 있어?')},60)});
 document.querySelectorAll('#quick .chip').forEach(function(c){c.addEventListener('click',function(){ask(c.textContent)})});
 $('#ask').addEventListener('submit',function(e){e.preventDefault();ask($('#q').value.trim());$('#q').value=''});
