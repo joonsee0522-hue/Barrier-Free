@@ -1028,10 +1028,18 @@ function agFollow(t){// 대화를 이어 가며 조건을 바꾼다
   if(!ag.wait)say('bot','바뀐 조건으로 다시 알아볼게요.');
   agNext();return true;
 }
+// 모르는 말: "알아볼게요"라고 하고 끝내지 않는다. 답할 수 없다고 솔직하게 말하고, 지금 할 수 있는 일을 버튼으로 보여 준다
+function smallTalk(t){if(/고마|감사|땡큐/.test(t))return '천만에요. 쉬멍 걸으멍, 편한 여행 되세요!';if(/^(안녕|하이|반가|헬로)/.test(t.trim()))return '혼저옵서예! 휠체어 빌리기, 코스 정보, 올레길 추천을 도와드릴 수 있어요.';return null}
+function noIdea(){
+  setTimeout(function(){var d=document.createElement('div');d.className='qopts';
+    d.innerHTML='<button type="button" class="chip" data-ask="휠체어 빌리기">휠체어 빌리기</button><button type="button" class="chip" data-ask="10코스 알려 줘">코스 정보 (예: 10코스)</button><a class="chip" href="#pick" style="display:inline-flex;align-items:center;text-decoration:none">나에게 맞는 올레길 추천</a>';
+    $('#log').appendChild(d);var s=$('#chat');s.scrollTop=s.scrollHeight},30);
+  return '그 질문은 아직 제가 가진 자료로는 답하기 어려워요. 추측해서 말하지 않을게요. 지금은 아래 일을 도와드릴 수 있어요. 급한 도움이 필요하면 119, 말이나 글로 통역이 필요하면 손말이음센터 107로 연락해 주세요.';
+}
 function ask(t){if(!t)return;var rent=isRentQ(t)||/휠체어\s*빌리기/.test(t);
-  if(ag&&(ag.wait||!rent)){say('me',t);setTimeout(function(){if(!agFollow(t))say('bot',answers[t]||courseAnswer(t)||'알아볼게요. 조금만 기다려 주세요. 확실하지 않으면 솔직하게 말씀드릴게요.')},400);return}
+  if(ag&&(ag.wait||!rent)){say('me',t);setTimeout(function(){if(!agFollow(t))say('bot',answers[t]||courseAnswer(t)||smallTalk(t)||noIdea())},400);return}
   if(rent){say('me',t);setTimeout(function(){startAgent(t)},400);return}
-  say('me',t);setTimeout(function(){say('bot',answers[t]||courseAnswer(t)||'알아볼게요. 조금만 기다려 주세요. 확실하지 않으면 솔직하게 말씀드릴게요.')},400)}
+  say('me',t);setTimeout(function(){say('bot',answers[t]||courseAnswer(t)||smallTalk(t)||noIdea())},400)}
 $('#c-ask').addEventListener('click',function(){var c=getC(cur);location.hash='#chat';setTimeout(function(){ask(cname(c)+' 휠체어로 걸을 수 있어?')},60)});
 document.querySelectorAll('#quick .chip').forEach(function(c){c.addEventListener('click',function(){ask(c.textContent)})});
 $('#ask').addEventListener('submit',function(e){e.preventDefault();ask($('#q').value.trim());$('#q').value=''});
