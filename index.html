@@ -369,7 +369,7 @@ select.pick{max-width:560px}
 <div class="pc-grid"><div class="pc-main">
 <p class="mine"><span>내 이동 방식: <b id="mymode">휠체어</b></span><a href="#start">바꾸기</a></p>
 <p class="acct" id="acct"></p>
-<p style="font-size:18px;font-weight:700;color:var(--ink)">지현님, 오늘은 어디로<br>쉬멍 걸으멍 가 볼까요?</p>
+<p style="font-size:18px;font-weight:700;color:var(--ink)"><span class="who"></span>오늘은 어디로<br>쉬멍 걸으멍 가 볼까요?</p>
 <nav class="quick" id="qmenu" aria-label="자주 쓰는 기능"></nav>
 <a class="resume" id="resume" href="#course" hidden></a>
 <a class="recbanner" href="#pick"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c3-1 4-5 8-6s6-5 8-8"/><circle cx="12" cy="13" r="2" fill="currentColor"/><path d="M4 5h5M4 9h3"/></svg><span><b>나에게 맞는 올레길 추천</b>취향을 고르면 3곳을 골라 드려요</span><span class="go" aria-hidden="true">›</span></a>
@@ -592,7 +592,7 @@ select.pick{max-width:560px}
 <div class="done" id="thanks" hidden>
 <div class="big" aria-hidden="true"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
 <h1 tabindex="-1" id="t-thanks">고마워요!</h1>
-<p class="sub" style="margin-top:8px">지현님 덕분에 다음 사람이 더 편하게 걸어요.<br>확인되면 지도에 바로 반영할게요.</p>
+<p class="sub" style="margin-top:8px"><span class="who"></span>알려 주셔서 다음 사람이 더 편하게 걸어요.<br>확인되면 지도에 바로 반영할게요.</p>
 <button class="btn line" style="margin-top:20px" id="again">하나 더 알려 주기</button>
 <a class="btn primary" href="#home" style="margin-top:8px">홈으로</a>
 </div>
@@ -676,17 +676,17 @@ var C=[
  intro:'무릉에서 용수포구까지 서쪽 끝 바다로 가는 길이에요. 수월봉 해안 절벽 아래 엉알길을 걷고 차귀도를 바라봐요.',
  s:['무릉외갓집','신도 바닷가','수월봉과 엉알길','자구내포구','당산봉','용수포구'],
  wc:{w:'수월봉 엉알길 ~ 자구내포구 (약 1.1km)',n:'엉알길 초입은 경사가 있어 보조인의 도움이 조금 필요해요. 이 구간에는 장애인 화장실이 없어요.',src:'소셜포커스 보도 (몇 년 전 기사라 다시 확인 필요)'}},
-{id:'13',img:'images/olle-course-13.png',from:'용수포구',to:'저지예술정보화마을',km:'16.2',t:'4~5시간',lv:'중',area:'제주시 한경면',k:'한경 용수 낙천 의자마을 저지오름',ang:192,r:.82,
+{id:'13',img:'images/olle-course-13.jpg',from:'용수포구',to:'저지예술정보화마을',km:'16.2',t:'4~5시간',lv:'중',area:'제주시 한경면',k:'한경 용수 낙천 의자마을 저지오름',ang:192,r:.82,
  intro:'용수포구에서 저지마을까지 숲과 밭 사이를 걷는 길이에요. 의자 조형물이 많은 낙천리를 지나 저지오름에 올라요.',
  s:['용수포구','용수저수지','낙천리 의자마을','저지오름','저지예술정보화마을']},
-{id:'14',img:'images/olle-course-14.png',from:'저지예술정보화마을',to:'한림항',km:'19.1',t:'6~7시간',lv:'중',area:'제주시 한경면·한림읍',k:'한경 한림 저지 월령 선인장 금능 협재',ang:203,
+{id:'14',img:'images/olle-course-14.jpg',from:'저지예술정보화마을',to:'한림항',km:'19.1',t:'6~7시간',lv:'중',area:'제주시 한경면·한림읍',k:'한경 한림 저지 월령 선인장 금능 협재',ang:203,
  intro:'저지마을에서 한림항까지 숲을 지나 바다로 나오는 길이에요. 선인장이 자라는 월령 바닷가와 금능·협재해수욕장을 지나요.',
  s:['저지예술정보화마을','숲길과 밭길','월령 선인장 군락','금능해수욕장','협재해수욕장','한림항'],
  wc:{w:'일성비치콘도 ~ 금능해수욕장 (2.1km)',n:'금능해수욕장에 장애인 화장실이 있어요.',src:'이지제주 접근성 정보 (2020년 조사)'}},
-{id:'14-1',img:'images/olle-course-14-1.png',from:'저지예술정보화마을',to:'오설록 녹차밭',km:'9.3',t:'3~4시간',lv:'하',area:'제주시 한경면·서귀포시 안덕면',k:'한경 안덕 저지 문도지오름 곶자왈 오설록 서광 녹차',ang:178,r:.58,
+{id:'14-1',img:'images/olle-course-14-1.jpg',from:'저지예술정보화마을',to:'오설록 녹차밭',km:'9.3',t:'3~4시간',lv:'하',area:'제주시 한경면·서귀포시 안덕면',k:'한경 안덕 저지 문도지오름 곶자왈 오설록 서광 녹차',ang:178,r:.58,
  intro:'저지마을에서 오설록 녹차밭까지 곶자왈 숲을 걷는 짧은 길이에요. 문도지오름에 오르면 숲이 바다처럼 펼쳐져요.',
  s:['저지예술정보화마을','문도지오름','저지곶자왈','오설록 녹차밭']},
-{id:'15-A',img:'images/olle-course-15-a.png',from:'한림항',to:'고내포구',km:'16.5',t:'5~6시간',lv:'중',area:'제주시 한림읍·애월읍',k:'한림 애월 납읍 금산공원 중산간 고내',ang:222,r:.76,
+{id:'15-A',img:'images/olle-course-15-a.jpg',from:'한림항',to:'고내포구',km:'16.5',t:'5~6시간',lv:'중',area:'제주시 한림읍·애월읍',k:'한림 애월 납읍 금산공원 중산간 고내',ang:222,r:.76,
  intro:'한림항에서 고내포구까지 마을과 숲으로 돌아가는 길이에요. 난대림 숲이 있는 납읍을 지나요.',
  s:['한림항','중산간 마을 길','납읍 난대림(금산공원)','고내포구']},
 {id:'15-B',from:'한림항',to:'고내포구',km:'13.0',t:'4~5시간',lv:'하',area:'제주시 한림읍·애월읍',k:'한림 애월 귀덕 곽지 한담 고내',ang:219,
@@ -1344,6 +1344,7 @@ function paintAuth(){
   // 로그인한 사람이 바뀌면 화면에 남은 지난 대화를 지운다 (다른 사람의 찾기 내용이 보이지 않게)
   if(MEPREV!==undefined&&MEPREV!==ME){var lg=$('#wlog');if(lg)lg.innerHTML='';wcBoot=false;WAI.hist=[];ws=null;window.MREC=null;var mb=$('#minebox');if(mb)mb.innerHTML=''}
   MEPREV=ME;
+  [].forEach.call(document.querySelectorAll(".who"),function(s){s.textContent=ME?ME+"님, ":""});   // 로그인했으면 아이디로 부르고, 아니면 이름 없이
   var a=$('#acct');if(a)a.innerHTML=ME?'<span><b>'+esc(ME)+'</b>님으로 로그인</span> · <a href="#mine">내 기록</a> · <button type="button" data-logout>로그아웃</button>'
     :'<span>로그인 없이 쓰는 중</span>'+(SRV?' · <a href="#login">로그인하고 쓰기</a>':'');
   var p=$('#authpick');if(p)p.innerHTML=ME?'<p><b>'+esc(ME)+'</b>님으로 로그인했어요. 휠체어 구간 찾기 기록이 <a href="#mine">내 기록</a>에 남아요.</p><button type="button" class="btn line" data-logout>로그아웃</button>'
