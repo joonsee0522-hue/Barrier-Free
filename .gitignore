@@ -23,3 +23,6 @@ __pycache__/
 *.log
 dist/
 build/
+
+# AI 응답 테스트 서버가 주고받는 파일
+tools/ai-relay/
