@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>모두의올레 V2: 미리 걷기 (프로토타입)</title>
+<meta name="description" content="휠체어 동선을 360으로 미리 걷고, 지점마다 노면과 기울기를 확인하고, 버추얼 휴먼 도슨트의 안내와 현장 AR로 주변 시설을 찾는 모두의올레 V2 프로토타입">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{--ink:#0E3B43;--sea:#1F7A74;--tang:#F5A142;--sand:#F7F5EE;--line:#D8D3C4;--sub:#44585A;--tint:#E3EEEC;--peach:#FBE3C4;--good:#1E7B4F;--warn:#A85F00;--bad:#B3261E}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--sand);font-family:'Noto Sans KR',sans-serif;color:#14302F;word-break:keep-all}
+a{color:var(--ink)}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--tang);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 16px 40px}
+.screen{display:none}.screen.on{display:block}
+header.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+header.top h1{flex:1;margin:0;font-size:22px;font-weight:900;color:var(--ink);line-height:1.3}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 18px;border-radius:24px;border:2px solid var(--ink);background:#fff;color:var(--ink);font-weight:700;font-size:16px;text-decoration:none;cursor:pointer}
+.btn.fill{background:var(--ink);color:#fff}
+.btn.tang{background:var(--tang);border-color:var(--tang);color:var(--ink)}
+.btn.round{width:48px;padding:0;flex:none}
+.btn[aria-pressed="true"]{background:var(--ink);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.tag{display:inline-block;font-size:13px;font-weight:900;border-radius:999px;padding:3px 10px;background:var(--tint);color:var(--ink)}
+.tag.peach{background:var(--peach);color:#6B3A00}
+.tag.ink{background:var(--ink);color:#fff}
+.sub{color:var(--sub);font-size:16px;line-height:1.6;margin:0}
+.small{font-size:14px;color:var(--sub);line-height:1.5}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:18px}
+h2{margin:0 0 8px;font-size:20px;color:var(--ink)}
+h3{margin:0 0 6px;font-size:17px;color:var(--ink)}
+p{margin:0}
+
+/* 홈 */
+.hero{background:var(--ink);color:#fff;border-radius:24px;padding:24px 22px;margin-bottom:16px;position:relative;overflow:hidden}
+.hero h1{font-size:28px;margin:6px 0 8px;line-height:1.3}
+.hero p{color:#CFE3E0;line-height:1.6}
+.hero .tag{background:var(--tang);color:var(--ink)}
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 20px}
+.feat div{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px}
+.feat b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+.feat span{font-size:13.5px;color:var(--sub);line-height:1.45;display:block}
+.routes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rcard{background:#fff;border:1.5px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.rcard .thumb{height:150px;background:var(--tint);position:relative}
+.rcard .thumb canvas{width:100%;height:100%;display:block;object-fit:cover}
+.rcard .thumb .tag{position:absolute;left:12px;top:12px}
+.rcard .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.rcard .meta{font-size:14px;color:var(--sub)}
+.rcard .surf{display:flex;flex-wrap:wrap;gap:6px}
+.rcard .acts{display:flex;gap:8px;margin-top:auto}
+.rcard .acts .btn{flex:1;padding:0 10px}
+.notice{margin-top:16px;background:var(--peach);border-radius:16px;padding:14px 16px;font-size:14.5px;line-height:1.6;color:#4A2C00}
+
+/* 미리 걷기 */
+.walk{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+.stage{position:relative;border-radius:22px;overflow:hidden;background:#9FC3D3;aspect-ratio:16/10;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage canvas{width:100%;height:100%;display:block;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.stage .flat{position:absolute;inset:0;background-size:auto 100%;background-repeat:repeat-x;display:none}
+.hots{position:absolute;inset:0;pointer-events:none}
+.hot{position:absolute;left:0;top:0;pointer-events:auto;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px 0 8px;border-radius:20px;border:0;background:rgba(255,255,255,.94);color:var(--ink);font-weight:700;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.2);cursor:pointer;white-space:nowrap}
+.hot i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--tang);display:flex;align-items:center;justify-content:center;font-size:14px}
+.hot.surf{background:var(--ink);color:#fff}
+.hot.surf i{background:#fff;color:var(--ink)}
+.hud{position:absolute;left:12px;top:12px;right:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
+.hud>*{pointer-events:auto}
+.hud .tag{background:rgba(14,59,67,.85);color:#fff}
+.compass{font-size:13px;font-weight:900;background:rgba(255,255,255,.9);color:var(--ink);border-radius:999px;padding:4px 10px}
+.stagebar{position:absolute;right:12px;bottom:12px;display:flex;gap:8px}
+.stagebar .btn{background:rgba(255,255,255,.94);border-color:transparent;min-height:44px}
+.stagebar .btn[aria-pressed="true"]{background:var(--ink);color:#fff}
+.fade{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .4s}
+.timeline{margin-top:12px;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:12px 14px}
+.tl-ctrl{display:flex;align-items:center;gap:8px}
+.tl-ctrl .now{flex:1;min-width:0}
+.tl-ctrl .now b{display:block;color:var(--ink);font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-ctrl .now span{font-size:13px;color:var(--sub)}
+.track{position:relative;margin:14px 6px 2px;height:56px}
+.track .rail{position:absolute;left:0;right:0;top:12px;height:6px;border-radius:3px;background:var(--tint)}
+.track .fill{position:absolute;left:0;top:12px;height:6px;border-radius:3px;background:var(--tang);width:0;transition:width .3s}
+.track button{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;cursor:pointer;padding:0;min-width:44px;min-height:44px;color:var(--sub);font-size:12px;font-weight:700}
+.track button .dot{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;background:var(--sub)}
+.track button[aria-current="step"]{color:var(--ink)}
+.track button[aria-current="step"] .dot{box-shadow:0 0 0 3px var(--ink);transform:scale(1.12)}
+.side{display:flex;flex-direction:column;gap:12px}
+.info .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.info .kv{background:var(--sand);border-radius:14px;padding:10px 12px}
+.info .kv small{display:block;font-size:12.5px;font-weight:700;color:var(--sub)}
+.info .kv b{font-size:17px;color:var(--ink)}
+.surfbig{display:flex;align-items:center;gap:12px;margin-top:6px}
+.swatch{width:58px;height:58px;border-radius:14px;flex:none;border:2px solid var(--line)}
+.gauge{margin-top:12px}
+.gauge .bar{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,#D7EFE2 0 50%,#FBE3C4 50% 75%,#F6D2CF 75% 100%)}
+.gauge .mark{position:absolute;top:-5px;width:6px;height:24px;border-radius:3px;background:var(--ink);transform:translateX(-50%)}
+.gauge .scale{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);margin-top:4px}
+.verdict{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:900;font-size:16px}
+.verdict i{font-style:normal;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px}
+.v-good{color:var(--good)}.v-good i{background:var(--good)}
+.v-care{color:var(--warn)}.v-care i{background:var(--warn)}
+.v-bad{color:var(--bad)}.v-bad i{background:var(--bad)}
+
+/* 도슨트 */
+.docent{background:var(--ink);color:#fff;border:0}
+.docent h3{color:#fff;display:flex;align-items:center;gap:8px}
+.dhead{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+.avatar{width:132px;height:156px;border-radius:18px;background:linear-gradient(#2A6B70,#1A4D53);position:relative;overflow:hidden}
+.avatar svg{width:100%;height:100%;display:block}
+.avatar .mouth{transition:ry .08s}
+.avatar.talk .mouth{animation:talk .28s infinite alternate}
+@keyframes talk{from{transform:scaleY(.35)}to{transform:scaleY(1.15)}}
+.avatar .eyes{animation:blink 4.2s infinite;transform-origin:50% 64px}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.avatar.talk .hand{animation:hand 1.6s ease-in-out infinite alternate}
+@keyframes hand{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+.cap{background:rgba(255,255,255,.1);border-radius:14px;padding:12px 14px;font-size:16.5px;line-height:1.65;min-height:96px}
+.cap mark{background:var(--tang);color:var(--ink);border-radius:4px;padding:0 2px}
+.dctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.dctl .btn{background:transparent;border-color:#8FB0AD;color:#fff;min-height:44px;padding:0 14px;font-size:15px}
+.dctl .btn[aria-pressed="true"]{background:#fff;color:var(--ink);border-color:#fff}
+.dctl .btn.tang{background:var(--tang);border-color:var(--tang);color:var(--ink)}
+.sign{margin-top:12px;border:2px dashed #8FB0AD;border-radius:14px;padding:12px;display:none;gap:12px;align-items:center}
+.sign.on{display:flex}
+.sign .box{width:96px;height:96px;flex:none;border-radius:12px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:34px}
+.sign p{font-size:14px;line-height:1.55;color:#CFE3E0}
+.qa{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.qa button{min-height:44px;border-radius:22px;border:1.5px solid #8FB0AD;background:transparent;color:#fff;padding:0 14px;font-size:14.5px;font-weight:700;cursor:pointer}
+.voicenote{font-size:13px;color:#9FC0BD;margin-top:8px}
+
+details.all{margin-top:14px}
+details.all summary{cursor:pointer;font-weight:900;color:var(--ink);min-height:44px;display:flex;align-items:center}
+details.all ol{margin:6px 0 0;padding-left:22px;line-height:1.7}
+
+/* AR */
+.arstage{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(#9FC3D3 0 55%,#6E8E6A 55% 100%);aspect-ratio:9/12;max-height:72vh;width:100%}
+.arstage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.arstage .labels{position:absolute;inset:0;overflow:hidden}
+.arbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.alab{position:absolute;transform:translate(-50%,-50%);max-width:46%;background:rgba(255,255,255,.95);color:var(--ink);border-radius:16px;padding:8px 12px;box-shadow:0 6px 16px rgba(0,0,0,.25);font-size:13px;line-height:1.35;min-width:110px;text-align:center;transition:left .15s linear}
+.alab b{display:block;font-size:15px}
+.alab .d{font-weight:900;color:var(--sea)}
+.alab.shop{border:2px solid var(--tang)}
+.alab:after{content:'';position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:rgba(255,255,255,.95)}
+.archead{position:absolute;left:12px;right:12px;top:12px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.archead .compass{font-size:14px;white-space:nowrap;flex:none}
+.arnote{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(14,59,67,.88);color:#fff;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.5}
+.argrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chips button{min-height:44px;border-radius:22px;border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:0 14px;font-weight:700;font-size:14.5px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.plist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.plist li{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:10px 12px}
+.plist .arrow{width:44px;height:44px;border-radius:50%;background:var(--tint);display:flex;align-items:center;justify-content:center}
+.plist .arrow svg{transition:transform .2s}
+.plist b{color:var(--ink);font-size:15.5px;display:block}
+.plist span{font-size:13.5px;color:var(--sub)}
+.plist .dist{font-weight:900;color:var(--sea);font-size:16px;text-align:right}
+.heading{display:flex;align-items:center;gap:10px;margin-top:10px}
+.heading input{flex:1;height:44px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (max-width:900px){
+  .walk,.argrid{grid-template-columns:1fr}
+  .routes{grid-template-columns:1fr}
+  .feat{grid-template-columns:1fr 1fr}
+  .stage{aspect-ratio:4/4.2}
+  .track button .lab{display:none}
+  header.top{flex-wrap:wrap}
+  header.top h1{font-size:19px;min-width:0;flex:1 1 60%}
+  .stagebar .btn{padding:0 12px;font-size:14px}
+  .hud .tag{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .avatar .eyes,.avatar.talk .mouth,.avatar.talk .hand{animation:none}
+  .fade,.track .fill,.alab{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="sr" aria-live="polite" id="live"></div>
+<div class="wrap">
+
+<!-- V2 홈 -->
+<section class="screen on" id="s-home" aria-labelledby="h-home">
+  <header class="top">
+    <h1 id="h-home">모두의올레 <span class="tag peach">V2 프로토타입</span></h1>
+    <a class="btn" href="../index.html">V1 앱으로</a>
+  </header>
+  <div class="hero">
+    <span class="tag">쉬멍 걸으멍 · 미리 걷기</span>
+    <h1>가기 전에, 앉은 눈높이로<br>길을 먼저 걸어 봐요</h1>
+    <p>휠체어로 갈 동선을 360으로 미리 보고, 지점마다 노면과 기울기를 확인해요. 버추얼 휴먼 도슨트 올리가 안내하고, 현장에서는 카메라 AR로 화장실·주차·가게까지의 방향과 거리를 알려 줘요.</p>
+  </div>
+  <div class="feat">
+    <div><b>360 미리 걷기</b><span>끌어서 둘러보고, 재생하면 지점을 따라 앞으로 가요</span></div>
+    <div><b>노면·기울기</b><span>데크·아스팔트·흙길, 기울기 %와 기준 비교</span></div>
+    <div><b>버추얼 휴먼 도슨트</b><span>음성·자막·쉬운 말, 수어 영상 자리</span></div>
+    <div><b>현장 AR</b><span>카메라 위에 공공시설·상권 방향과 거리</span></div>
+  </div>
+  <h2>동선 고르기</h2>
+  <div class="routes" id="routes"></div>
+  <p class="notice"><b>프로토타입 안내</b> · 360 화면은 실제 촬영 영상이 아니라 지점 자료로 그린 예시 그림이에요. 노면·기울기·폭은 현장 측정 전 예시값이고, 가게 이름은 [ ]로 비워 둔 예시예요. 실제 서비스에서는 360 카메라 촬영, 현장 측정, 농인 수어통역사의 수어 영상으로 바꿔요.</p>
+</section>
+
+<!-- 360 미리 걷기 -->
+<section class="screen" id="s-walk" aria-labelledby="h-walk">
+  <header class="top">
+    <a class="btn round" href="#home" aria-label="동선 고르기로 돌아가기">←</a>
+    <h1 id="h-walk">미리 걷기</h1>
+    <span class="tag" id="w-status"></span>
+    <a class="btn tang" id="w-ar" href="#">현장 AR</a>
+  </header>
+  <div class="walk">
+    <div>
+      <div class="stage" id="stage">
+        <canvas id="pano" role="img" aria-label="360 미리 보기 화면. 끌거나 화살표 키로 둘러볼 수 있어요." tabindex="0"></canvas>
+        <div class="flat" id="flat"></div>
+        <div class="fade" id="fade"></div>
+        <div class="hots" id="hots"></div>
+        <div class="hud"><span class="tag">360 예시 그림 · 앉은 눈높이 1.2m</span><span class="compass" id="w-dir">앞쪽</span></div>
+        <div class="stagebar">
+          <button class="btn" id="b-gyro" aria-pressed="false">휴대폰 돌려 보기</button>
+          <button class="btn round" id="b-front" aria-label="앞쪽 보기">⟲</button>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="tl-ctrl">
+          <button class="btn round" id="b-prev" aria-label="이전 지점">‹</button>
+          <button class="btn fill" id="b-play" aria-pressed="false">▶ 재생</button>
+          <button class="btn round" id="b-next" aria-label="다음 지점">›</button>
+          <div class="now"><b id="w-pname"></b><span id="w-pmeta"></span></div>
+        </div>
+        <div class="track" id="track"><div class="rail"></div><div class="fill" id="tfill"></div></div>
+      </div>
+      <details class="all card" id="w-all"><summary>전체 지점 글로 보기</summary><ol id="w-list"></ol></details>
+    </div>
+    <div class="side">
+      <article class="card info" aria-labelledby="h-info">
+        <h3 id="h-info">이 지점의 길 <span class="tag peach">예시값 · 현장 측정 필요</span></h3>
+        <div class="surfbig"><div class="swatch" id="i-swatch"></div><div><b style="font-size:20px;color:var(--ink)" id="i-surf"></b><p class="small" id="i-surfnote"></p></div></div>
+        <div class="gauge" aria-hidden="true"><div class="bar"><div class="mark" id="i-mark"></div></div><div class="scale"><span>0%</span><span>5.6% (1/18)</span><span>8.3% (1/12)</span><span>11%+</span></div></div>
+        <div class="verdict" id="i-verdict"></div>
+        <div class="row">
+          <div class="kv"><small>기울기</small><b id="i-slope"></b></div>
+          <div class="kv"><small>턱·계단</small><b id="i-stairs"></b></div>
+          <div class="kv"><small>길 폭</small><b id="i-width"></b></div>
+          <div class="kv"><small>출발에서</small><b id="i-at"></b></div>
+        </div>
+        <p class="small" style="margin-top:10px">기준(참고): 접근로 기울기 1/18(약 5.6%) 이하면 편하고, 1/12(약 8.3%)를 넘으면 혼자 가기 어려워요.</p>
+      </article>
+      <article class="card docent" aria-labelledby="h-doc">
+        <h3 id="h-doc">버추얼 휴먼 도슨트 올리 <span class="tag peach">프로토타입</span></h3>
+        <div class="dhead">
+          <div class="avatar" id="avatar" aria-hidden="true">
+            <svg viewBox="0 0 132 156">
+              <!-- 상반신: 수어가 보이도록 손과 얼굴이 모두 화면 안에 -->
+              <path d="M16,156 C18,118 38,104 66,104 C94,104 114,118 116,156 Z" fill="#F5A142"/>
+              <path d="M54,104 L66,122 L78,104 Z" fill="#F7F5EE"/>
+              <rect x="58" y="88" width="16" height="18" rx="6" fill="#E9B48C"/>
+              <ellipse cx="66" cy="62" rx="27" ry="30" fill="#F1C29A"/>
+              <path d="M38,58 C38,32 54,26 66,26 C82,26 96,34 94,58 C90,46 80,40 66,40 C52,40 44,46 38,58 Z" fill="#253238"/>
+              <path d="M34,40 C40,22 92,20 98,40 C88,34 44,34 34,40 Z" fill="#1F7A74"/>
+              <g class="eyes"><ellipse cx="56" cy="62" rx="3.4" ry="4" fill="#253238"/><ellipse cx="76" cy="62" rx="3.4" ry="4" fill="#253238"/></g>
+              <ellipse cx="50" cy="73" rx="5" ry="3" fill="#F4A6A0" opacity=".55"/><ellipse cx="82" cy="73" rx="5" ry="3" fill="#F4A6A0" opacity=".55"/>
+              <ellipse class="mouth" cx="66" cy="78" rx="6" ry="3.6" fill="#9C3D3A" style="transform-origin:66px 78px"/>
+              <g class="hand"><ellipse cx="30" cy="132" rx="9" ry="10" fill="#F1C29A"/><ellipse cx="102" cy="132" rx="9" ry="10" fill="#F1C29A"/></g>
+            </svg>
+          </div>
+          <div class="cap" id="d-cap" aria-label="도슨트 자막"></div>
+        </div>
+        <div class="dctl">
+          <button class="btn tang" id="d-say">▶ 듣기</button>
+          <button class="btn" id="d-easy" aria-pressed="false">쉬운 말</button>
+          <button class="btn" id="d-sign" aria-pressed="false">수어</button>
+          <button class="btn" id="d-rate" aria-label="말 빠르기 보통">빠르기 1.0</button>
+          <button class="btn" id="d-auto" aria-pressed="true">지점마다 안내</button>
+        </div>
+        <div class="sign" id="d-signbox">
+          <div class="box" aria-hidden="true">🤟</div>
+          <p><b style="color:#fff">수어 영상 자리 · 촬영 필요</b><br>이 지점 해설의 한국수어 영상이 자막과 함께 여기 나와요. 한국수어는 문법이 다른 언어라 자동으로 만들지 않고, 농인 수어통역사가 촬영하고 농인 검수를 거쳐 넣어요.</p>
+        </div>
+        <div class="qa" id="d-qa" aria-label="올리에게 묻기"></div>
+        <p class="voicenote" id="d-vnote"></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 현장 AR -->
+<section class="screen" id="s-ar" aria-labelledby="h-ar">
+  <header class="top">
+    <a class="btn round" id="a-back" href="#home" aria-label="돌아가기">←</a>
+    <h1 id="h-ar">현장 AR · 주변 찾기</h1>
+  </header>
+  <div class="argrid">
+    <div>
+      <div class="arstage" id="arstage">
+        <video id="a-video" playsinline muted autoplay></video>
+        <div class="labels" id="a-labels"></div>
+        <div class="archead"><span class="tag ink" id="a-where"></span><span class="compass" id="a-dir">방향 —</span></div>
+        <div class="arnote" id="a-note">카메라를 켜면 화면 위에 주변 시설의 방향과 거리가 떠요. 카메라 없이 아래 목록으로도 똑같이 볼 수 있어요.</div>
+      </div>
+      <div class="arbtns">
+        <button class="btn fill" id="a-cam">📷 카메라 켜기</button>
+        <button class="btn" id="a-gps" aria-pressed="false">내 실제 위치 쓰기</button>
+      </div>
+      <div class="heading" id="a-headrow">
+        <label for="a-head" class="small" style="white-space:nowrap">보는 방향</label>
+        <input type="range" id="a-head" min="0" max="359" value="0" aria-describedby="a-headhelp">
+      </div>
+      <p class="small" id="a-headhelp">휴대폰 나침반을 쓸 수 없을 때는 이 막대로 보는 방향을 돌려 봐요.</p>
+    </div>
+    <div>
+      <div class="card">
+        <h3>무엇을 찾을까요?</h3>
+        <div class="chips" id="a-cats"></div>
+        <div class="chips" id="a-rad" aria-label="찾는 거리"></div>
+        <h3 style="margin-top:6px">가까운 순서</h3>
+        <ul class="plist" id="a-list"></ul>
+        <p class="small" style="margin-top:10px">공공시설은 V1 자료와 예시 위치, 상권은 이름을 [ ]로 비운 예시예요. GPS는 5~20m쯤 틀릴 수 있어 거리는 "약"으로 봐 주세요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
