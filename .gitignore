@@ -29,3 +29,17 @@ tools/ai-relay/
 
 # 테스트 서버의 가입자·기록 파일 (개인 정보라 올리지 않음)
 server-data/
+
+# 안드로이드 앱: 서명 키와 비밀번호, 빌드 결과는 올리지 않음
+android/keys/
+*.jks
+*.keystore
+*.p12
+*.pfx
+keystore.properties
+local.properties
+android/.gradle/
+android/app/build/
+android/build/
+*.apk
+*.aab

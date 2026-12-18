@@ -30,6 +30,8 @@
 | `presentation-10.html` | 10장으로 줄인 발표자료 (문제, 콘셉트, 길벗, 앱 화면, 올레 코스·휠체어 대여, 챗봇, 보완 방향, 기대 효과, 링크) |
 | `site/` | 서비스 웹사이트 4쪽 (홈, 서비스, 근거와 계획, 함께하기), 글자 크게·고대비 보기 설정 |
 | `supabase/schema.sql` | 로그인·내 기록 DB 구조와 접근 규칙 (Supabase) |
+| `android/` | 배포 주소를 띄우는 안드로이드 앱(APK) 프로젝트. 서명 키는 `android/keys/`에만 두고 올리지 않음 ([android/README.md](android/README.md)) |
+| `.github/workflows/android.yml` | GitHub에서 APK를 자동으로 만드는 설정 |
 | `data/wheelchair-olle.json`, `prompts/system-prompt.md` | 휠체어 구간 데이터, 올레 길벗 시스템 프롬프트 |
 | `tools/ai-test-server.ps1` | 내 컴퓨터 AI 응답 테스트 서버 |
 | `.gitignore` | `.env` 같은 비밀 파일을 Git 기록에서 제외 |
@@ -119,6 +121,8 @@
 - Vercel에 GitHub 저장소를 연결해 https://moduui-olle.vercel.app 로 배포했다. 배포 전에 GitHub 파일과 지난 기록에서 비밀 키·비밀번호를 찾아 0건을 확인했다.
 - 배포 주소를 휴대폰 크기와 로그인 안 한 창에서 처음부터 결과, 가입, 내 기록까지 점검하고, 무거운 코스 그림(PNG→JPG, 2.3MB→0.27MB)과 누구에게나 "지현님"이라 부르던 인사를 고쳐 다시 배포했다 (점검 DP1~DP9).
 - 기획서를 최신화했다: 맨 위 서비스 주소, 6장 표, 8장 데이터와 도구, 16장 산출물, 26장 로그인과 내 기록, 27장 배포와 점검. 바뀐 곳에 "🚀" 표시.
+- 발표자료에 5일차를 반영했다: 10장 발표자료는 7·8장을 대화 Agent와 로그인·배포로 바꾸고, 전체 발표자료는 5일차 3장을 더해 41장이 됐다.
+- 배포 주소를 그대로 띄우는 안드로이드 앱(모두의올레, 올레길과 해 아이콘)을 만들었다. 내 컴퓨터에 Java·안드로이드 도구가 없어 GitHub Actions에서 APK를 만들게 했고, 서명 키와 비밀번호는 .gitignore로 막아 GitHub 비밀 값으로만 쓴다.
 
 ### 다음에 할 일
 

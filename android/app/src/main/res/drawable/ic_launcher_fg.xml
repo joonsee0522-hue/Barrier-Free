@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 아이콘: 진한 바다색 바탕 위로 굽이굽이 이어지는 올레길, 그 끝의 귤색 해, 아래 바다 물결 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- 해 (쉬어 가는 곳) -->
+    <path android:fillColor="#F5A142"
+        android:pathData="M68,38 m-10,0 a10,10 0,1 1,20 0 a10,10 0,1 1,-20 0" />
+    <!-- 굽은 올레길 -->
+    <path android:fillColor="#F7F5EE"
+        android:pathData="M26,82 C38,74 66,74 62,64 C59,57 44,58 46,51 C47,47 52,46 56,46 L58,47 C54,48 51,49 52,51 C54,55 76,56 74,66 C72,78 50,80 44,82 Z" />
+    <!-- 바다 물결 -->
+    <path android:fillColor="#00000000" android:strokeColor="#5FA8A2"
+        android:strokeWidth="3.5" android:strokeLineCap="round"
+        android:pathData="M28,88 q6,-4 12,0 t12,0 t12,0 t12,0" />
+</vector>
