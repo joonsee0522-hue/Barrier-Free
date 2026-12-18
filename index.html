@@ -731,6 +731,7 @@ select.pick{max-width:560px}
     <div>
       <div class="arstage" id="arstage">
         <canvas id="a-bg" aria-hidden="true"></canvas>
+        <div class="rv" id="a-rv" hidden></div>
         <video id="a-video" playsinline muted autoplay></video>
         <div class="labels" id="a-labels"></div>
         <div class="archead"><span class="tag ink" id="a-where"></span><span class="compass" id="a-dir">방향 —</span></div>
@@ -739,6 +740,7 @@ select.pick{max-width:560px}
       <div class="arbtns">
         <button class="btn fill" id="a-cam">📷 카메라 켜기</button>
         <button class="btn" id="a-gps" aria-pressed="false">내 실제 위치 쓰기</button>
+        <button class="btn" id="a-rvbtn" aria-pressed="false" hidden>🛣 실제 거리 사진 (로드뷰)</button>
       </div>
       <div class="heading" id="a-headrow">
         <label for="a-head" class="small" style="white-space:nowrap">보는 방향</label>
@@ -770,6 +772,7 @@ select.pick{max-width:560px}
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
+<script src="walk/config.js"></script>
 <script src="walk/data.js"></script>
 <script src="walk/app.js"></script>
 <script>

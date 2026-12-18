@@ -405,7 +405,7 @@
       var a = Math.max(0, x0), b = Math.min(SW, x0 + cw); g.drawImage(src, a, sy, b - a, ch, (a - x0) / cw * cv.width, 0, (b - a) / cw * cv.width, cv.height); }
   }
   function paintAR() {
-    var items = arItems(), st = $('#arstage'), W = st.clientWidth, H = st.clientHeight, FOV = 60;
+    var items = arItems(), st = $('#arstage'), W = st.clientWidth, H = st.clientHeight, FOV = window.OLLE_AR_FOV ? OLLE_AR_FOV() : 60;
     var lab = $('#a-labels'); lab.innerHTML = '';
     var nm = ['북', '북동', '동', '남동', '남', '남서', '서', '북서'][Math.round(A.head / 45) % 8];
     $('#a-dir').textContent = nm + ' ' + Math.round(A.head) + '°' + (A.compass ? ' · 나침반' : '');
@@ -457,10 +457,67 @@
     if (h == null) return;
     A.compass = true; A.head = h; $('#a-head').value = Math.round(h); paintAR();
   }
-  $('#a-head').oninput = function () { A.head = +this.value; paintAR(); };
+  $('#a-head').oninput = function () { A.head = +this.value; if (RV.on && RV.ready) RV.rv.setViewpoint({ pan: A.head, tilt: 0, zoom: RV.zoom }); paintAR(); };
+
+  /* ---------- 카카오 로드뷰: 실제 거리 사진 ----------
+   * walk/config.js의 공개용 JavaScript 키가 있을 때만 버튼이 보인다.
+   * 지점에서 가장 가까운 로드뷰 사진(120m 안)을 보는 방향대로 띄우고, 사진을 끌면 시설 표시도 같이 돈다.
+   * 사진의 화각은 RV.fov(가로, 도)로 맞춘다. 카카오가 화각 값을 알려 주지 않아 실제로 보며 맞춘 값이다. */
+  var RV = { on: false, ready: false, rv: null, cl: null, sdk: null, zoom: 0, fov: 90 };
+  window.OLLE_AR_FOV = function () { return RV.on && RV.ready ? RV.fov : 60; };
+  function kakaoKey() { return String(window.OLLE_KAKAO_JS_KEY || '').trim(); }
+  function loadKakao() {
+    if (RV.sdk) return RV.sdk;
+    RV.sdk = new Promise(function (ok, no) {
+      if (window.kakao && kakao.maps && kakao.maps.Roadview) return ok();
+      var s = document.createElement('script');
+      s.src = 'https://dapi.kakao.com/v2/maps/sdk.js?appkey=' + encodeURIComponent(kakaoKey()) + '&autoload=false';
+      s.onload = function () { if (window.kakao && kakao.maps) kakao.maps.load(ok); else no(); };
+      s.onerror = function () { no(); };
+      setTimeout(no, 9000); // 키가 틀리거나 주소가 등록 안 되면 응답 없이 멈추기도 해서 9초 뒤 포기
+      document.head.appendChild(s);
+    }).catch(function (e) { RV.sdk = null; throw e; });
+    return RV.sdk;
+  }
+  function rvOff(msg) {
+    RV.on = false; RV.ready = false; $('#a-rv').hidden = true; $('#arstage').classList.remove('rvon');
+    var b = $('#a-rvbtn'); b.setAttribute('aria-pressed', 'false'); b.textContent = '🛣 실제 거리 사진 (로드뷰)';
+    var src = $('#a-rvsrc'); if (src) src.remove();
+    if (msg) $('#a-note').textContent = msg;
+    if (A.r) paintAR();
+  }
+  function rvShow() {
+    var box = $('#a-rv'), st = $('#arstage'), here = A.here, b = $('#a-rvbtn');
+    b.setAttribute('aria-pressed', 'true'); b.textContent = '예시 풍경으로'; $('#a-note').textContent = '거리 사진을 불러오고 있어요…';
+    loadKakao().then(function () {
+      if (!RV.on) return;
+      if (!RV.rv) {
+        box.hidden = false;
+        RV.rv = new kakao.maps.Roadview(box); RV.cl = new kakao.maps.RoadviewClient();
+        kakao.maps.event.addListener(RV.rv, 'init', function () { RV.ready = true; RV.rv.setViewpoint({ pan: A.head, tilt: 0, zoom: RV.zoom }); paintAR(); });
+        kakao.maps.event.addListener(RV.rv, 'viewpoint_changed', function () {
+          if (!RV.on || !RV.ready) return; var v = RV.rv.getViewpoint(), h = ((v.pan % 360) + 360) % 360;
+          if (Math.abs(h - A.head) < 0.5) return; A.head = h; $('#a-head').value = Math.round(h); paintAR();
+        });
+      }
+      RV.cl.getNearestPanoId(new kakao.maps.LatLng(here[0], here[1]), 120, function (id) {
+        if (!RV.on) return;
+        if (!id) return rvOff('이 지점 120m 안에는 로드뷰 거리 사진이 없어요. 예시 풍경으로 보여 줄게요.');
+        box.hidden = false; st.classList.add('rvon'); RV.ready = false;
+        RV.rv.setPanoId(id, new kakao.maps.LatLng(here[0], here[1])); RV.rv.relayout();
+        if (!$('#a-rvsrc')) { var s = document.createElement('span'); s.className = 'rvsrc'; s.id = 'a-rvsrc'; s.textContent = '사진: 카카오 로드뷰'; st.appendChild(s); }
+        $('#a-note').textContent = '카카오 로드뷰의 실제 거리 사진이에요. 끌어서 둘러보면 시설 표시도 같이 돌아요. 찍은 때와 지금은 다를 수 있어요.';
+      });
+    }, function () { rvOff('카카오 지도를 불러오지 못했어요. 키와 등록한 사이트 주소를 확인해 주세요. 예시 풍경으로 보여 줄게요.'); });
+  }
+  (function () {
+    var b = $('#a-rvbtn'); if (!kakaoKey()) return; b.hidden = false;
+    b.onclick = function () { if (RV.on) { rvOff('예시 풍경으로 돌아왔어요.'); return; } if (A.stream) stopCam(); RV.on = true; rvShow(); };
+  })();
   $('#a-cam').onclick = function () {
     var b = this;
     if (A.stream) { stopCam(); return; }
+    if (RV.on) rvOff();
     var startOri = function () { window.addEventListener('deviceorientationabsolute', onCompass); window.addEventListener('deviceorientation', onCompass); };
     if (window.DeviceOrientationEvent && DeviceOrientationEvent.requestPermission) DeviceOrientationEvent.requestPermission().then(function (s) { if (s === 'granted') startOri(); }).catch(function () {}); else startOri();
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { $('#a-note').textContent = '이 기기에서는 카메라를 쓸 수 없어요. 예시 배경 위에 방향과 거리를 보여 줘요.'; return; }
@@ -493,7 +550,7 @@
   function router() {
     var h = (location.hash || '#home').slice(1).split('/');
     if (h[0] !== 'walk') { stopPlay(); hush(); }
-    if (h[0] !== 'ar') stopCam();
+    if (h[0] !== 'ar') { stopCam(); if (RV.on) rvOff(); }
     if (h[0] === 'walk' && h[1]) {
       var r = route(h[1]); show('walk');
       if (!V.gl && !V.tried) { V.tried = true; initGL(); }
@@ -506,7 +563,7 @@
       var r2 = route(h[1]); show('ar'); A.r = r2; A.pt = r2.points[+(h[2] || 0)] || r2.points[0];
       if (!A.real) A.here = A.pt.g;
       $('#a-back').href = '#walk/' + r2.id + '/' + r2.points.indexOf(A.pt);
-      arCats(); paintAR(); document.title = '현장 AR · 모두의올레';
+      arCats(); paintAR(); if (RV.on) rvShow(); document.title = '현장 AR · 모두의올레';
     } else if (h[0] === 'walk') { paintHome(); document.title = '360 미리 걷기 · 모두의올레'; }
     else document.title = T0;
   }

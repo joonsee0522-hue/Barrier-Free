@@ -168,3 +168,10 @@
 .v2x .alab.far b{font-size:14px}
 .v2x .alab .pin{position:absolute;left:50%;top:100%;width:2px;margin-left:-1px;background:rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(14,59,67,.25)}
 .v2x .alab .pin:after{content:'';position:absolute;left:50%;bottom:-6px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--tang);border:2px solid #fff}
+/* 카카오 로드뷰: 실제 거리 사진 위에 시설 표시. 사진을 끌어 둘러볼 수 있게 표시층은 터치를 통과시킨다 */
+.v2x .arstage .rv{position:absolute;inset:0}
+.v2x .arstage.rvon #a-bg{display:none}
+.v2x .arstage .labels{pointer-events:none}
+.v2x .arstage .archead,.v2x .arstage .arnote{z-index:2}
+.v2x .arstage .labels{z-index:1}
+.v2x .rvsrc{position:absolute;right:12px;bottom:12px;z-index:2;font-size:11px;background:rgba(255,255,255,.85);color:var(--ink);border-radius:8px;padding:2px 6px}
