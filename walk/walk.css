@@ -160,3 +160,11 @@
   .v2x .avatar .eyes,.v2x .avatar.talk .mouth,.v2x .avatar.talk .hand{animation:none}
   .v2x .fade,.v2x .track .fill,.v2x .alab{transition:none}
 }
+/* 현장 AR: 카메라를 켜기 전에는 이 지점의 360 풍경을 보는 방향대로 깔아 현실감을 준다 */
+.v2x .arstage #a-bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.v2x .arstage.cam #a-bg{display:none}
+.v2x .alab.near b{font-size:17px}
+.v2x .alab.far{opacity:.92;transform-origin:50% 100%}
+.v2x .alab.far b{font-size:14px}
+.v2x .alab .pin{position:absolute;left:50%;top:100%;width:2px;margin-left:-1px;background:rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(14,59,67,.25)}
+.v2x .alab .pin:after{content:'';position:absolute;left:50%;bottom:-6px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--tang);border:2px solid #fff}

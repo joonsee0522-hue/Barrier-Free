@@ -290,9 +290,17 @@
 
   /* ---------- 버추얼 휴먼 도슨트 ---------- */
   var docent = { easy: false, rate: 1, auto: true, sign: false };
-  var synth = window.speechSynthesis, voice = null;
-  function pickVoice() { if (!synth) return; var vs = synth.getVoices(); voice = vs.filter(function (v) { return /^ko/i.test(v.lang); })[0] || null; }
-  if (synth) { pickVoice(); synth.onvoiceschanged = pickVoice; }
+  // 음성: 브라우저 음성 합성(Web Speech). 크롬·엣지에서 소리가 안 나던 원인들을 피한다
+  //  - 멈추자마자 바로 말하면 새 말이 버려짐 → 말하는 중일 때만 멈추고 잠깐 뒤에 말한다
+  //  - 긴 글은 중간에 끊김 → 문장 단위로 나눠 차례로 말한다
+  //  - 말하는 도중 객체가 사라져 멈춤 → 지금 말하는 것을 잡아 둔다
+  //  - 일시정지에 걸려 조용함 → 말하기 전 resume(), 2.5초 안에 시작 안 하면 한 번 더 깨우고, 그래도 안 되면 자막으로
+  var synth = window.speechSynthesis, voice = null, SP = { gen: 0, u: null, ok: false };
+  function pickVoice() {
+    if (!synth) return; var vs = synth.getVoices().filter(function (v) { return /^ko/i.test(v.lang); });
+    voice = vs.filter(function (v) { return /Natural|Online|Google/i.test(v.name); })[0] || vs[0] || null;
+  }
+  if (synth) { pickVoice(); if (synth.addEventListener) synth.addEventListener('voiceschanged', pickVoice); else synth.onvoiceschanged = pickVoice; }
   function script(p) { return docent.easy ? p.easy : p.docent; }
   function paintDocent(p) {
     $('#d-cap').textContent = script(p);
@@ -303,22 +311,35 @@
       $('#d-qa').appendChild(b);
     });
   }
-  function hush() { if (synth) synth.cancel(); $('#avatar').classList.remove('talk'); clearTimeout(docent.t); }
+  function vnote(t) { $('#d-vnote').textContent = t; }
+  function hush() { SP.gen++; SP.u = null; if (synth && (synth.speaking || synth.pending)) synth.cancel(); $('#avatar').classList.remove('talk'); clearTimeout(docent.t); }
+  function parts(text) { return (text.match(/[^.!?。]+[.!?。]*\s*/g) || [text]).map(function (s) { return s.trim(); }).filter(Boolean); }
   function say(text, q) {
     hush(); var p = R.points[idx]; text = text || script(p);
-    var cap = $('#d-cap'); cap.innerHTML = (q ? '<b>' + esc(q) + '</b><br>' : '') + esc(text);
+    var g = SP.gen, cap = $('#d-cap'), head = q ? '<b>' + esc(q) + '</b><br>' : '';
+    cap.innerHTML = head + esc(text);
     var av = $('#avatar'); av.classList.add('talk');
-    var done = function () { av.classList.remove('talk'); if (playing && !q) schedule(1200); };
-    if (synth && voice !== undefined && window.SpeechSynthesisUtterance) {
-      var u = new SpeechSynthesisUtterance(text); u.lang = 'ko-KR'; if (voice) u.voice = voice; u.rate = docent.rate;
-      u.onboundary = function (e) { if (e.name && e.name !== 'word') return; var a = e.charIndex, b = text.indexOf(' ', a + 1); if (b < 0) b = text.length; cap.innerHTML = (q ? '<b>' + esc(q) + '</b><br>' : '') + esc(text.slice(0, a)) + '<mark>' + esc(text.slice(a, b)) + '</mark>' + esc(text.slice(b)); };
-      u.onend = done; u.onerror = function () { docent.t = setTimeout(done, text.length * 70 / docent.rate); };
-      synth.speak(u);
-      $('#d-vnote').textContent = voice ? '' : '이 기기에 한국어 음성이 없으면 자막으로만 안내해요.';
-    } else {
-      $('#d-vnote').textContent = '이 기기에서는 음성 합성을 쓸 수 없어 자막으로 안내해요.';
-      docent.t = setTimeout(done, text.length * 70 / docent.rate);
+    var done = function () { if (g !== SP.gen) return; av.classList.remove('talk'); if (/^🔊/.test($('#d-vnote').textContent)) vnote(''); if (playing && !q) schedule(1200); };
+    var capOnly = function (why) { if (g !== SP.gen) return; SP.gen++; g = SP.gen; SP.u = null; if (synth) synth.cancel(); vnote(why); docent.t = setTimeout(done, text.length * 70 / docent.rate); };
+    if (!synth || !window.SpeechSynthesisUtterance) return capOnly('이 브라우저는 음성 합성을 지원하지 않아 자막으로 안내해요.');
+    if (!voice) pickVoice();
+    var list = parts(text), off = 0;
+    function mark(a) { var b = text.indexOf(' ', a + 1); if (b < 0) b = text.length; cap.innerHTML = head + esc(text.slice(0, a)) + '<mark>' + esc(text.slice(a, b)) + '</mark>' + esc(text.slice(b)); }
+    function next(i) {
+      if (g !== SP.gen) return; if (i >= list.length) { done(); return; }
+      var part = list[i], base = text.indexOf(part, off); if (base < 0) base = off; off = base + part.length;
+      var u = new SpeechSynthesisUtterance(part), started = false; SP.u = u;
+      u.lang = 'ko-KR'; if (voice) u.voice = voice; u.rate = docent.rate; u.volume = 1; u.pitch = 1.05;
+      u.onstart = function () { started = true; SP.ok = true; mark(base); vnote('🔊 ' + (voice ? voice.name.replace(/^Microsoft\s*/, '').replace(/\s*-.*$/, '') : '한국어 음성') + ' 목소리로 읽는 중'); };
+      u.onboundary = function (e) { if (g === SP.gen && (!e.name || e.name === 'word')) mark(base + e.charIndex); };
+      u.onend = function () { if (g !== SP.gen) return; if (!started && !SP.ok) return capOnly(voice ? '소리가 나지 않아 자막으로 안내해요. 기기 소리(음소거)를 확인하고 ▶ 듣기를 다시 눌러 주세요.' : '이 기기에 한국어 음성이 없어 자막으로 안내해요. Windows 설정 → 시간 및 언어 → 음성에서 한국어 음성을 추가하면 들려요.'); next(i + 1); };
+      u.onerror = function (e) { if (g !== SP.gen || e.error === 'interrupted' || e.error === 'canceled') return; capOnly(e.error === 'not-allowed' ? '▶ 듣기를 한 번 눌러 주면 소리로 안내해요.' : '소리가 나지 않아 자막으로 안내해요. (' + e.error + ')'); };
+      synth.resume(); synth.speak(u);
+      setTimeout(function () { if (g === SP.gen && SP.u === u && !started) { synth.resume(); setTimeout(function () { if (g === SP.gen && SP.u === u && !started) capOnly('소리가 시작되지 않아 자막으로 안내해요. 기기 소리를 확인하고 ▶ 듣기를 다시 눌러 주세요.'); }, 2000); } }, 2500);
     }
+    vnote('');
+    // 멈추자마자 말하면 버려지는 문제: 잠깐 기다렸다가 말한다
+    setTimeout(function () { next(0); }, 90);
   }
   $('#d-say').onclick = function () { say(); };
   $('#d-easy').onclick = function () { docent.easy = !docent.easy; this.setAttribute('aria-pressed', docent.easy); hush(); paintDocent(R.points[idx]); };
@@ -369,6 +390,20 @@
       return { pl: pl, d: d, b: b, rel: rel, info: D.places[pl.cat] };
     }).filter(function (x) { return x.d <= A.rad && (A.cat === 'all' || A.cat === x.info.kind || A.cat === x.pl.cat); }).sort(function (a, b) { return a.d - b.d; });
   }
+  // 카메라를 켜기 전: 이 지점의 360 풍경을 보는 방향(나침반)에 맞춰 잘라 배경으로 그린다
+  // 360 그림의 가운데(0°)는 다음 지점 쪽(걷는 방향). 보는 방향과의 차이만큼 돌려서 자른다
+  function fwdOf(r, pt) { var i = r.points.indexOf(pt), a = r.points[i], b = r.points[i + 1]; return b ? bearing(a.g, b.g) : bearing(r.points[i - 1].g, a.g); }
+  function paintARbg(W, H) {
+    var cv = $('#a-bg'); if (!cv || A.stream) return;
+    var dpr = Math.min(2, window.devicePixelRatio || 1); if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    var src = pano(A.pt, A.r, 1536), SW = src.width, SH = src.height, g = cv.getContext('2d');
+    var rel = ((A.head - fwdOf(A.r, A.pt)) % 360 + 540) % 360 - 180;
+    var cw = SW * 60 / 360, ch = cw * H / W; // 가로 60°, 세로는 화면 비율대로 (지평선이 가운데)
+    var sx = SW / 2 + rel / 360 * SW - cw / 2, sy = SH / 2 - ch / 2;
+    g.clearRect(0, 0, cv.width, cv.height);
+    for (var k = -1; k <= 1; k++) { var x0 = sx + k * SW; if (x0 + cw <= 0 || x0 >= SW) continue;
+      var a = Math.max(0, x0), b = Math.min(SW, x0 + cw); g.drawImage(src, a, sy, b - a, ch, (a - x0) / cw * cv.width, 0, (b - a) / cw * cv.width, cv.height); }
+  }
   function paintAR() {
     var items = arItems(), st = $('#arstage'), W = st.clientWidth, H = st.clientHeight, FOV = 60;
     var lab = $('#a-labels'); lab.innerHTML = '';
@@ -385,7 +420,8 @@
       var el = document.createElement('div'); el.className = 'alab' + (x.info.kind === '상권' ? ' shop' : '');
       el.style.left = cx + 'px'; el.style.width = LW + 'px'; el.style.maxWidth = 'none';
       el.innerHTML = '<b>' + esc(x.info.icon + ' ' + x.pl.name) + '</b><span class="d">' + fmt(x.d) + '</span> · ' + esc(side(x.rel));
-      lab.appendChild(el); placed.push({ el: el, row: row });
+      el.className += x.d < 200 ? ' near' : x.d > 600 ? ' far' : '';
+      lab.appendChild(el); placed.push({ el: el, row: row, pin: true });
     });
     var rh = 0; placed.forEach(function (o) { rh = Math.max(rh, o.el.offsetHeight); });
     var hd = document.querySelector('.archead'), top0 = hd ? hd.offsetHeight + 22 : 56;
@@ -396,6 +432,13 @@
       lab.appendChild(el0); placed.push({ el: el0, row: 0 });
     }
     placed.forEach(function (o) { o.el.style.transform = 'translate(-50%,0)'; o.el.style.top = (top0 + o.row * (rh + 14)) + 'px'; });
+    // 라벨에서 지평선(그 장소가 있는 땅)까지 기둥을 내려 '저기'라는 느낌을 준다
+    var horizon = H * 0.5;
+    placed.forEach(function (o) {
+      if (!o.pin) return; var bottom = o.el.offsetTop + o.el.offsetHeight + 8, len = horizon - bottom;
+      if (len > 12) { var pn = document.createElement('i'); pn.className = 'pin'; pn.style.height = len + 'px'; pn.style.top = 'calc(100% + 8px)'; pn.setAttribute('aria-hidden', 'true'); o.el.appendChild(pn); }
+    });
+    paintARbg(W, H);
     $('#a-list').innerHTML = items.length ? items.map(function (x) {
       return '<li><span class="arrow" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" style="transform:rotate(' + Math.round(x.rel) + 'deg)"><path d="M12 3 L19 19 L12 15 L5 19 Z" fill="#0E3B43"/></svg></span>' +
         '<div><b>' + esc(x.info.icon + ' ' + x.pl.name) + '</b><span>' + esc(x.info.label) + ' · ' + esc(side(x.rel)) + (x.pl.src ? ' · ' + esc(x.pl.src) : '') + '</span></div><span class="dist">' + fmt(x.d) + '</span></li>';
@@ -422,12 +465,13 @@
     if (window.DeviceOrientationEvent && DeviceOrientationEvent.requestPermission) DeviceOrientationEvent.requestPermission().then(function (s) { if (s === 'granted') startOri(); }).catch(function () {}); else startOri();
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { $('#a-note').textContent = '이 기기에서는 카메라를 쓸 수 없어요. 예시 배경 위에 방향과 거리를 보여 줘요.'; return; }
     navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false }).then(function (s) {
-      A.stream = s; $('#a-video').srcObject = s; b.textContent = '카메라 끄기';
-      $('#a-note').textContent = '휴대폰을 들고 천천히 돌려 보세요. 들기 힘들면 오른쪽 목록으로 봐도 같아요.';
+      A.stream = s; $('#a-video').srcObject = s; $('#arstage').classList.add('cam'); b.textContent = '카메라 끄기';
+      $('#a-note').textContent = '휴대폰을 들고 천천히 돌려 보세요. 들기 힘들면 아래 목록으로 봐도 같아요.';
     }).catch(function () { $('#a-note').textContent = '카메라를 켜지 못했어요 (권한 거절 또는 카메라 없음). 예시 배경과 목록으로 볼 수 있어요.'; });
   };
   function stopCam() {
     if (A.stream) { A.stream.getTracks().forEach(function (t) { t.stop(); }); A.stream = null; }
+    var st = $('#arstage'); if (st && st.classList.contains('cam')) { st.classList.remove('cam'); if (A.r) setTimeout(paintAR, 0); }
     $('#a-video').srcObject = null; $('#a-cam').textContent = '📷 카메라 켜기';
     window.removeEventListener('deviceorientationabsolute', onCompass); window.removeEventListener('deviceorientation', onCompass);
   }
@@ -455,6 +499,7 @@
       if (!V.gl && !V.tried) { V.tried = true; initGL(); }
       if (!raf) loop();
       if (R !== r) { R = r; idx = 0; $('#h-walk').textContent = r.name + ' 미리 걷기'; var st = $('#w-status'); st.textContent = r.status === '출처 있음' ? '출처 있음' : '확인 필요'; st.className = 'tag ' + (r.status === '출처 있음' ? 'ink' : 'peach'); paintList(); V.yaw = 0; V.pitch = -0.12; setPoint(+(h[2] || 0), 'init'); }
+      else if (h[2] != null && +h[2] !== idx) setPoint(+h[2], 'init');
       $('#w-ar').href = '#ar/' + r.id + '/' + idx;
       document.title = r.name + ' 미리 걷기 · 모두의올레';
     } else if (h[0] === 'ar') {
