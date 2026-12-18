@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 150" role="img" aria-labelledby="t d">
+<title id="t">제주 올레길 그림</title>
+<desc id="d">한라산과 오름 아래 바다를 따라 굽이진 올레길. 길가 기둥에 파랑·주황 리본이 매여 있고, 휠체어를 탄 여행자와 동행이 검은 돌담 옆을 천천히 걸어가요.</desc>
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE6EA"/><stop offset="1" stop-color="#F7F5EE"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E8FA0"/><stop offset="1" stop-color="#1F7A74"/></linearGradient>
+<linearGradient id="land" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8DB36E"/><stop offset="1" stop-color="#6E9A57"/></linearGradient>
+<clipPath id="c"><rect width="360" height="150" rx="18"/></clipPath>
+</defs>
+<g clip-path="url(#c)">
+<rect width="360" height="150" fill="url(#sky)"/>
+<circle cx="292" cy="34" r="15" fill="#F5A142"/>
+<circle cx="292" cy="34" r="24" fill="#F5A142" opacity=".18"/>
+<path d="M60 40c4-3 14-3 18 0 6-2 14 0 15 4H52c0-2 3-4 8-4z" fill="#fff" opacity=".85"/>
+<path d="M180 26c3-2 10-2 13 0 5-1 10 1 11 3h-30c0-2 2-3 6-3z" fill="#fff" opacity=".8"/>
+<!-- 한라산 -->
+<path d="M0 86C40 80 70 64 104 56c18-4 26-12 40-13 14 1 22 9 40 13 34 8 62 22 100 28 30 4 56 4 76 6v20H0z" fill="#7FA69A"/>
+<path d="M134 47c6-4 14-4 20 0l-4 3c-4-2-8-2-12 0z" fill="#F7F5EE" opacity=".8"/>
+<!-- 오름 -->
+<path d="M218 92c10-14 30-16 44-4 6 5 10 8 16 10H210z" fill="#6E9483"/>
+<path d="M14 96c8-10 24-12 34-2l6 6H8z" fill="#6E9483"/>
+<!-- 바다 -->
+<path d="M0 98h360v24H0z" fill="url(#sea)"/>
+<path d="M20 106h26M90 112h30M170 104h22M250 110h34M310 104h20" stroke="#CFE6EA" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+<!-- 땅 -->
+<path d="M0 116c60-6 120-4 180 0s120 6 180 2v32H0z" fill="url(#land)"/>
+<!-- 굽이진 길 -->
+<path d="M150 150c6-12 24-18 58-22 26-3 40-6 52-12" fill="none" stroke="#E9DDBF" stroke-width="22" stroke-linecap="round"/>
+<path d="M150 150c6-12 24-18 58-22 26-3 40-6 52-12" fill="none" stroke="#D9C9A1" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/>
+<!-- 검은 돌담 -->
+<g fill="#2F3436">
+<ellipse cx="18" cy="132" rx="9" ry="6"/><ellipse cx="34" cy="134" rx="8" ry="6"/><ellipse cx="50" cy="132" rx="9" ry="6"/><ellipse cx="66" cy="134" rx="8" ry="6"/><ellipse cx="82" cy="132" rx="9" ry="6"/><ellipse cx="98" cy="134" rx="8" ry="6"/>
+<ellipse cx="26" cy="124" rx="8" ry="5.5"/><ellipse cx="42" cy="125" rx="8" ry="5.5"/><ellipse cx="58" cy="124" rx="8" ry="5.5"/><ellipse cx="74" cy="125" rx="8" ry="5.5"/><ellipse cx="90" cy="124" rx="8" ry="5.5"/>
+</g>
+<!-- 길 안내 리본 -->
+<path d="M282 136V104" stroke="#5B4632" stroke-width="3" stroke-linecap="round"/>
+<path d="M283 106c8 2 10 8 8 14l-4-6c-2-3-4-4-4-4z" fill="#1F7A74"/>
+<path d="M283 107c9-1 14 3 15 9l-6-3c-3-1-6-2-9-2z" fill="#F5A142"/>
+<!-- 휠체어 여행자와 동행 -->
+<g transform="translate(206 100)">
+<circle cx="10" cy="22" r="8" fill="none" stroke="#0E3B43" stroke-width="2.6"/>
+<circle cx="22" cy="28" r="2.6" fill="#0E3B43"/>
+<path d="M6 14h10l2 8h6" fill="none" stroke="#0E3B43" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9 14V4" stroke="#F5A142" stroke-width="5" stroke-linecap="round"/>
+<circle cx="9.5" cy="-1.5" r="3.6" fill="#0E3B43"/>
+<path d="M10 9h7l3 4" fill="none" stroke="#F5A142" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-6 30l3-14 3-6" fill="none" stroke="#0E3B43" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 10l6 4" stroke="#0E3B43" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="0" cy="4" r="3.4" fill="#0E3B43"/>
+<path d="M-6 30l-3 0M0 10l-4 20" stroke="#1F7A74" stroke-width="3" stroke-linecap="round"/>
+</g>
+</g>
+</svg>

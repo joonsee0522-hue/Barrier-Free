@@ -50,15 +50,19 @@
   function inRange(lonDeg, r) { var a = ((lonDeg - r[0]) % 360 + 360) % 360, b = ((r[1] - r[0]) % 360 + 360) % 360; return a <= b; }
 
   var cache = {};
-  function pano(p, rt, W) {
-    var key = p.id + ':' + W; if (cache[key]) return cache[key];
+  // 360 그림을 한 번에 그리면 화면이 0.4초(휴대폰은 1~2초) 멈춘다 → 줄 단위로 나눠, 화면이 움직이는 사이사이에 조금씩 그린다
+  function panoJob(p, rt, W) {
     var H = W / 2, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     var g = cv.getContext('2d'), img = g.createImageData(W, H), px = img.data;
     var eye = 1.2, s = (p.dir === '오르막' ? 1 : p.dir === '내리막' ? -1 : 0) * p.slope / 100, w = p.width / 2, curve = p.curve || 0;
     var surf = SURF[p.surface] || SURF.asphalt; W_ = w;
+    // 멀리 있는 바닥 무늬는 픽셀보다 잘아서 지글거리고 깨져 보인다 → 멀수록 그 노면의 평균 색으로 부드럽게
+    var avg = (function () { var a = [0, 0, 0]; for (var k = 0; k < 64; k++) { var cc = surf((hash(k, 1) - .5) * w * 2, 2 + hash(k, 2) * 20, hash(k, 3)); a[0] += cc[0]; a[1] += cc[1]; a[2] += cc[2]; } return [a[0] / 64, a[1] / 64, a[2] / 64]; })();
     var sun = rt.sky.sun, sunLon = sun[0] * RAD, sunLat = sun[1] * RAD;
     var shore = 6 + hash(p.at, 7) * 5;
-    for (var y = 0; y < H; y++) {
+    var y = 0;
+    function row(y) {
+      W_ = w; // 노면 함수가 쓰는 길 폭 (여러 그림을 번갈아 그려도 섞이지 않게)
       var lat = (0.5 - (y + 0.5) / H) * Math.PI, cl = Math.cos(lat), dy = Math.sin(lat);
       for (var x = 0; x < W; x++) {
         var lon = ((x + 0.5) / W - 0.5) * 2 * Math.PI, dx = cl * Math.sin(lon), dz = cl * Math.cos(lon), i = (y * W + x) * 4, c;
@@ -66,17 +70,19 @@
         if (den < -0.004) {
           var t = -eye / den, X = t * dx, Z = t * dz, Dd = t * cl, h = hash(Math.floor(X * 40), Math.floor(Z * 40));
           var cx = curve * Z * Z / 60;
+          var fa = Dd > 10 ? Math.min(0.85, (Dd - 10) / 35) : 0;
           var onPath = (Z > 0 && Math.abs(X - cx) < w) || (Z <= 0 && Math.abs(X) < w);
           if (onPath) {
             c = surf(Z > 0 ? X - cx : X, Z, h);
             if (p.rail && Math.abs((Z > 0 ? X - cx : X)) > w - 0.07) c = [90, 62, 40];
+            if (fa) c = [c[0] + (avg[0] - c[0]) * fa, c[1] + (avg[1] - c[1]) * fa, c[2] + (avg[2] - c[2]) * fa];
           } else if (inRange(lon / RAD, p.sea) && Dd > shore) {
             var wv = Math.sin(Dd * 1.3 + X * 0.2) * 0.5 + 0.5;
             c = [28 + wv * 26, 104 + wv * 30, 140 + wv * 30];
           } else if (inRange(lon / RAD, p.sea) && Dd > shore - 5) {
             c = h > 0.6 ? [40, 40, 44] : [70, 72, 72];
           } else {
-            var gN = h * 30, edge = Math.abs((Z > 0 ? X - cx : X)) < w + 0.12;
+            var gN = h * 30 * (1 - fa) + 15 * fa, edge = Math.abs((Z > 0 ? X - cx : X)) < w + 0.12;
             c = edge ? [120, 118, 108] : (p.surface === 'mat' || p.surface === 'dirt') && h > 0.8 ? [96, 76, 52] : [84 + gN, 128 + gN, 70 + gN * .5];
           }
           var fog = 1 - Math.exp(-Dd / 160);
@@ -90,6 +96,7 @@
         px[i] = c[0]; px[i + 1] = c[1]; px[i + 2] = c[2]; px[i + 3] = 255;
       }
     }
+    function finish() {
     g.putImageData(img, 0, 0);
     // 구름과 풍경 실루엣 (수평선 근처라 왜곡이 작다)
     var hy = H / 2, U = W / 360;
@@ -113,11 +120,44 @@
         if (f.t === 'rocks') { g.fillStyle = '#2E3436'; for (var m = 0; m < 12; m++) { g.beginPath(); g.ellipse(x0 + (m - 6) * 5 * U, hy + 2 * U + hash(m, 9) * 2 * U, 2.4 * U, 1.2 * U, 0, 0, 7); g.fill(); } }
       });
     });
-    cache[key] = cv; return cv;
+    }
+    return { cv: cv, step: function (ms) { var t = performance.now(); while (y < H) { row(y); y++; if ((y & 7) === 0 && performance.now() - t > ms) break; } if (y < H) return false; finish(); return true; } };
+  }
+
+  // 지점마다 그림은 한 장(PW 크기)만 그리고, 썸네일·노면 견본·AR 배경은 그 그림에서 잘라 쓴다
+  // 2의 거듭제곱 크기여야 휴대폰 WebGL1에서 360도 이음새(REPEAT)가 깨지지 않는다
+  var PW = 2048;
+  var jobs = {}, queue = [], pumping = false;
+  function pkey(p, W) { return p.id + ':' + (W || PW); }
+  function pano(p, rt, W) { // 바로 필요할 때 (남은 부분을 한 번에 마저 그림)
+    W = W || PW; var key = pkey(p, W); if (cache[key]) return cache[key];
+    var o = jobs[key], j = o ? o.job : panoJob(p, rt, W); while (!j.step(1e9)) {}
+    cache[key] = j.cv; if (o) { delete jobs[key]; o.res(j.cv); } return j.cv;
+  }
+  function panoAsync(p, rt, first, W) { // 화면을 멈추지 않고 조금씩
+    W = W || PW; var key = pkey(p, W); if (cache[key]) return Promise.resolve(cache[key]);
+    var o = jobs[key];
+    if (!o) { o = jobs[key] = { job: panoJob(p, rt, W) }; o.pr = new Promise(function (res) { o.res = res; }); queue.push(key); }
+    if (first) { queue = queue.filter(function (k) { return k !== key; }); queue.unshift(key); }
+    pump(); return o.pr;
+  }
+  function pump() {
+    if (pumping) return; pumping = true;
+    var mc = window.MessageChannel ? new MessageChannel() : null;
+    function later() { if (mc) mc.port2.postMessage(0); else setTimeout(tick, 0); }
+    function tick() {
+      while (queue.length && !jobs[queue[0]]) queue.shift();
+      if (!queue.length) { pumping = false; return; }
+      var key = queue[0], o = jobs[key];
+      if (o.job.step(7)) { cache[key] = o.job.cv; delete jobs[key]; queue.shift(); o.res(o.job.cv); }
+      later();
+    }
+    if (mc) mc.port1.onmessage = tick;
+    later();
   }
 
   /* ---------- WebGL 360 화면 ---------- */
-  var V = { yaw: 0, pitch: -0.12, fov: 75, mix: 0, gl: null, ok: false };
+  var V = { yaw: 0, pitch: -0.12, fov: 75, mix: 0, gl: null, ok: false, tok: 0, anim: null };
   function initGL() {
     var cv = $('#pano'), gl = cv.getContext('webgl', { antialias: false, preserveDrawingBuffer: true });
     if (!gl) { $('#flat').style.display = 'block'; return; }
@@ -140,8 +180,9 @@
     V.gl = gl; V.ok = true;
   }
   function setTex(n, canvas) {
-    $('#flat').style.backgroundImage = 'url(' + canvas.toDataURL('image/jpeg', .7) + ')';
-    if (!V.ok) return; var gl = V.gl; gl.activeTexture(gl.TEXTURE0 + n); gl.bindTexture(gl.TEXTURE_2D, V.tex[n]);
+    // 그림 글자 변환(toDataURL)은 무거워서(0.05~0.1초) WebGL이 안 되는 기기에서만 한다
+    if (!V.ok) { if (n === 0) $('#flat').style.backgroundImage = 'url(' + canvas.toDataURL('image/jpeg', .8) + ')'; return; }
+    var gl = V.gl; gl.activeTexture(gl.TEXTURE0 + n); gl.bindTexture(gl.TEXTURE_2D, V.tex[n]);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, canvas);
   }
   function draw() {
@@ -223,11 +264,22 @@
   function setPoint(i, how) {
     i = Math.max(0, Math.min(R.points.length - 1, i));
     var prev = idx; idx = i; var p = R.points[i];
-    var cv = pano(p, R, 2048);
-    if (how === 'move' && V.ok && !reduce) {
-      setTex(1, cv); var t0 = performance.now(), dur = 1100, fov0 = V.fov, dirYaw = 0;
-      (function step(t) { var k = Math.min(1, (t - t0) / dur), e = k * k * (3 - 2 * k); V.mix = e; V.fov = fov0 - Math.sin(e * Math.PI) * 18; if (k < 0.5) V.yaw += (dirYaw - V.yaw) * 0.12; kick(); if (k < 1) requestAnimationFrame(step); else { setTex(0, cv); V.mix = 0; V.fov = fov0; kick(); } })(t0);
-    } else { setTex(0, cv); V.mix = 0; kick(); }
+    // 그림이 준비되면 바꾼다 (준비 전엔 '불러오는 중' 표시, 그 사이에도 화면은 멈추지 않는다)
+    var tok = ++V.tok, fov0 = V.anim ? V.anim.fov0 : V.fov;
+    function show(cv) {
+      if (tok !== V.tok) return; $('#w-load').hidden = true;
+      if (how === 'move' && V.ok && !reduce) {
+        setTex(1, cv); var t0 = performance.now(), dur = 1100, dirYaw = 0; V.anim = { fov0: fov0 };
+        (function step(t) {
+          if (tok !== V.tok) return;
+          var k = Math.min(1, (t - t0) / dur), e = k * k * (3 - 2 * k); V.mix = e; V.fov = fov0 - Math.sin(e * Math.PI) * 18; if (k < 0.5) V.yaw += (dirYaw - V.yaw) * 0.12; kick();
+          if (k < 1) requestAnimationFrame(step); else { setTex(0, cv); V.mix = 0; V.fov = fov0; V.anim = null; kick(); }
+        })(t0);
+      } else { setTex(0, cv); V.mix = 0; V.fov = fov0; V.anim = null; kick(); }
+      // 다음 지점들을 미리 그려 둔다 (재생할 때 기다리지 않게)
+      R.points.slice(i + 1).concat(R.points.slice(0, i)).forEach(function (q) { panoAsync(q, R); });
+    }
+    if (cache[pkey(p)]) show(cache[pkey(p)]); else { $('#w-load').hidden = false; panoAsync(p, R, true).then(show); }
     // 핫스팟: 바닥 노면 표시 + 지점별 표시
     var box = $('#hots'); box.innerHTML = ''; hotEls = [];
     var j = judge(p);
@@ -243,14 +295,15 @@
     $('#w-pmeta').textContent = p.at + 'm · ' + D.surfaces[p.surface].label + ' · ' + j.text;
     $('#b-prev').disabled = i === 0; $('#b-next').disabled = i === R.points.length - 1;
     live((i + 1) + '번 지점 ' + p.name + '. ' + D.surfaces[p.surface].label + ', 기울기 ' + p.slope + '퍼센트. ' + j.text);
-    if (R.points[i + 1]) setTimeout(function () { pano(R.points[i + 1], R, 2048); }, 400);
+    // (미리 그리기는 위 show()에서 한다)
     if (docent.auto && how !== 'init') say(); else if (playing) schedule(6500);
   }
   function paintInfo(p, j) {
     var S = D.surfaces[p.surface];
-    var sw = pano(p, R, 512), sc = document.createElement('canvas'); sc.width = 58; sc.height = 58;
-    sc.getContext('2d').drawImage(sw, 256 - 6, 256 - 60, 12, 12, 0, 0, 58, 58);
-    $('#i-swatch').style.background = 'url(' + sc.toDataURL() + ') center/cover';
+    // 노면 견본: 이 지점 그림에서 발 앞 바닥을 잘라 쓴다 (그림이 아직이면 다 그린 뒤에)
+    $('#i-swatch').style.background = 'var(--tint)';
+    panoAsync(p, R).then(function (m) { if (R.points[idx] !== p) return; var k = m.width / 512, sc = document.createElement('canvas'); sc.width = 58; sc.height = 58;
+      sc.getContext('2d').drawImage(m, (256 - 6) * k, (256 - 60) * k, 12 * k, 12 * k, 0, 0, 58, 58); $('#i-swatch').style.background = 'url(' + sc.toDataURL() + ') center/cover'; });
     $('#i-surf').textContent = S.label; $('#i-surfnote').textContent = S.note;
     $('#i-mark').style.left = Math.min(100, p.slope / 11.1 * 100) + '%';
     $('#i-slope').textContent = p.slope + '% ' + (p.dir === '평지' ? '평지' : p.dir) + (p.slope ? ' (1/' + Math.round(100 / p.slope) + ')' : '');
@@ -328,13 +381,15 @@
     function next(i) {
       if (g !== SP.gen) return; if (i >= list.length) { done(); return; }
       var part = list[i], base = text.indexOf(part, off); if (base < 0) base = off; off = base + part.length;
-      var u = new SpeechSynthesisUtterance(part), started = false; SP.u = u;
+      var u = new SpeechSynthesisUtterance(part), started = false, fin = false; SP.u = u;
+      function go() { if (fin || g !== SP.gen) return; fin = true; next(i + 1); }
       u.lang = 'ko-KR'; if (voice) u.voice = voice; u.rate = docent.rate; u.volume = 1; u.pitch = 1.05;
       u.onstart = function () { started = true; SP.ok = true; mark(base); vnote('🔊 ' + (voice ? voice.name.replace(/^Microsoft\s*/, '').replace(/\s*-.*$/, '') : '한국어 음성') + ' 목소리로 읽는 중'); };
       u.onboundary = function (e) { if (g === SP.gen && (!e.name || e.name === 'word')) mark(base + e.charIndex); };
-      u.onend = function () { if (g !== SP.gen) return; if (!started && !SP.ok) return capOnly(voice ? '소리가 나지 않아 자막으로 안내해요. 기기 소리(음소거)를 확인하고 ▶ 듣기를 다시 눌러 주세요.' : '이 기기에 한국어 음성이 없어 자막으로 안내해요. Windows 설정 → 시간 및 언어 → 음성에서 한국어 음성을 추가하면 들려요.'); next(i + 1); };
+      u.onend = function () { if (g !== SP.gen) return; if (!started && !SP.ok) return capOnly(voice ? '소리가 나지 않아 자막으로 안내해요. 기기 소리(음소거)를 확인하고 ▶ 듣기를 다시 눌러 주세요.' : '이 기기에 한국어 음성이 없어 자막으로 안내해요. Windows 설정 → 시간 및 언어 → 음성에서 한국어 음성을 추가하면 들려요.'); go(); };
       u.onerror = function (e) { if (g !== SP.gen || e.error === 'interrupted' || e.error === 'canceled') return; capOnly(e.error === 'not-allowed' ? '▶ 듣기를 한 번 눌러 주면 소리로 안내해요.' : '소리가 나지 않아 자막으로 안내해요. (' + e.error + ')'); };
       synth.resume(); synth.speak(u);
+      setTimeout(function () { if (started && !fin && SP.u === u) { synth.cancel(); go(); } }, 3500 + part.length * 230 / docent.rate); // 끝 신호가 안 와 멈춘 경우 다음 문장으로
       setTimeout(function () { if (g === SP.gen && SP.u === u && !started) { synth.resume(); setTimeout(function () { if (g === SP.gen && SP.u === u && !started) capOnly('소리가 시작되지 않아 자막으로 안내해요. 기기 소리를 확인하고 ▶ 듣기를 다시 눌러 주세요.'); }, 2000); } }, 2500);
     }
     vnote('');
@@ -361,9 +416,8 @@
         '<p class="small"><b style="color:var(--ink)">' + esc(PROFILES[prof].label) + '</b> 기준 · 가장 가파른 곳 ' + sm.max + '% · 주의 ' + sm.care + '곳 · 어려움 ' + sm.bad + '곳</p>' +
         '<div class="acts"><a class="btn fill" href="#walk/' + r.id + '">360 미리 걷기</a><a class="btn" href="#ar/' + r.id + '/0">현장 AR</a></div></div>';
       box.appendChild(el);
-      var th = pano(r.points[0], r, 1024), c = document.createElement('canvas'); c.width = 512; c.height = 300;
-      c.getContext('2d').drawImage(th, 512 - 256, 256 - 150, 512, 300, 0, 0, 512, 300);
-      c.setAttribute('aria-hidden', 'true'); el.querySelector('.thumb').prepend(c);
+      var c = document.createElement('canvas'); c.width = 512; c.height = 300; c.setAttribute('aria-hidden', 'true'); el.querySelector('.thumb').prepend(c);
+      panoAsync(r.points[0], r).then(function (th) { var k = th.width / 1024; c.getContext('2d').drawImage(th, 256 * k, 106 * k, 512 * k, 300 * k, 0, 0, 512, 300); });
     });
   }
   // 이동 방식 고르기 (홈 상단)
@@ -396,7 +450,8 @@
   function paintARbg(W, H) {
     var cv = $('#a-bg'); if (!cv || A.stream) return;
     var dpr = Math.min(2, window.devicePixelRatio || 1); if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
-    var src = pano(A.pt, A.r, 1536), SW = src.width, SH = src.height, g = cv.getContext('2d');
+    var src = cache[pkey(A.pt)]; if (!src) { var pt = A.pt; panoAsync(pt, A.r, true).then(function () { if (A.pt === pt && $('#walkar').classList.contains('on')) paintAR(); }); return; }
+    var SW = src.width, SH = src.height, g = cv.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
     var rel = ((A.head - fwdOf(A.r, A.pt)) % 360 + 540) % 360 - 180;
     var cw = SW * 60 / 360, ch = cw * H / W; // 가로 60°, 세로는 화면 비율대로 (지평선이 가운데)
     var sx = SW / 2 + rel / 360 * SW - cw / 2, sy = SH / 2 - ch / 2;
