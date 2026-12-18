@@ -1,4 +1,4 @@
-/* 모두의올레 V2 프로토타입: 360 미리 걷기, 노면·기울기, 버추얼 휴먼 도슨트, 현장 AR
+/* 모두의올레 2.0: 360 미리 걷기, 노면·기울기, 버추얼 휴먼 도슨트, 현장 AR (앱 index.html의 #walk, #walk/동선/지점, #ar/동선/지점 화면)
  * 외부 라이브러리 없이 WebGL 하나로 360 화면을 그린다. 키·비밀번호는 쓰지 않는다. */
 (function () {
   'use strict';
@@ -16,7 +16,8 @@
     walker: { label: '보행 보조·지팡이', easy: 8.33, care: 12, surf: { dirt: 'care', gravel: 'care', mat: 'ok', block: 'ok' } },
     stroller: { label: '유모차', easy: 8.33, care: 12, surf: { dirt: 'care', gravel: 'bad', mat: 'care', block: 'ok' } }
   };
-  var prof = localStorage.getItem('v2-prof') || 'manual';
+  // 앱에서 고른 이동 방식(olle-mode)을 처음 값으로 쓴다: 보행보조면 보행 보조, 그 밖엔 수동 휠체어
+  var prof = localStorage.getItem('v2-prof') || (function () { try { return (JSON.parse(localStorage.getItem('olle-mode')) || []).indexOf('보행보조') >= 0 && (JSON.parse(localStorage.getItem('olle-mode')) || []).indexOf('휠체어') < 0 ? 'walker' : 'manual'; } catch (e) { return 'manual'; } })();
   function judge(p) {
     var P = PROFILES[prof], s = P.surf[p.surface] || 'ok', v = 'good';
     if (p.slope > P.care || s === 'bad') v = 'bad';
@@ -442,27 +443,29 @@
   };
 
   /* ---------- 화면 이동 ---------- */
-  function show(id) { ['home', 'walk', 'ar'].forEach(function (s) { $('#s-' + s).classList.toggle('on', s === id); }); window.scrollTo(0, 0); }
+  // 화면 켜고 끄기는 앱(index.html)의 show()가 한다
+  function show() {}
+  var T0 = document.title;
   function router() {
     var h = (location.hash || '#home').slice(1).split('/');
     if (h[0] !== 'walk') { stopPlay(); hush(); }
     if (h[0] !== 'ar') stopCam();
-    if (h[0] === 'walk') {
+    if (h[0] === 'walk' && h[1]) {
       var r = route(h[1]); show('walk');
       if (!V.gl && !V.tried) { V.tried = true; initGL(); }
       if (!raf) loop();
       if (R !== r) { R = r; idx = 0; $('#h-walk').textContent = r.name + ' 미리 걷기'; var st = $('#w-status'); st.textContent = r.status === '출처 있음' ? '출처 있음' : '확인 필요'; st.className = 'tag ' + (r.status === '출처 있음' ? 'ink' : 'peach'); paintList(); V.yaw = 0; V.pitch = -0.12; setPoint(+(h[2] || 0), 'init'); }
       $('#w-ar').href = '#ar/' + r.id + '/' + idx;
-      document.title = r.name + ' 미리 걷기 · 모두의올레 V2';
+      document.title = r.name + ' 미리 걷기 · 모두의올레';
     } else if (h[0] === 'ar') {
       var r2 = route(h[1]); show('ar'); A.r = r2; A.pt = r2.points[+(h[2] || 0)] || r2.points[0];
       if (!A.real) A.here = A.pt.g;
       $('#a-back').href = '#walk/' + r2.id + '/' + r2.points.indexOf(A.pt);
-      arCats(); paintAR(); document.title = '현장 AR · 모두의올레 V2';
-    } else { show('home'); paintHome(); document.title = '모두의올레 V2: 미리 걷기 (프로토타입)'; }
+      arCats(); paintAR(); document.title = '현장 AR · 모두의올레';
+    } else if (h[0] === 'walk') { paintHome(); document.title = '360 미리 걷기 · 모두의올레'; }
+    else document.title = T0;
   }
   // 걷기 화면 안에서 동선 지점이 바뀌어도 AR 링크를 맞춘다
   setInterval(function () { if (R) $('#w-ar').href = '#ar/' + R.id + '/' + idx; }, 800);
-  window.addEventListener('hashchange', router);
-  router();
+  window.V2route = router; // 앱의 화면 이동(show)이 부른다
 })();
