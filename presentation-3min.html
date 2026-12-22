@@ -31,7 +31,7 @@
   .yt iframe{position:absolute;inset:0;z-index:1;width:100%;height:100%;border:0;background:#000}.yt iframe.off{z-index:0;opacity:0;pointer-events:none}
   .dip{position:absolute;inset:0;z-index:2;background:#000;opacity:0;transition:opacity .35s;pointer-events:none}.dip.on{opacity:1}
   .yt p{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:30px;line-height:1.5;font-weight:700;color:#8FB5B8}
-  .seek{display:flex;align-items:center;gap:20px;width:1160px;margin:12px auto 0}.seek button{flex:none;width:60px;height:46px;border:0;border-radius:23px;background:var(--tang);color:var(--ink);font:900 20px/1 "Malgun Gothic",sans-serif;cursor:pointer}.seek span{flex:none;font-size:24px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+  .seek{display:flex;align-items:center;gap:20px;width:1160px;margin:12px auto 0}.seek button{flex:none;width:60px;height:46px;border:0;border-radius:23px;background:var(--tang);color:var(--ink);font:900 20px/1 "Malgun Gothic",sans-serif;cursor:pointer}
   .seek input{flex:1;height:46px;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer;touch-action:none}.seek input::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--tang) var(--p,0%),#48676C var(--p,0%))}.seek input::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-10px;border:5px solid var(--tang);border-radius:50%;background:#fff}
   .seek input::-moz-range-track{height:14px;border-radius:7px;background:#48676C}.seek input::-moz-range-progress{height:14px;border-radius:7px;background:var(--tang)}.seek input::-moz-range-thumb{width:24px;height:24px;border:5px solid var(--tang);border-radius:50%;background:#fff}.seek input:focus-visible,.seek button:focus-visible{outline:4px solid #fff;outline-offset:3px;border-radius:23px}
   .doc .src{position:absolute;left:220px;bottom:20px;font-size:18px;color:#8FB5B8;font-weight:600}
@@ -96,7 +96,15 @@
   .now-next{margin-top:28px}.now-next .card{padding:24px 26px;gap:12px;display:grid;grid-template-columns:auto 1fr;align-items:center}.now-next .card i{font-size:56px}.now-next .card b{font-size:44px}
   .now-next p{grid-column:1/-1;border-radius:20px;padding:14px 24px 18px;font-size:34px;font-weight:800;line-height:1.35;background:#F1EEE4;color:var(--sub)}.now-next p.to{background:var(--sea);color:#fff}
   .now-next p small{display:block;font-size:26px;font-weight:900;color:var(--brown)}.now-next p.to small{color:#FFE2B8}
-  /* 15. 명언 */
+  /* 핵심 기능 표시와 11장 */
+  .tag.star{background:var(--brown)}.tx dd em{font-style:normal;color:var(--sea);font-weight:900}
+  .c5 .key{position:relative;border:7px solid var(--tang);background:#FFF8EC}.c5 .key::before{content:"핵심";position:absolute;top:-30px;left:50%;transform:translateX(-50%);background:var(--brown);color:#fff;border-radius:999px;padding:6px 26px;font-size:28px;font-weight:900}
+  .why{display:grid;grid-template-columns:repeat(3,1fr) 16px 1fr;gap:12px 20px;margin-top:20px}.why h3{font-size:34px;font-weight:900;color:var(--brown)}.why h3 b{color:var(--ink);margin-left:10px}.why h3:first-child{grid-column:1/4}.why h3+h3{grid-column:5}
+  .why figure{position:relative}.why figure:nth-of-type(4){grid-column:5}.why img{display:block;width:100%;height:312px;object-fit:cover;object-position:bottom;border-radius:24px;border:4px solid var(--line)}
+  .why figcaption{margin-top:10px;border-radius:18px;padding:8px 6px 10px;text-align:center;font-size:27px;font-weight:700;line-height:1.3;background:var(--tint)}.why figcaption b{display:block;font-size:36px;font-weight:900;color:var(--sea)}
+  .why .y figcaption{background:var(--peach)}.why .y b{color:var(--brown)}.why .r figcaption{background:#F6DAD3}.why .r b{color:#B3402A}.why .a img{object-position:top}.why .a figcaption{background:var(--sea);color:#fff}.why .a figcaption b{color:#fff}
+  .proof{margin-top:16px;background:var(--peach);border-radius:22px;padding:9px 30px;text-align:center;font-size:34px;font-weight:800;line-height:1.4}
+  /* 16. 명언 */
   .quote{background:#000;color:#fff;align-items:center;text-align:center;padding:30px 100px 60px}
   .quote img{height:400px;-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent);mask-image:radial-gradient(closest-side,#000 72%,transparent)}
   .quote .ko{font-size:56px;line-height:1.5;font-weight:700;margin-top:14px}.quote .ko .hi{color:var(--tang)}
@@ -109,7 +117,7 @@
   .idle .ctl{opacity:0;pointer-events:none}.idle .ctl:focus-within{opacity:1;pointer-events:auto}.idle{cursor:none}
   .ctl button:focus-visible,.docplay:focus-visible,.ctl button:focus{outline:4px solid var(--tang);outline-offset:3px}
 
-  /* PDF: 16장 */
+  /* PDF: 17장 */
   @page{size:1600px 900px;margin:0}
   @media print{
     html,body{background:#fff;overflow:visible;height:auto}
@@ -138,10 +146,10 @@
   <section class="slide doc on" aria-label="1. 다큐">
     <h2>안 보여도, 걷고 싶은 길이 있습니다</h2>
     <div class="yt"><div id="docyt"></div><div id="docyt2"></div><div class="dip" id="dip"></div><p>인터넷에 연결하고 웹 주소로 열면<br>여기에 다큐 영상이 나와요</p></div>
-    <div class="seek"><button id="pp" type="button" aria-label="영상 재생">▶</button><input id="bar" type="range" min="0" max="98" step="1" value="0" aria-label="영상 시간. 끌어서 옮겨요"><span id="bt">0:00 / 1:39</span></div>
+    <div class="seek"><button id="pp" type="button" aria-label="영상 재생">▶</button><input id="bar" type="range" min="0" max="98" step="1" value="0" aria-label="영상 시간. 끌어서 옮겨요"></div>
     <p class="who">시각장애인과 봉사자가 함께 올레길을 걸은 '에이블 올레' 이야기예요</p>
     <div class="story"><div><b>세상과 끊긴 시간</b>시력을 잃은 뒤 평균 7~8년, 길게는 10년을 고립되어 지내요</div><div><b>혼자 못 가는 길</b>코스마다 봉사자에게 직접 전화해 일정을 잡아야 했어요</div><div><b>아빠와 네 살 딸</b>눈이 안 보이는 아빠가 딸에게 꼭 대답해 달라고 가르쳐요</div></div>
-    <a class="film" href="https://moduui-olle.vercel.app/presentation-3min.html#1">▶ 누르면 다큐 영상이 열려요 (1분 39초)</a>
+    <a class="film" href="https://moduui-olle.vercel.app/presentation-3min.html#1">▶ 누르면 다큐 영상이 열려요</a>
     <p class="src">영상: KCTV제주방송 「무장애 올레길 프로젝트 시각장애인 '에이블 올레'」 유튜브, 2023 · 유튜브 「말꺼리」 (출처 표시: JTBC LIFE), 2026</p>
     <button class="docplay" id="docplay" type="button">▶ 영상 보기</button>
   </section>
@@ -151,7 +159,7 @@
     <div class="tx"><span class="tag">어떤 앱인가요?</span><h1>모두의올레</h1>
       <p class="def">장애인과 어르신도 제주 올레길을<br><em>불편함 없이 여행하도록 돕는</em><br>무장애 여행 앱이에요</p>
       <ul class="facts"><li>제주 올레 29개 코스를 담았어요</li><li>내 이동 방식에 맞춰 안내해요</li><li>글, 소리, 쉬운 말로 볼 수 있어요</li></ul></div>
-    <div class="foot"><span>모두의올레</span><span>2 / 16</span></div>
+    <div class="foot"><span>모두의올레</span><span>2 / 17</span></div>
   </section>
 
   <section class="slide" aria-label="3. 문제">
@@ -160,7 +168,7 @@
     <div class="men" role="img" aria-label="사람 10명 중 9명이 색칠된 그림"><svg viewBox="0 0 60 110" aria-hidden="true"><g fill="#1F7A74"><circle cx="30" cy="18" r="16"/><path d="M6 106V64a24 24 0 0 1 48 0v42z"/></g></svg><svg viewBox="0 0 60 110" aria-hidden="true"><g fill="#1F7A74"><circle cx="30" cy="18" r="16"/><path d="M6 106V64a24 24 0 0 1 48 0v42z"/></g></svg><svg viewBox="0 0 60 110" aria-hidden="true"><g fill="#1F7A74"><circle cx="30" cy="18" r="16"/><path d="M6 106V64a24 24 0 0 1 48 0v42z"/></g></svg><svg viewBox="0 0 60 110" aria-hidden="true"><g fill="#1F7A74"><circle cx="30" cy="18" r="16"/><path d="M6 106V64a24 24 0 0 1 48 0v42z"/></g></svg><svg viewBox="0 0 60 110" aria-hidden="true"><g fill="#1F7A74"><circle cx="30" cy="18" r="16"/><path d="M6 106V64a24 24 0 0 1 48 0v42z"/></g></svg><svg viewBox="0 0 60 110" aria-hidden="true"><g fill="#1F7A74"><circle cx="30" cy="18" r="16"/><path d="M6 106V64a24 24 0 0 1 48 0v42z"/></g></svg><svg viewBox="0 0 60 110" aria-hidden="true"><g fill="#1F7A74"><circle cx="30" cy="18" r="16"/><path d="M6 106V64a24 24 0 0 1 48 0v42z"/></g></svg><svg viewBox="0 0 60 110" aria-hidden="true"><g fill="#1F7A74"><circle cx="30" cy="18" r="16"/><path d="M6 106V64a24 24 0 0 1 48 0v42z"/></g></svg><svg viewBox="0 0 60 110" aria-hidden="true"><g fill="#1F7A74"><circle cx="30" cy="18" r="16"/><path d="M6 106V64a24 24 0 0 1 48 0v42z"/></g></svg><svg viewBox="0 0 60 110" aria-hidden="true"><g fill="#D8D3C4"><circle cx="30" cy="18" r="16"/><path d="M6 106V64a24 24 0 0 1 48 0v42z"/></g></svg></div>
     <div class="two"><div><strong class="num">87.4%</strong><p>여행 여건이 불편하다고 답한 장애인</p><small>출처: 한국소비자원 장애인 여행실태 조사 (2015)</small></div>
       <p class="talk">걷고 싶어도,<br><em>갈 수 있는 길인지</em><br>가 봐야 알 수 있어요</p></div>
-    <div class="foot"><span>모두의올레</span><span>3 / 16</span></div>
+    <div class="foot"><span>모두의올레</span><span>3 / 17</span></div>
   </section>
 
   <section class="slide" aria-label="4. 문제 정의">
@@ -169,7 +177,7 @@
     <div class="two def2"><div><p class="cap3">가장 큰 불편으로 꼽은 것</p><div class="bar"><i style="width:74.1%"></i><b>이동 편의시설 부족</b><strong>74.1%</strong></div><small>출처: 한국소비자원 장애인 여행실태 조사 (2015)</small>
         <ul><li>♿ 휠체어: 갈 수 있는 길인지 몰라요</li><li>🦯 시각장애인: 주변을 알기 어려워요</li><li>👂 청각장애인: 음성 해설을 못 들어요</li><li>👵 어르신: 화장실 찾기가 어려워요</li></ul></div>
       <div class="card pick"><span>그래서 이렇게 정했어요</span><b>갈 수 있는 길을<br>미리 알려 주는 앱</b><span>가서 헤매지 않게,<br>가기 전에 길을 보여 줘요</span></div></div>
-    <div class="foot"><span>모두의올레</span><span>4 / 16</span></div>
+    <div class="foot"><span>모두의올레</span><span>4 / 17</span></div>
   </section>
 
   <section class="slide" aria-label="5. 앱 안에는 무엇이 있나요">
@@ -177,70 +185,82 @@
     <h2>여행에 필요한 <em>다섯 가지 기능</em></h2>
     <div class="cards c5">
       <div class="card"><i>🚻</i><b>가까운 화장실</b><span>장애인 화장실의 위치와 거리</span></div>
-      <div class="card"><i>🛣️</i><b>360 미리 걷기</b><span>가기 전에 보는 길, 노면, 기울기</span></div>
+      <div class="card key"><i>🛣️</i><b>360 미리 걷기</b><span>가기 전에 보는 길, 노면, 기울기</span></div>
       <div class="card"><i>🎧</i><b>도슨트 올리</b><span>길에 담긴 이야기를 해설</span></div>
-      <div class="card"><i>📷</i><b>현장 AR</b><span>카메라 화면에 방향과 거리 표시</span></div>
+      <div class="card key"><i>📷</i><b>현장 AR</b><span>카메라 화면에 방향과 거리 표시</span></div>
       <div class="card"><i>💬</i><b>AI 길벗</b><span>물어보면 맞는 구간을 추천</span></div>
     </div>
-    <div class="foot"><span>모두의올레</span><span>5 / 16</span></div>
+    <div class="foot"><span>모두의올레</span><span>5 / 17</span></div>
   </section>
 
   <section class="slide feat" aria-label="6. 가까운 화장실">
     <video class="ph" src="video/app-1-toilet.mp4" poster="images/demo/app-toilet.jpg" aria-label="시연 영상: 길벗이 350미터 앞 장애인 화장실을 알려 주는 화면" muted loop preload="auto" playsinline disablepictureinpicture></video><img class="ph still" src="images/demo/app-toilet.jpg" alt="">
     <div class="tx"><span class="tag">앱 기능 1</span><h2>가까운 화장실</h2><p class="lead">지금 갈 수 있는 장애인 화장실을 알려 줘요</p>
       <dl><dt>이럴 때 써요</dt><dd>길을 걷다가 화장실이 급할 때</dd><dt>이렇게 작동해요</dt><dd>홈에서 "가까운 화장실"을 누르면 거리, 열려 있는지, 입구 경사로를 알려 줘요</dd></dl></div>
-    <div class="foot"><span>모두의올레</span><span>6 / 16</span></div>
+    <div class="foot"><span>모두의올레</span><span>6 / 17</span></div>
   </section>
 
   <section class="slide feat" aria-label="7. 360 미리 걷기">
     <video class="ph" src="video/app-2-walk.mp4" poster="images/demo/app-walk.jpg" aria-label="시연 영상: 보도블록 길과 2퍼센트 오르막 표시가 나오는 미리 걷기 화면" muted loop preload="auto" playsinline disablepictureinpicture></video><img class="ph still" src="images/demo/app-walk.jpg" alt="">
-    <div class="tx"><span class="tag">앱 기능 2</span><h2>360 미리 걷기</h2><p class="lead">가기 전에 집에서 길을 먼저 걸어 봐요</p>
-      <dl><dt>이럴 때 써요</dt><dd>내가 갈 수 있는 길인지 미리 알고 싶을 때</dd><dt>이렇게 작동해요</dt><dd>재생을 누르면 휠체어 눈높이로 길을 따라가며, 지점마다 노면과 기울기를 보여 줘요</dd></dl></div>
-    <div class="foot"><span>모두의올레</span><span>7 / 16</span></div>
+    <div class="tx"><span class="tag star">앱 기능 2 · 핵심</span><h2>360 미리 걷기</h2><p class="lead">갈 수 있는 길인지 집에서 미리 확인해요</p>
+      <dl><dt>지금까지는</dt><dd>바닥과 오르막을 몰라, 가 봐야 알 수 있었어요</dd><dt>360으로 미리 보면</dt><dd>데크·아스팔트·흙길과 기울기를 집에서 보고, <em>갈지 말지 스스로 정해요</em></dd></dl></div>
+    <div class="foot"><span>모두의올레</span><span>7 / 17</span></div>
   </section>
 
   <section class="slide feat" aria-label="8. 도슨트 올리">
     <video class="ph" src="video/app-3-olli.mp4" poster="images/demo/app-olli.jpg" data-voice aria-label="시연 영상: 도슨트 올리가 자막과 함께 금능 해안길을 해설하는 화면" preload="auto" playsinline disablepictureinpicture></video><img class="ph still" src="images/demo/app-olli.jpg" alt="">
     <div class="tx"><span class="tag">앱 기능 3</span><h2>도슨트 올리</h2><p class="lead">올레길에 담긴 이야기를 들려줘요</p>
-      <dl><dt>이럴 때 써요</dt><dd>풍경과 길을 설명으로 듣고 싶을 때</dd><dt>이렇게 작동해요</dt><dd>"듣기"를 누르면 올리가 말하고, 같은 내용이 자막으로 나와요. 쉬운 말로도 바꿀 수 있어요</dd></dl></div>
-    <div class="foot"><span>모두의올레</span><span>8 / 16</span></div>
+      <dl><dt>이런 분께 좋아요</dt><dd>안내판을 보기 어렵거나 긴 글이 힘든 분</dd><dt>이렇게 작동해요</dt><dd>"듣기"를 누르면 올리가 말하고, 같은 내용이 자막으로 나와요. 쉬운 말로도 바꿀 수 있어요</dd></dl></div>
+    <div class="foot"><span>모두의올레</span><span>8 / 17</span></div>
   </section>
 
   <section class="slide feat" aria-label="9. 현장 AR">
     <video class="ph" src="video/app-4-ar.mp4" poster="images/demo/app-ar.jpg" aria-label="시연 영상: 외돌개 정류장이 150미터 바로 앞에 있다고 보여 주는 현장 AR 화면" muted loop preload="auto" playsinline disablepictureinpicture></video><img class="ph still" src="images/demo/app-ar.jpg" alt="">
-    <div class="tx"><span class="tag">앱 기능 4</span><h2>현장 AR</h2><p class="lead">화장실과 정류장이 어느 쪽인지 보여 줘요</p>
-      <dl><dt>이럴 때 써요</dt><dd>도착해서 주변 시설을 찾을 때</dd><dt>이렇게 작동해요</dt><dd>휴대폰을 돌리면 그 방향에 있는 시설의 이름과 거리가 화면 위에 떠요</dd></dl></div>
-    <div class="foot"><span>모두의올레</span><span>9 / 16</span></div>
+    <div class="tx"><span class="tag star">앱 기능 4 · 핵심</span><h2>현장 AR</h2><p class="lead">도착해서 헤매지 않게 방향을 보여 줘요</p>
+      <dl><dt>지금까지는</dt><dd>화장실과 주차장을 찾아 헤매다 지쳤어요</dd><dt>AR로 비춰 보면</dt><dd>화장실·주차장·카페의 방향과 거리가 보여, <em>묻지 않고 바로 찾아가요</em></dd></dl></div>
+    <div class="foot"><span>모두의올레</span><span>9 / 17</span></div>
   </section>
 
   <section class="slide feat" aria-label="10. AI 길벗">
     <video class="ph" src="video/app-5-chat.mp4" poster="images/demo/app-chat.jpg" aria-label="시연 영상: 길벗이 휠체어 구간 후보와 확인할 점을 알려 주는 화면" muted loop preload="auto" playsinline disablepictureinpicture></video><img class="ph still" src="images/demo/app-chat.jpg" alt="">
     <div class="tx"><span class="tag">앱 기능 5</span><h2>AI 길벗</h2><p class="lead">말로 물어보면 내게 맞는 구간을 찾아 줘요</p>
       <dl><dt>이럴 때 써요</dt><dd>어디로 가야 할지 모를 때</dd><dt>이렇게 작동해요</dt><dd>"서쪽에 휠체어로 갈 만한 데 있어?"라고 물으면 구간을 추천하고, 확인이 필요한 곳은 따로 표시해요</dd></dl></div>
-    <div class="foot"><span>모두의올레</span><span>10 / 16</span></div>
+    <div class="foot"><span>모두의올레</span><span>10 / 17</span></div>
   </section>
 
-  <section class="slide" aria-label="11. 안내 기준">
+  <section class="slide" aria-label="11. 우리의 강점: 360과 AR">
+    <span class="tag star">우리의 강점</span>
+    <h2>가기 전엔 360, <em>도착하면 AR</em></h2>
+    <div class="why"><h3>가기 전<b>360 미리 걷기</b></h3><h3>도착해서<b>현장 AR</b></h3>
+      <figure><img src="images/demo/why-deck.jpg" alt="앱의 360 화면: 나무 데크 길, 기울기 2퍼센트"><figcaption><b>✓ 편해요</b>데크 · 기울기 2%</figcaption></figure>
+      <figure class="y"><img src="images/demo/why-mat.jpg" alt="앱의 360 화면: 야자매트가 깔린 숲길, 7퍼센트 내리막"><figcaption><b>! 주의</b>야자매트 · 내리막 7%</figcaption></figure>
+      <figure class="r"><img src="images/demo/why-dirt.jpg" alt="앱의 360 화면: 가지 않는 흙길, 5퍼센트 내리막"><figcaption><b>✕ 어려워요</b>흙길 · 돌아가는 길 안내</figcaption></figure>
+      <figure class="a"><img src="images/demo/why-ar.jpg" alt="앱의 현장 AR 화면: 장애인 주차장과 화장실의 방향과 거리"><figcaption><b>바로 찾아요</b>방향과 거리까지</figcaption></figure></div>
+    <p class="proof">휠체어를 타는 분에게 기울기는, 갈지 말지를 정하는 중요한 정보예요</p>
+    <div class="foot"><span>모두의올레</span><span>11 / 17</span></div>
+  </section>
+
+  <section class="slide" aria-label="12. 안내 기준">
     <span class="tag">안내 기준</span>
     <h2>모르는 길은 <em>갈 수 있다고 하지 않아요</em></h2>
     <div class="two rule"><div><p class="cap3">① 기울기로 나눠요 (수동 휠체어 기준)</p>
         <div class="lv g"><b>편해요</b><span>5.6% 이하</span></div><div class="lv y"><b>주의</b><span>8.3% 이하</span></div><div class="lv r"><b>어려워요</b><span>8.3% 넘음</span></div><small>참고: 장애인등편의법 시행규칙의 1/18, 1/12 기준</small></div>
       <div><p class="cap3">② 확인한 길과 아닌 길을 나눠요</p>
         <div class="lv g"><b>확인된 구간</b><span>출처가 있는 4곳</span></div><div class="lv y"><b>확인 필요</b><span>아직 후보인 21곳</span></div><p class="say2">확인이 필요한 곳은 무엇을 확인해야 하는지도 함께 알려 줘요</p></div></div>
-    <div class="foot"><span>모두의올레</span><span>11 / 16</span></div>
+    <div class="foot"><span>모두의올레</span><span>12 / 17</span></div>
   </section>
 
-  <section class="slide" aria-label="12. 지금과 앞으로">
+  <section class="slide" aria-label="13. 지금과 앞으로">
     <span class="tag">지금과 앞으로</span>
     <h2>앞으로 <em>진짜 길 정보를 채워요</em></h2>
     <div class="cards c3 now-next">
       <div class="card"><i>📏</i><b>길 정보</b><p><small>지금</small>기울기와 바닥에<br>예시 값을 넣었어요</p><p class="to"><small>앞으로</small>공공데이터와 제보로<br>실제 값을 채워요</p></div>
       <div class="card"><i>🛣️</i><b>360 화면</b><p><small>지금</small>길을 그림으로<br>보여 줘요</p><p class="to"><small>앞으로</small>실제 거리 사진으로<br>바꿔요</p></div>
       <div class="card"><i>💬</i><b>AI 길벗</b><p><small>지금</small>정해 둔 순서로<br>묻고 답해요</p><p class="to"><small>앞으로</small>AI를 연결해<br>편하게 대화해요</p></div></div>
-    <div class="foot"><span>모두의올레</span><span>12 / 16</span></div>
+    <div class="foot"><span>모두의올레</span><span>13 / 17</span></div>
   </section>
 
-  <section class="slide" aria-label="13. 어려웠던 점과 배운 점">
+  <section class="slide" aria-label="14. 어려웠던 점과 배운 점">
     <span class="tag">어려웠던 점과 배운 점</span>
     <h2>직접 눌러 보고, <em>불편한 곳부터 고쳤어요</em></h2>
     <div class="fix"><div class="hd"><span></span><span>불편했던 점</span><span></span><span>이렇게 고쳤어요</span></div>
@@ -248,10 +268,10 @@
       <div class="row"><b>360 화면</b><p>지점을 바꿀 때마다 화면이 멈칫했어요</p><i>▶</i><p class="got">그림을 조금씩 나눠 그려 멈춤을 없앴어요</p></div>
       <div class="row"><b>올리 목소리</b><p>소리가 안 나거나 중간에 끊겼어요</p><i>▶</i><p class="got">한 문장씩 읽고, 자막도 함께 보여 줘요</p></div></div>
     <p class="lesson"><b>배운 점</b>모르는 것은 모른다고 말하는 것이 진짜 배려예요</p>
-    <div class="foot"><span>모두의올레</span><span>13 / 16</span></div>
+    <div class="foot"><span>모두의올레</span><span>14 / 17</span></div>
   </section>
 
-  <section class="slide" aria-label="14. 이렇게 도움이 돼요">
+  <section class="slide" aria-label="15. 이렇게 도움이 돼요">
     <span class="tag">이렇게 도움이 돼요</span>
     <h2>앱 하나로 <em>여행이 이렇게 달라져요</em></h2>
     <div class="gain"><b class="side">편의</b>
@@ -262,18 +282,18 @@
       <div class="card"><b>내 휠체어에 맞게</b><span>수동, 전동에 따라<br>다르게 안내해요</span></div>
       <div class="card"><b>준비를 한 번에</b><span>길, 화장실, 휠체어<br>빌리는 곳까지 찾아요</span></div>
       <div class="card"><b>누구에게나 맞게</b><span>소리, 글, 쉬운 말 중에<br>편한 것으로 봐요</span></div></div>
-    <div class="foot"><span>모두의올레</span><span>14 / 16</span></div>
+    <div class="foot"><span>모두의올레</span><span>15 / 17</span></div>
   </section>
 
-  <!-- 15장: 발표자가 직접 말하는 명언 장 -->
-  <section class="slide quote" aria-label="15. 마지막 명언">
+  <!-- 16장: 발표자가 직접 말하는 명언 장 -->
+  <section class="slide quote" aria-label="16. 마지막 명언">
     <img src="images/quote.jpg" alt="명언 옆에 놓인 흑백 인물 사진">
     <p class="ko">인생을 살아가는 데는 오직 두 가지 방법밖에 없다.<br>하나는 <b>아무것도 기적이 아닌 것처럼</b>,<br>다른 하나는 <b class="hi">모든 것이 기적인 것처럼</b> 살아가는 것이다.</p>
     <p class="en" lang="en">There are only two ways to live your life. One is as though nothing is a miracle.<br>The other is as though everything is.</p>
     <small>사진: 성공스토리</small>
   </section>
 
-  <section class="slide end" aria-label="16. 마무리">
+  <section class="slide end" aria-label="17. 마무리">
     <img class="bg" src="images/olle-hero.svg" alt="">
     <div class="say"><h1>걷고 싶은 마음이<br>길 앞에서 멈추지 않도록</h1><p class="big">쉬멍 걸으멍, 모두의올레가<br>함께 걷겠습니다</p><p class="learn">감사합니다</p></div>
     <div class="q"><svg viewBox="0 0 37 37" role="img" aria-label="모두의올레 앱 접속 QR 코드"><path fill="#fff" d="M0 0h37v37H0z"/><path fill="#0E3B43" shape-rendering="crispEdges" d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM17 6h1v1h-1zM19 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM12 11h1v1h-1zM15 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM15 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM24 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM30 12h1v1h-1zM5 13h1v1h-1zM12 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM32 13h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM5 15h1v1h-1zM6 15h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM31 15h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM21 16h1v1h-1zM23 16h1v1h-1zM27 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM32 17h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM15 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM28 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM6 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM22 19h1v1h-1zM24 19h1v1h-1zM27 19h1v1h-1zM28 19h1v1h-1zM31 19h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM7 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM25 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM9 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM30 21h1v1h-1zM32 21h1v1h-1zM4 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM13 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM30 22h1v1h-1zM4 23h1v1h-1zM7 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM17 23h1v1h-1zM19 23h1v1h-1zM22 23h1v1h-1zM24 23h1v1h-1zM27 23h1v1h-1zM31 23h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM16 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM21 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM30 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM22 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM30 25h1v1h-1zM31 25h1v1h-1zM32 25h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM16 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM31 27h1v1h-1zM32 27h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM21 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM30 28h1v1h-1zM32 28h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM12 29h1v1h-1zM14 29h1v1h-1zM16 29h1v1h-1zM18 29h1v1h-1zM19 29h1v1h-1zM29 29h1v1h-1zM30 29h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM15 30h1v1h-1zM17 30h1v1h-1zM19 30h1v1h-1zM22 30h1v1h-1zM23 30h1v1h-1zM24 30h1v1h-1zM25 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM31 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM14 31h1v1h-1zM16 31h1v1h-1zM17 31h1v1h-1zM18 31h1v1h-1zM19 31h1v1h-1zM22 31h1v1h-1zM24 31h1v1h-1zM26 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM29 31h1v1h-1zM31 31h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM18 32h1v1h-1zM19 32h1v1h-1zM20 32h1v1h-1zM21 32h1v1h-1zM23 32h1v1h-1zM26 32h1v1h-1zM27 32h1v1h-1zM30 32h1v1h-1z"/></svg>휴대폰으로 써 보세요</div>
@@ -290,16 +310,17 @@
 (function () {
   /* 대본: [장 이름, 권장 시간(초), [문장…]]. 괄호로 시작하면 읽지 않는 안내 */
   var TALK = [
-    ["다큐",127,["네, 안녕하십니까. 대단히 반갑습니다.","이번에 첫 발표를 시작하게 된 장준혁입니다.","저는 오늘 모두의올레라고, 무장애, 배리어프리를 위한 앱을 만들어 보았습니다.","먼저 영상 먼저 보겠습니다.","(\"영상 보기\"를 누르고 1분 39초 동안 말을 멈춰요)","네, 어떠셨나요?","저는 이 앱을 만들면서, 제주의 올레길을 걷고자 하는 장애가 있는 분들을 위한 눈이 되어드리고자 했습니다."]],
-    ["어떤 앱인가요",13,["이처럼 장애인들은 걷고 싶어도, 혼자서는 올레길에 나서기 어렵습니다.","모두의올레는, 장애인과 어르신이 올레길을 불편함 없이 여행하도록 돕는 무장애 여행 앱입니다."]],
+    ["다큐",117,["네, 안녕하십니까. 대단히 반갑습니다.","이번에 첫 발표를 시작하게 된 장준혁입니다.","저는 오늘 모두의올레라고, 무장애, 배리어프리를 위한 앱을 만들어 보았습니다.","먼저 영상 먼저 보겠습니다.","(\"영상 보기\"를 누르고 1분 39초 동안 말을 멈춰요. 영상이 끝나면 2장으로 넘겨요)"]],
+    ["어떤 앱인가요",23,["네, 어떠셨나요?","저는 이 앱을 만들면서, 제주의 올레길을 걷고자 하는 장애가 있는 분들을 위한 눈이 되어드리고자 했습니다.","이처럼 장애인들은 걷고 싶어도, 혼자서는 올레길에 나서기 어렵습니다.","모두의올레는, 장애인과 어르신이 올레길을 불편함 없이 여행하도록 돕는 무장애 여행 앱입니다."]],
     ["문제",10,["장애인 열 명 중 아홉 명이, 여행이 불편하다고 답했습니다.","갈 수 있는 길인지, 가 봐야 알 수 있습니다."]],
     ["문제 정의",10,["가장 큰 불편은, 이동 편의시설 부족이었습니다.","그래서 갈 수 있는 길을, 미리 알려 주는 앱을 만들었습니다."]],
-    ["해결: 다섯 가지 기능",5,["꼭 필요한 다섯 가지 기능을, 실제 화면으로 보시겠습니다."]],
+    ["해결: 다섯 가지 기능",9,["꼭 필요한 다섯 가지 기능을, 실제 화면으로 보시겠습니다.","그중에서도, 360 미리 걷기와 현장 AR을 눈여겨봐 주십시오."]],
     ["기능 1 가까운 화장실",12,["첫째, 가까운 화장실입니다.","지금 있는 곳에서 가까운 장애인 화장실을 찾아, 거리와 열려 있는지, 입구 경사로까지 알려 줍니다."]],
-    ["기능 2 360 미리 걷기",10,["둘째, 360 미리 걷기입니다.","집에서 휴대폰으로 올레길을 미리 걸어 보면서, 바닥과 기울기를 확인하는 기능입니다."]],
-    ["기능 3 도슨트 올리",19,["(올리가 먼저 말해요. 9초 동안 말을 멈춰요)","셋째, 도슨트 올리입니다.","방금처럼 올레길 이야기를 목소리와 자막, 쉬운 말로 들려주는 가상 안내원입니다."]],
-    ["기능 4 현장 AR",11,["넷째, 현장 AR입니다.","길에서 휴대폰으로 주변을 비추면, 화장실과 주차장의 방향과 거리를 화면 위에 표시해 줍니다."]],
+    ["기능 2 360 미리 걷기",17,["둘째, 360 미리 걷기입니다.","휠체어를 타는 분에게는, 계단 하나, 오르막 하나가 여행을 막습니다.","그래서 집에서 길을 미리 걸어 보며, 데크인지 흙길인지, 얼마나 가파른지 확인하고, 갈지 말지 스스로 정할 수 있습니다."]],
+    ["기능 3 도슨트 올리",23,["(올리가 먼저 말해요. 9초 동안 말을 멈춰요)","셋째, 도슨트 올리입니다.","방금처럼 올레길 이야기를 목소리와 자막, 쉬운 말로 들려주는 가상 안내원입니다.","안내판을 보기 어려운 분도, 귀로 제주를 만날 수 있습니다."]],
+    ["기능 4 현장 AR",16,["넷째, 현장 AR입니다.","도착해서 화장실을 찾아 헤매다 보면, 몸이 불편한 분은 금방 지칩니다.","휴대폰으로 주변을 비추면, 화장실과 주차장, 카페의 방향과 거리가 나타나, 바로 찾아갈 수 있습니다."]],
     ["기능 5 AI 길벗",11,["다섯째, AI 길벗입니다.","대화로 길을 찾아 주는 도우미입니다. 가고 싶은 곳을 말하면, 내게 맞는 구간을 추천해 줍니다."]],
+    ["우리의 강점: 360과 AR",24,["제가 가장 공들인 두 가지입니다.","같은 올레길도, 데크는 편하지만, 가파른 야자매트는 조심해야 하고, 흙길은 휠체어로 가기 어렵습니다.","360은 이 차이를 앉은 눈높이로 미리 보여 주고, 수동인지 전동인지에 따라 다르게 알려 줍니다.","도착하면, AR이 주차장과 화장실이 어느 쪽인지 바로 보여 줍니다."]],
     ["안내 기준",10,["틀린 안내는 오히려 위험합니다.","그래서 기울기로 길을 나누고, 확인하지 못한 곳은 갈 수 있다고 말하지 않습니다."]],
     ["지금과 앞으로",11,["보신 기능은 지금 움직이지만, 길 정보는 아직 예시입니다.","앞으로 공공데이터와 이용자 제보로, 실제 정보를 채우겠습니다."]],
     ["어려웠던 점과 배운 점",13,["가장 어려웠던 것은 정보였습니다. 확인된 휠체어 구간이 네 곳뿐이라, 모르는 길은 모른다고 표시했습니다.","솔직한 정보가 진짜 배려라는 것을 배웠습니다."]],
@@ -373,9 +394,10 @@
   /* 영상 아래 시간 막대: 네 장면을 이어 붙인 시간(0~1:39)으로 보여 주고, 끌어서 옮긴다 */
   var OFF = [], LEN = 0, cut = 0, pos = 0, drag = false, live = false; SEG.forEach(function (g) { OFF.push(LEN); LEN += g[1] - g[0]; });
   var bar = $('#bar'), pp = $('#pp'), hop = null; bar.max = Math.floor(LEN);
-  function show(p) { bar.value = p; bar.style.setProperty('--p', p / LEN * 100 + '%'); $('#bt').textContent = mm(p) + ' / ' + mm(LEN + .5); bar.setAttribute('aria-valuetext', '1분 39초 가운데 ' + Math.floor(p / 60) + '분 ' + Math.floor(p % 60) + '초'); }
+  function show(p) { bar.value = p; bar.style.setProperty('--p', p / LEN * 100 + '%'); bar.setAttribute('aria-valuetext', '1분 39초 가운데 ' + Math.floor(p / 60) + '분 ' + Math.floor(p % 60) + '초'); }
   function mark(p) { if (live === p) return; live = p; pp.textContent = p ? '❚❚' : '▶'; pp.setAttribute('aria-label', p ? '영상 멈추기' : '영상 재생'); }
   function filmStop() { clearInterval(iv); iv = 0; hop = null; dip(false); mark(false); yts.forEach(function (y, i) { if (ok[i]) try { y.pauseVideo(); } catch (e) {} }); }
+  function loud(y) { try { y.unMute(); y.setVolume(100); } catch (e) {} } // 유튜브가 전에 끈 소리를 기억하고 있어도 항상 켠다
   function film(from) {
     filmStop(); var seen = false, sought = 0, aim = -1, ran = 0, moved = 0, tries = 0;
     hop = function (p) { // 이어 붙인 시간 p초로 옮겨서 재생
@@ -383,7 +405,7 @@
       var g = SEG[k], w = g[2]; if (!ok[w]) return false;
       yts.forEach(function (y, j) { if (j !== w && ok[j]) y.pauseVideo(); });
       if (seen && k !== cut) dip(true);
-      cut = k; pos = p; sought = performance.now(); aim = g[0] + p - OFF[k]; ran = 0; moved = sought; tries = 0; screen1(w); yts[w].seekTo(aim, true); yts[w].playVideo(); show(p); return true;
+      cut = k; pos = p; sought = performance.now(); aim = g[0] + p - OFF[k]; ran = 0; moved = sought; tries = 0; screen1(w); loud(yts[w]); yts[w].seekTo(aim, true); yts[w].playVideo(); show(p); return true;
     };
     hop(from || 0);
     iv = setInterval(function () {
@@ -406,7 +428,7 @@
   bar.oninput = function () { drag = true; show(+bar.value); };
   bar.onchange = function () { drag = false; seek(+bar.value); };
   bar.onpointerup = bar.onpointercancel = function () { setTimeout(function () { drag = false; bar.blur(); }, 0); }; // 놓은 뒤에는 화살표 키가 다시 장을 넘기게
-  pp.onclick = function () { if (!hop) { seek(pos); return; } var y = yts[SEG[cut][2]]; if (live) y.pauseVideo(); else y.playVideo(); };
+  pp.onclick = function () { if (!hop) { seek(pos); return; } var y = yts[SEG[cut][2]]; if (live) y.pauseVideo(); else { loud(y); y.playVideo(); } };
   show(0);
   $('#docplay').onclick = function () { this.blur(); timer(true); film(); };
   // 유튜브 창을 누른 뒤에도 화살표 키가 듣게
