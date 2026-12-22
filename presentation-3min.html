@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>모두의올레 · 3분 발표</title>
+<style>
+  :root{--ink:#0E3B43;--sea:#1F7A74;--tang:#F5A142;--sand:#F7F5EE;--line:#D8D3C4;--sub:#44585A;--tint:#E3EEEC;--peach:#FBE3C4;--brown:#A84F08}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#0B2C32;overflow:hidden}
+  body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:var(--ink);word-break:keep-all}
+  /* 16:9 무대: 1600×900 기준으로 그리고, 창 크기에 맞춰 통째로 줄이거나 키운다 */
+  .stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0}
+  .slide{position:absolute;inset:0;background:var(--sand);padding:80px 100px;display:none;flex-direction:column;overflow:hidden}
+  .slide.on{display:flex}
+  .eyebrow{display:inline-flex;align-items:center;gap:14px;font-size:30px;font-weight:800;color:var(--brown);letter-spacing:.02em}
+  .eyebrow .t{background:var(--ink);color:#fff;border-radius:999px;padding:6px 20px;font-size:26px}
+  h1,h2{font-weight:900;letter-spacing:-.02em;line-height:1.18}
+  h2{font-size:80px;margin-top:22px}
+  .lead{font-size:42px;line-height:1.45;color:var(--sub);margin-top:28px;font-weight:600}
+  b.hl{color:var(--sea)}
+  .foot{position:absolute;left:100px;right:100px;bottom:40px;display:flex;justify-content:space-between;font-size:22px;color:#7A8A8B;font-weight:700}
+
+  /* 1. 문제 */
+  .s1{background:linear-gradient(180deg,#F7F5EE 0%,#F7F5EE 60%,#EFE7D6 100%)}
+  .qs{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:auto;margin-bottom:40px}
+  .q{background:#fff;border:3px solid var(--line);border-radius:28px;padding:30px 28px;font-size:38px;font-weight:800;display:flex;flex-direction:column;gap:12px}
+  .q i{font-style:normal;font-size:64px;line-height:1}
+  .q span{font-size:28px;font-weight:600;color:var(--sub)}
+  /* 1장 맨 위: 서비스 이름과 무장애 목적을 헤드라인으로 */
+  .s1{padding-top:56px}
+  .brand{display:flex;align-items:center;gap:48px;padding-bottom:30px;border-bottom:3px solid var(--line)}
+  .brand .txt{flex:1}
+  .brand .kick{display:inline-block;background:var(--tang);color:var(--ink);border-radius:999px;padding:8px 22px;font-size:28px;font-weight:900}
+  .brand h1{font-size:112px;line-height:1.05;margin-top:16px;letter-spacing:-.03em}
+  .brand .sl{font-size:40px;font-weight:800;color:var(--sea);margin-top:14px;line-height:1.3}
+  .brand img{width:500px;border-radius:28px;box-shadow:0 14px 36px rgba(14,59,67,.18);flex:none}
+  .prob{display:flex;align-items:baseline;gap:22px;margin-top:34px}
+  .prob .t{background:var(--ink);color:#fff;border-radius:999px;padding:6px 20px;font-size:26px;font-weight:800;flex:none;align-self:center}
+  .prob h2{font-size:54px;margin:0}
+  .s1 .lead{font-size:32px;margin-top:12px}
+  .s1 .qs{margin-bottom:56px}
+  .s1 .q{flex-direction:row;align-items:center;padding:22px 24px;font-size:34px;gap:16px}
+  .s1 .q i{font-size:50px}
+  .s1 .q div{display:flex;flex-direction:column;gap:4px}
+  .s1 .q span{font-size:24px}
+
+  /* 2. 해결 */
+  .s2{display:none;flex-direction:row;gap:60px;align-items:center}
+  .s2.on{display:flex}
+  .s2 .col{flex:1.15}
+  .s2 .pic{flex:1;display:flex;flex-direction:column;gap:20px}
+  .s2 .pic img{width:100%;border-radius:32px;box-shadow:0 20px 50px rgba(14,59,67,.2)}
+  .chips{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+  .chip{background:var(--ink);color:#fff;border-radius:999px;padding:12px 24px;font-size:30px;font-weight:800}
+  .chip.o{background:var(--tang);color:var(--ink)}
+  .cap{font-size:26px;color:var(--sub);font-weight:600;text-align:center}
+
+  /* 3. 시연 */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:auto;margin-bottom:56px}
+  .st{background:#fff;border:3px solid var(--line);border-radius:28px;padding:28px 26px 30px;display:flex;flex-direction:column;gap:14px;position:relative}
+  .st .n{width:64px;height:64px;border-radius:50%;background:var(--tang);color:var(--ink);font-size:38px;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .st b{font-size:40px;font-weight:900;line-height:1.2}
+  .st span{font-size:28px;color:var(--sub);font-weight:600;line-height:1.4}
+  .st em{font-style:normal;font-size:24px;font-weight:800;color:var(--sea);margin-top:auto}
+  .st.key{border-color:var(--sea);background:var(--tint)}
+  .go{font-size:34px;font-weight:800;color:var(--sea);margin-top:22px}
+
+  /* 3-1 ~ 3-4. 시연 장면: 왼쪽 휴대폰 캡처 + 누를 곳 표시, 오른쪽 설명과 할 말 */
+  .demo{display:none;flex-direction:row;gap:70px;align-items:center;padding:50px 100px 80px}
+  .demo.on{display:flex}
+  .phone{flex:none;width:352px;height:762px;border-radius:44px;background:#0E3B43;padding:12px;box-shadow:0 24px 60px rgba(14,59,67,.28)}
+  .scr{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#fff}
+  .scr img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+  .scr .ph{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:30px;text-align:center;background:repeating-linear-gradient(45deg,#F7F5EE 0 18px,#EFE9DC 18px 36px);color:var(--sub);font-size:22px;font-weight:700}
+  .scr .ph b{font-size:26px;color:var(--ink);word-break:break-all}
+  .scr.empty .ph{display:flex}
+  .scr.empty img{display:none}
+  /* 누를 곳: 주황 테두리 + 번호 (위치는 375×812 화면 기준 %) */
+  .tap{position:absolute;transform:translate(-50%,-50%);border:5px solid var(--tang);border-radius:18px;box-shadow:0 0 0 5px rgba(245,161,66,.35);pointer-events:none}
+  .tap i{position:absolute;right:10px;top:-26px;width:44px;height:44px;border-radius:50%;background:var(--tang);color:var(--ink);font:900 26px/44px "Malgun Gothic",sans-serif;font-style:normal;text-align:center;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+  .tap.tl i{right:auto;left:10px}
+  .demo .info{flex:1;display:flex;flex-direction:column}
+  .demo h2{font-size:64px;margin-top:18px}
+  .press{list-style:none;margin-top:26px;display:flex;flex-direction:column;gap:12px}
+  .press li{display:flex;align-items:center;gap:16px;font-size:34px;font-weight:800}
+  .press li i{flex:none;width:50px;height:50px;border-radius:50%;background:var(--tang);color:var(--ink);font-style:normal;font-weight:900;font-size:28px;display:flex;align-items:center;justify-content:center}
+  .see{font-size:30px;line-height:1.5;color:var(--sub);font-weight:600;margin-top:22px}
+  .see b{color:var(--sea)}
+  .say{margin-top:26px;background:var(--ink);color:#fff;border-radius:26px;padding:24px 30px;font-size:30px;line-height:1.5;font-weight:700}
+  .say small{display:block;font-size:22px;color:var(--tang);font-weight:900;margin-bottom:6px;letter-spacing:.04em}
+
+  /* 4. 배운 점 */
+  .ls{display:flex;flex-direction:column;gap:22px;margin-top:auto;margin-bottom:60px}
+  .l{display:flex;align-items:center;gap:30px;background:#fff;border-radius:28px;padding:26px 36px;border-left:14px solid var(--sea)}
+  .l i{font-style:normal;font-size:56px}
+  .l b{font-size:42px;font-weight:900;min-width:420px}
+  .l span{font-size:32px;color:var(--sub);font-weight:600;line-height:1.4}
+
+  /* 5. 마무리 */
+  .s5{background:var(--ink);color:#fff;justify-content:center;align-items:center;text-align:center}
+  .s5 img{width:760px;border-radius:32px;margin-bottom:46px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .s5 h2{font-size:104px;margin:0;color:#fff}
+  .s5 .lead{color:#CFE6EA;margin-top:24px}
+  .s5 .next{display:inline-block;margin-top:34px;background:var(--tang);color:var(--ink);border-radius:999px;padding:16px 36px;font-size:34px;font-weight:900}
+  .s5 .foot{color:#8FB5B8}
+
+  .hint{position:fixed;right:18px;bottom:14px;color:#8FB5B8;font:600 14px/1.4 "Malgun Gothic",sans-serif;opacity:.8}
+  @media print{.hint{display:none}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+
+  <section class="slide s1 on" aria-label="1. 문제">
+    <div class="brand">
+      <div class="txt">
+        <span class="kick">♿ 제주 올레길 무장애 AI 여행</span>
+        <h1>모두의올레</h1>
+        <p class="sl">장애인과 이동약자도 불편 없이 걷는 올레길</p>
+      </div>
+      <img src="images/olle-hero.svg" alt="한라산과 바다 아래 굽이진 올레길을 휠체어 여행자와 동행이 함께 걷는 그림">
+    </div>
+    <div class="prob"><span class="t">문제</span><h2>가 보기 전엔 알 수 없는 올레길</h2></div>
+    <p class="lead">휠체어·보행보조 여행자는 필요한 정보가 흩어져 있어 <b class="hl">갈 수 있는지 미리 판단할 수 없어요.</b></p>
+    <div class="qs">
+      <div class="q"><i>⛰️</i><div>경사<span>얼마나 가파른지</span></div></div>
+      <div class="q"><i>🪨</i><div>노면<span>데크·흙길·돌길</span></div></div>
+      <div class="q"><i>🪜</i><div>계단·턱<span>지나갈 수 있는지</span></div></div>
+      <div class="q"><i>🚻</i><div>화장실<span>장애인 화장실</span></div></div>
+    </div>
+    <div class="foot"><span>모두의올레</span><span>1 / 9</span></div>
+  </section>
+
+  <section class="slide s2" aria-label="2. 해결">
+    <div class="col">
+      <span class="eyebrow"><span class="t">해결</span>모두의올레</span>
+      <h2 style="font-size:72px">AI 길벗과 함께<br>미리 걷는 올레길</h2>
+      <p class="lead" style="font-size:38px">내 이동 방식에 맞춰 <b class="hl">코스와 화장실을 골라 주고,</b> 가기 전에 길을 직접 확인해요.</p>
+      <div class="chips">
+        <span class="chip">AI 길벗</span>
+        <span class="chip o">360 미리 걷기</span>
+        <span class="chip">노면·기울기 판단</span>
+        <span class="chip o">도슨트 올리</span>
+        <span class="chip">현장 AR</span>
+      </div>
+    </div>
+    <div class="pic">
+      <img src="images/olle-hero.svg" alt="한라산과 바다 아래 굽이진 올레길을 휠체어 여행자와 동행이 함께 걷는 그림">
+      <p class="cap">모바일 앱 + 카카오톡 챗봇</p>
+    </div>
+    <div class="foot"><span>모두의올레</span><span>2 / 9</span></div>
+  </section>
+
+  <section class="slide s3" aria-label="3. 시연">
+    <span class="eyebrow"><span class="t">시연</span>moduui-olle.vercel.app</span>
+    <h2>직접 걸어 볼게요</h2>
+    <p class="go">휠체어로 다니는 여행자가 되어 앱을 따라가요 →</p>
+    <div class="steps">
+      <div class="st"><span class="n">1</span><b>휠체어 선택</b><span>첫 화면에서 내 이동 방식 고르기</span><em>10초</em></div>
+      <div class="st"><span class="n">2</span><b>길벗에게 묻기</b><span>"가까운 화장실 어디야?"</span><em>15초</em></div>
+      <div class="st key"><span class="n">3</span><b>금능 360<br>미리 걷기</b><span>지점마다 노면·기울기 판정과 올리 해설</span><em>30초</em></div>
+      <div class="st key"><span class="n">4</span><b>외돌개 현장 AR</b><span>주차장·정류장 방향과 거리</span><em>20초</em></div>
+    </div>
+    <div class="foot"><span>모두의올레</span><span>3 / 9</span></div>
+  </section>
+
+  <!-- 시연 장면 4장. 사진은 images/demo/ 에 아래 이름으로 넣으면 바로 보여요 (휴대폰 화면 375×812 캡처, 맨 위에서 찍기) -->
+  <section class="slide demo" aria-label="시연 1. 내 이동 방식 고르기">
+    <div class="phone"><div class="scr" data-shot="images/demo/demo-1-start.png">
+      <img alt="첫 화면: 로그인 없이 쓰기와 이동 방식 고르기">
+      <div class="ph">사진 넣을 자리<b>images/demo/demo-1-start.png</b>첫 화면 (혼저옵서예)</div>
+      <span class="tap" style="left:29.5%;top:32.1%;width:40.9%;height:7.4%"><i>1</i></span>
+      <span class="tap tl" style="left:50%;top:95.6%;width:91%;height:6.4%"><i>2</i></span>
+    </div></div>
+    <div class="info">
+      <span class="eyebrow"><span class="t">시연 1 / 4</span>10초</span>
+      <h2>내 이동 방식 고르기</h2>
+      <ol class="press"><li><i>1</i>로그인 없이 쓰기</li><li><i>2</i>이렇게 시작할게요</li></ol>
+      <p class="see">"휠체어로 다녀요"는 처음부터 골라져 있어요. 시작하면 홈이 <b>내 이동 방식: 휠체어</b>에 맞춰져요.</p>
+      <p class="say"><small>할 말</small>휠체어로 다니는 여행자가 되어 볼게요. 로그인 없이 바로 시작합니다.</p>
+    </div>
+    <div class="foot"><span>모두의올레</span><span>4 / 9</span></div>
+  </section>
+
+  <section class="slide demo" aria-label="시연 2. 길벗에게 화장실 묻기">
+    <div class="phone"><div class="scr" data-shot="images/demo/demo-2-home.png">
+      <img alt="홈 화면: 가까운 화장실 버튼">
+      <div class="ph">사진 넣을 자리<b>images/demo/demo-2-home.png</b>홈 화면</div>
+      <span class="tap" style="left:27%;top:71.1%;width:45.4%;height:17.3%"><i>1</i></span>
+    </div></div>
+    <div class="info">
+      <span class="eyebrow"><span class="t">시연 2 / 4</span>15초</span>
+      <h2>길벗에게 화장실 묻기</h2>
+      <ol class="press"><li><i>1</i>가까운 화장실</li></ol>
+      <p class="see">누르면 길벗에게 "근처 화장실"이 자동으로 물어져요. 답: <b>"350m 앞에 장애인 화장실이 있어요. 지금 열려 있고, 입구에 경사로가 있어요."</b></p>
+      <p class="say"><small>할 말</small>가장 급한 건 화장실이죠. 버튼 하나로 길벗이 삼백오십 미터 앞 장애인 화장실을 알려 줍니다. 입구에 경사로도 있대요.</p>
+    </div>
+    <div class="foot"><span>모두의올레</span><span>5 / 9</span></div>
+  </section>
+
+  <section class="slide demo" aria-label="시연 3. 금능 360 미리 걷기">
+    <div class="phone"><div class="scr" data-shot="images/demo/demo-3-walk.png">
+      <img alt="금능 해안길 360 미리 걷기 화면: 재생 버튼">
+      <div class="ph">사진 넣을 자리<b>images/demo/demo-3-walk.png</b>금능 해안길 360 미리 걷기</div>
+      <span class="tap" style="left:36.1%;top:67.9%;width:27.8%;height:7.9%"><i>1</i></span>
+    </div></div>
+    <div class="info">
+      <span class="eyebrow"><span class="t">시연 3 / 4</span>20초</span>
+      <h2>금능 360 미리 걷기</h2>
+      <ol class="press"><li><i>1</i>▶ 재생</li></ol>
+      <p class="see">앉은 눈높이로 길을 따라 앞으로 가요. 지점마다 <b>노면·기울기를 휠체어 기준으로 판정</b>하고, 도슨트 올리가 해설해요.</p>
+      <p class="say"><small>할 말</small>가기 전에 길을 미리 걸어 봅니다. 지점마다 노면과 기울기를 휠체어 기준으로 알려 주고, 올리가 해설해 줍니다.</p>
+    </div>
+    <div class="foot"><span>모두의올레</span><span>6 / 9</span></div>
+  </section>
+
+  <section class="slide demo" aria-label="시연 4. 외돌개 현장 AR">
+    <div class="phone"><div class="scr" data-shot="images/demo/demo-4-ar.png">
+      <img alt="외돌개 전망 산책로 현장 AR 화면: 보는 방향 막대">
+      <div class="ph">사진 넣을 자리<b>images/demo/demo-4-ar.png</b>외돌개 전망 산책로 현장 AR</div>
+      <span class="tap" style="left:58.8%;top:76.7%;width:74.9%;height:7.4%"><i>1</i></span>
+    </div></div>
+    <div class="info">
+      <span class="eyebrow"><span class="t">시연 4 / 4</span>15초</span>
+      <h2>외돌개 현장 AR</h2>
+      <ol class="press"><li><i>1</i>보는 방향 막대를 좌우로 밀기</li></ol>
+      <p class="see">방향을 돌리면 <b>정류장(약 150m)·편의점(약 160m)</b> 표시가 따라 움직여요. 카메라는 켜지 않고 예시 풍경으로 보여 줘요.</p>
+      <p class="say"><small>할 말</small>현장에서는 에이알로 봅니다. 정류장과 가게가 어느 쪽, 몇 미터인지 바로 보입니다.</p>
+    </div>
+    <div class="foot"><span>모두의올레</span><span>7 / 9</span></div>
+  </section>
+
+  <section class="slide s4" aria-label="4. 배운 점">
+    <span class="eyebrow"><span class="t">배운 점</span>만들면서 알게 된 것</span>
+    <h2>기능보다 정직한 정보가 먼저</h2>
+    <div class="ls">
+      <div class="l"><i>🏷️</i><b>정직하게 표시</b><span>예시이거나 확인이 필요한 정보는<br>그렇다고 분명히 적었어요</span></div>
+      <div class="l"><i>♿</i><b>접근성은 처음부터</b><span>큰 글씨, 소리로 듣기, 쉬운 말을<br>나중이 아니라 처음부터 넣었어요</span></div>
+      <div class="l"><i>📱</i><b>휴대폰에서 끊김 없이</b><span>현장에서 쓰는 앱이라<br>렉 없이 도는 것이 곧 기능이었어요</span></div>
+    </div>
+    <div class="foot"><span>모두의올레</span><span>8 / 9</span></div>
+  </section>
+
+  <section class="slide s5" aria-label="5. 마무리">
+    <img src="images/olle-hero.svg" alt="">
+    <h2>쉬멍 걸으멍, 모두의 올레</h2>
+    <p class="lead">누구나 쉬어 가며 걷는 올레길을 만들어요.</p>
+    <span class="next">다음 단계: 실제 촬영·실측 데이터로</span>
+    <div class="foot"><span>모두의올레</span><span>9 / 9</span></div>
+  </section>
+
+</div>
+<div class="hint" id="hint">← → 로 넘기기 · F 전체 화면</div>
+<script>
+(function () {
+  var slides = [].slice.call(document.querySelectorAll('.slide')), i = 0, stage = document.getElementById('stage');
+  function fit() { // 창 크기와 상관없이 16:9를 지키며 가운데에 꽉 차게
+    var s = Math.min(innerWidth / 1600, innerHeight / 900);
+    stage.style.transform = 'scale(' + s + ') translate(-50%,-50%)';
+  }
+  function go(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (el, k) { el.classList.toggle('on', k === i); });
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+  addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(i + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(i - 1); }
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(slides.length - 1);
+    else if (e.key === 'f' || e.key === 'F') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); }
+  });
+  [].forEach.call(document.querySelectorAll(".scr[data-shot]"), function (s) { var im = s.querySelector("img"); im.onerror = function () { s.classList.add("empty"); }; im.src = s.getAttribute("data-shot"); });
+  addEventListener('resize', fit); fit();
+  setTimeout(function () { document.getElementById('hint').style.opacity = 0; }, 4000);
+  go((parseInt(location.hash.slice(1), 10) || 1) - 1);
+})();
+</script>
+</body>
+</html>
