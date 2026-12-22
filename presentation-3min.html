@@ -108,15 +108,12 @@
   .ctl button{cursor:pointer}.ctl button:hover{background:var(--sea)}.ctl button[aria-pressed=true]{background:var(--tang);color:var(--ink)}
   .idle .ctl{opacity:0;pointer-events:none}.idle .ctl:focus-within{opacity:1;pointer-events:auto}.idle{cursor:none}
   .ctl button:focus-visible,.docplay:focus-visible,.ctl button:focus{outline:4px solid var(--tang);outline-offset:3px}
-  .scr{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;background:#FBF6E8;color:var(--ink);border-top:6px solid var(--tang);padding:12px 26px 20px;max-height:50vh;overflow:auto}
-  .script .scr{display:block}.scr small{display:flex;align-items:center;min-height:46px;padding-right:260px;font-size:16px;font-weight:800;color:var(--brown)}
-  .scr p{font-size:clamp(18px,1.9vw,30px);line-height:1.5;font-weight:700;margin-top:4px}
-  .scr em{font-style:normal;color:#5E6F70;font-weight:600}.scr .now{background:var(--peach);border-radius:6px}
+
   /* PDF: 16장 */
   @page{size:1600px 900px;margin:0}
   @media print{
     html,body{background:#fff;overflow:visible;height:auto}
-    .ctl,.scr,.docplay,.yt,.seek,video.ph{display:none!important}
+    .ctl,.docplay,.yt,.seek,video.ph{display:none!important}
     .stage{position:static;transform:none!important;height:auto}
     .slide{display:flex!important;position:relative;inset:auto;width:1600px;height:900px;break-after:page}
     .slide:last-child{break-after:auto}
@@ -285,10 +282,9 @@
 
 
 </div>
-<div class="scr" id="scr" aria-label="대본"><small></small><p></p></div>
 <div class="ctl" id="ctl">
   <button id="tim" type="button" aria-pressed="false" title="누르면 시작하고 멈춰요. R 키를 누르면 0부터">타이머 0:00</button>
-  <button id="bs" type="button" aria-pressed="false">대본</button>
+  <button id="bs" type="button" title="나만 보는 창이 새로 열려요">대본</button>
 </div>
 <script>
 (function () {
@@ -314,7 +310,7 @@
   var TOTAL = TALK.reduce(function (a, x) { return a + x[1]; }, 0);
   var $ = function (s) { return document.querySelector(s); }, stage = $('#stage'), body = document.body;
   var slides = [].slice.call(document.querySelectorAll('.slide')), i = 0, win = null;
-  function fit() { var H = innerHeight - (body.classList.contains('script') ? $('#scr').offsetHeight : 0); stage.style.top = H / 2 + 'px'; $('#ctl').style.bottom = H < innerHeight ? innerHeight - H - 64 + 'px' : ''; /* 대본을 열면 단추는 대본 제목 줄 오른쪽으로 */ stage.style.transform = 'scale(' + Math.min(innerWidth / 1600, H / 900) + ') translate(-50%,-50%)'; }
+  function fit() { stage.style.transform = 'scale(' + Math.min(innerWidth / 1600, innerHeight / 900) + ') translate(-50%,-50%)'; }
   addEventListener('resize', fit);
 
   /* 타이머 */
@@ -343,15 +339,15 @@
   function notes() {
     var a = startAt(i);
     var head = (i + 1) + '장 ' + TALK[i][0] + ' · ' + TALK[i][1] + '초 (' + mm(a) + ' ~ ' + mm(a + TALK[i][1]) + ')';
-    $('#scr small').textContent = head; text($('#scr p')); fit();
     if (!win || win.closed || !win.document.getElementById('s')) return; var d = win.document;
     d.getElementById('h').textContent = head; text(d.getElementById('s'));
     var N = TALK[i + 1]; d.getElementById('x').textContent = N ? '다음 ' + (i + 2) + '장 ' + N[0] + ': ' + N[2][0] : '마지막 장이에요';
   }
-  function script(on) { body.classList.toggle('script', on); $('#bs').setAttribute('aria-pressed', body.classList.contains('script')); notes(); }
+  /* 대본은 발표 화면에 절대 띄우지 않는다. 새 창이 막히면 단추에 안내만 잠깐 보여 준다 */
+  function blocked() { var b = $('#bs'); b.textContent = '팝업을 허용해 주세요'; setTimeout(function () { b.textContent = '대본'; }, 5000); }
   function presenter() {
     win = window.open('', 'olleTalk', 'width=860,height=680');
-    if (!win) { script(true); return; } // 새 창이 막히면 화면 아래 대본으로
+    if (!win) { blocked(); return; }
     var d = win.document; d.title = '모두의올레 발표창'; d.documentElement.lang = 'ko';
     d.head.innerHTML = '<style>*{box-sizing:border-box}body{margin:0;padding:22px 28px;background:#FBF6E8;color:#0E3B43;font:700 32px/1.6 "Malgun Gothic",sans-serif;word-break:keep-all}.top{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}#c{font-size:64px;line-height:1;font-weight:900;font-variant-numeric:tabular-nums}.top small{font-size:22px;color:#44585A}#pace{margin-left:auto;font-size:21px;color:#A84F08}.gauge{height:14px;border-radius:9px;background:#E3DCC8;margin:14px 0 4px;overflow:hidden}#fill{height:100%;width:0;background:#1F7A74}#left{font-size:22px;color:#1F7A74}#left.over{color:#B3402A}#h{font-size:21px;color:#A84F08;margin-top:16px}#s{margin:6px 0 0}#s em{font-style:normal;color:#5E6F70;font-weight:600}#x{font-size:20px;line-height:1.5;color:#5E6F70;border-top:2px solid #DDD5BF;margin-top:22px;padding-top:12px}.b{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}button{font:800 18px/1 "Malgun Gothic",sans-serif;min-height:48px;padding:0 18px;border:0;border-radius:12px;background:#0E3B43;color:#fff;cursor:pointer}button:focus-visible{outline:4px solid #F5A142;outline-offset:2px}</style>';
     d.body.innerHTML = '<div class="top"><b id="c">0:00</b><small>/ ' + mm(TOTAL) + '</small><span id="pace"></span></div><div class="gauge"><div id="fill"></div></div><div id="left"></div><div id="h"></div><p id="s"></p><div id="x"></div><div class="b"><button id="pv">◀ 이전</button><button id="nx">다음 ▶</button><button id="go"></button><button id="rs">0부터 다시 (R)</button></div>';
@@ -361,7 +357,7 @@
   }
   function full() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function () {}); }
   setInterval(clock, 250);
-  var idle; function wake() { body.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(function () { if (!body.classList.contains('script')) body.classList.add('idle'); }, 3000); }
+  var idle; function wake() { body.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(function () { body.classList.add('idle'); }, 3000); }
   ['mousemove', 'pointerdown', 'keydown'].forEach(function (e) { addEventListener(e, wake, true); }); wake();
 
   /* 1장 다큐: KCTV 세 장면(초)에 이어 시각장애인 아빠와 딸 영상을 재생. 재생창 두 개를 미리 불러 두고 바꿔 보여 준다 */
@@ -435,12 +431,12 @@
     var d = press ? 1 : { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[k];
     if (d) { e.preventDefault(); move(d); } else if (k === 'Home') go(0); else if (k === 'End') go(slides.length - 1);
     else if (e.repeat) return; // 글자 키는 한글 자판이어도 듣게 자리로 구분한다
-    else if (c === 'KeyF') full(); else if (c === 'KeyS') script(); else if (c === 'KeyP') presenter(); else if (c === 'KeyT') timer(!since); else if (c === 'KeyR') reset();
+    else if (c === 'KeyF') full(); else if (c === 'KeyS' || c === 'KeyP') presenter(); else if (c === 'KeyT') timer(!since); else if (c === 'KeyR') reset();
   }
   addEventListener('keydown', key, true);
-  [['tim', function () { timer(!since); }], ['bs', function () { script(); }]].forEach(function (b) { $('#' + b[0]).onclick = function () { this.blur(); b[1](); }; });
+  [['tim', function () { timer(!since); }], ['bs', presenter]].forEach(function (b) { $('#' + b[0]).onclick = function () { this.blur(); b[1](); }; });
 
-  var h = parseInt(location.hash.slice(1), 10) || 1; go(h - 1);
+  fit(); var h = parseInt(location.hash.slice(1), 10) || 1; go(h - 1);
 })();
 </script>
 </body>
