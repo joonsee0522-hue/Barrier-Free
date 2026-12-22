@@ -461,6 +461,8 @@
   }
   function paintAR() {
     var items = arItems(), st = $('#arstage'), W = st.clientWidth, H = st.clientHeight, FOV = window.OLLE_AR_FOV ? OLLE_AR_FOV() : 60;
+    // 화면이 아직 안 보이면 폭이 0이라 표시가 왼쪽에 몰린다 → 보인 다음에 그린다
+    if (!W) { $('#a-labels').innerHTML = ''; if (/^#ar\//.test(location.hash)) requestAnimationFrame(paintAR); return; }
     var lab = $('#a-labels'); lab.innerHTML = '';
     var nm = ['북', '북동', '동', '남동', '남', '남서', '서', '북서'][Math.round(A.head / 45) % 8];
     $('#a-dir').textContent = nm + ' ' + Math.round(A.head) + '°' + (A.compass ? ' · 나침반' : '');

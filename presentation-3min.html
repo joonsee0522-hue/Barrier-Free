@@ -128,11 +128,19 @@
   .chip.cuehl{border-radius:999px}
   @media (prefers-reduced-motion:reduce){.stage.auto .tap.cue,.stage.auto .down.cue{animation:none}}
   .hint{position:fixed;right:18px;bottom:14px;color:#8FB5B8;font:600 14px/1.4 "Malgun Gothic",sans-serif;opacity:.8}
+  /* 시연 화면: 실제 앱이 작동하는 녹화 영상. 못 틀면 사진과 누를 곳 표시가 대신 보인다 */
+  .scr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:none}
+  .scr.live video{display:block}
+  .scr.live .tap,.scr.live .down{opacity:0!important}
+  .vlink{display:none;align-self:flex-start;margin-top:22px;background:var(--tang);color:var(--ink);border-radius:999px;padding:14px 30px;font-size:30px;font-weight:900;text-decoration:none}
   /* PDF로 저장(인쇄)할 때: 9장을 한 장씩 16:9 페이지로 */
   @page{size:1600px 900px;margin:0}
   @media print{
     html,body{background:#fff;overflow:visible;height:auto}
     .hint,.play,.cap2{display:none!important}
+    .scr video{display:none!important}
+    .scr.live .tap,.scr.live .down{opacity:1!important}
+    .vlink{display:inline-block}
     .stage{position:static;transform:none!important;width:1600px;height:auto}
     .slide,.s2,.demo{display:flex!important;position:relative;inset:auto;width:1600px;height:900px;break-after:page;page-break-after:always}
     .slide:last-child{break-after:auto}
@@ -190,6 +198,7 @@
     <span class="eyebrow"><span class="t">시연</span>moduui-olle.vercel.app</span>
     <h2>직접 걸어 볼게요</h2>
     <p class="go">휠체어로 다니는 여행자가 되어 앱을 따라가요 →</p>
+    <a class="vlink" href="https://moduui-olle.vercel.app/video/moduui-olle-3min.mp4">▶ 발표 영상 전체 보기</a>
     <div class="steps">
       <div class="st"><span class="n">1</span><b>휠체어 선택</b><span>첫 화면에서 내 이동 방식 고르기</span><em>10초</em></div>
       <div class="st"><span class="n">2</span><b>길벗에게 묻기</b><span>홈의 "가까운 화장실" 버튼</span><em>15초</em></div>
@@ -202,6 +211,7 @@
   <!-- 시연 장면 4장. 사진은 images/demo/ 에 아래 이름으로 넣으면 바로 보여요 (휴대폰 화면 375×812 캡처, 맨 위에서 찍기) -->
   <section class="slide demo" aria-label="시연 1. 내 이동 방식 고르기">
     <div class="phone"><div class="scr" data-shot="images/demo/demo-1-start.png">
+      <video src="video/demo-1-start.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
       <img alt="첫 화면: 로그인 없이 쓰기와 이동 방식 고르기">
       <div class="ph">사진 넣을 자리<b>images/demo/demo-1-start.png</b>첫 화면 (혼저옵서예)</div>
       <span class="tap" style="left:29.6%;top:44.8%;width:40.7%;height:7.3%"><i>1</i></span>
@@ -213,12 +223,14 @@
       <ol class="press"><li><i>1</i>로그인 없이 쓰기</li><li><i>2</i>아래로 내려 이렇게 시작할게요</li></ol>
       <p class="see">"휠체어로 다녀요"는 처음부터 골라져 있어요. 시작하면 홈이 <b>내 이동 방식: 휠체어</b>에 맞춰져요.</p>
       <p class="say"><small>할 말</small>휠체어로 다니는 여행자가 되어 볼게요. 로그인 없이 바로 시작합니다.</p>
+      <a class="vlink" href="https://moduui-olle.vercel.app/video/demo-1-start.mp4">▶ 작동 영상 보기</a>
     </div>
     <div class="foot"><span>모두의올레</span><span>4 / 9</span></div>
   </section>
 
   <section class="slide demo" aria-label="시연 2. 길벗에게 화장실 묻기">
     <div class="phone"><div class="scr" data-shot="images/demo/demo-2-home.png">
+      <video src="video/demo-2-toilet.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
       <img alt="홈 화면: 가까운 화장실 버튼">
       <div class="ph">사진 넣을 자리<b>images/demo/demo-2-home.png</b>홈 화면</div>
       <span class="tap" style="left:27%;top:71.1%;width:45.4%;height:17.3%"><i>1</i></span>
@@ -229,12 +241,14 @@
       <ol class="press"><li><i>1</i>가까운 화장실</li></ol>
       <p class="see">누르면 길벗에게 "근처 화장실"이 자동으로 물어져요. 답: <b>"350m 앞에 장애인 화장실이 있어요. 지금 열려 있고, 입구에 경사로가 있어요."</b></p>
       <p class="say"><small>할 말</small>가장 급한 건 화장실이죠. 버튼 하나로 길벗이 삼백오십 미터 앞 장애인 화장실을 알려 줍니다. 입구에 경사로도 있대요.</p>
+      <a class="vlink" href="https://moduui-olle.vercel.app/video/demo-2-toilet.mp4">▶ 작동 영상 보기</a>
     </div>
     <div class="foot"><span>모두의올레</span><span>5 / 9</span></div>
   </section>
 
   <section class="slide demo" aria-label="시연 3. 금능 360 미리 걷기">
     <div class="phone"><div class="scr" data-shot="images/demo/demo-3-walk.png">
+      <video src="video/demo-3-walk.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
       <img alt="금능 해안길 360 미리 걷기 화면: 재생 버튼">
       <div class="ph">사진 넣을 자리<b>images/demo/demo-3-walk.png</b>금능 해안길 360 미리 걷기</div>
       <span class="tap" style="left:36.1%;top:67.9%;width:27.8%;height:7.9%"><i>1</i></span>
@@ -245,12 +259,14 @@
       <ol class="press"><li><i>1</i>▶ 재생</li></ol>
       <p class="see">앉은 눈높이로 길을 따라 앞으로 가요. 지점마다 <b>노면·기울기를 휠체어 기준으로 판정</b>하고, 도슨트 올리가 해설해요.</p>
       <p class="say"><small>할 말</small>가기 전에 길을 미리 걸어 봅니다. 지점마다 노면과 기울기를 휠체어 기준으로 알려 주고, 올리가 해설해 줍니다.</p>
+      <a class="vlink" href="https://moduui-olle.vercel.app/video/demo-3-walk.mp4">▶ 작동 영상 보기</a>
     </div>
     <div class="foot"><span>모두의올레</span><span>6 / 9</span></div>
   </section>
 
   <section class="slide demo" aria-label="시연 4. 외돌개 현장 AR">
     <div class="phone"><div class="scr" data-shot="images/demo/demo-4-ar.png">
+      <video src="video/demo-4-ar.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
       <img alt="외돌개 전망 산책로 현장 AR 화면: 보는 방향 막대">
       <div class="ph">사진 넣을 자리<b>images/demo/demo-4-ar.png</b>외돌개 전망 산책로 현장 AR</div>
       <span class="tap" style="left:58.8%;top:76.7%;width:74.9%;height:7.4%"><i>1</i></span>
@@ -261,6 +277,7 @@
       <ol class="press"><li><i>1</i>보는 방향 막대를 좌우로 밀기</li></ol>
       <p class="see">방향을 돌리면 <b>정류장(약 150m)·편의점(약 160m)</b> 표시가 따라 움직여요. 카메라는 켜지 않고 예시 풍경으로 보여 줘요.</p>
       <p class="say"><small>할 말</small>현장에서는 에이알로 봅니다. 정류장과 가게가 어느 쪽, 몇 미터인지 바로 보입니다.</p>
+      <a class="vlink" href="https://moduui-olle.vercel.app/video/demo-4-ar.mp4">▶ 작동 영상 보기</a>
     </div>
     <div class="foot"><span>모두의올레</span><span>7 / 9</span></div>
   </section>
@@ -296,9 +313,16 @@
     stage.style.transform = 'scale(' + s + ') translate(-50%,-50%)';
   }
   function go(n) {
-    i = Math.max(0, Math.min(slides.length - 1, n));
+    var was = i; i = Math.max(0, Math.min(slides.length - 1, n));
     slides.forEach(function (el, k) { el.classList.toggle('on', k === i); });
     history.replaceState(null, '', '#' + (i + 1));
+    [].forEach.call(document.querySelectorAll('.scr video'), function (v) {
+      var s = v.parentNode; if (!slides[i].contains(v)) { v.pause(); return; }
+      if (was === i && !v.paused) return;
+      if (/[?&]render=/.test(location.search)) { s.classList.add('live'); return; }
+      v.loop = !stage.classList.contains('auto'); v.onplaying = function () { s.classList.add('live'); }; v.onerror = function () { s.classList.remove('live'); };
+      v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {});
+    });
   }
   addEventListener('keydown', function (e) {
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(i + 1); }
@@ -323,10 +347,10 @@
       cue: [[0, '.chips .chip:nth-child(2)'], [.27, '.chips .chip:nth-child(3)'], [.52, '.chips .chip:nth-child(4)'], [.75, '.chips .chip:nth-child(5)']] },
     { s: 3, len: 2.4, t: '직접 걸어 보겠습니다.', cue: [[0, '.steps']] },
     // 시연 장면: 말하는 내용에 맞춰 누를 곳 표시가 번호 순서대로 나타난다
-    { s: 4, len: 6.3, t: '휠체어로 다니는 여행자가 되어 볼게요. 로그인 없이 바로 시작합니다.', cue: [[.05, '.tap:nth-of-type(1)'], [.55, '.down']] },
-    { s: 5, len: 11, t: '가장 급한 건 화장실이죠. 버튼 하나로 길벗이 삼백오십 미터 앞 장애인 화장실을 알려 줍니다. 입구에 경사로도 있대요.', cue: [[.22, '.tap'], [.45, '.see']] },
-    { s: 6, len: 9.4, t: '가기 전에 길을 미리 걸어 봅니다. 지점마다 노면과 기울기를 휠체어 기준으로 알려 주고, 올리가 해설해 줍니다.', cue: [[.05, '.tap'], [.4, '.see']] },
-    { s: 7, len: 7.9, t: '현장에서는 에이알로 봅니다. 정류장과 가게가 어느 쪽, 몇 미터인지 바로 보입니다.', cue: [[.2, '.tap'], [.45, '.see']] },
+    { s: 4, len: 6.3, clip: 10, t: '휠체어로 다니는 여행자가 되어 볼게요. 로그인 없이 바로 시작합니다.', cue: [[.05, '.tap:nth-of-type(1)'], [.55, '.down']] },
+    { s: 5, len: 11, clip: 13, t: '가장 급한 건 화장실이죠. 버튼 하나로 길벗이 삼백오십 미터 앞 장애인 화장실을 알려 줍니다. 입구에 경사로도 있대요.', cue: [[.22, '.tap'], [.45, '.see']] },
+    { s: 6, len: 9.4, clip: 20, t: '가기 전에 길을 미리 걸어 봅니다. 지점마다 노면과 기울기를 휠체어 기준으로 알려 주고, 올리가 해설해 줍니다.', cue: [[.05, '.tap'], [.4, '.see']] },
+    { s: 7, len: 7.9, clip: 13, t: '현장에서는 에이알로 봅니다. 정류장과 가게가 어느 쪽, 몇 미터인지 바로 보입니다.', cue: [[.2, '.tap'], [.45, '.see']] },
     { s: 8, len: 10, t: '만들면서 배운 점은, 기능보다 정직한 정보가 먼저라는 것입니다. 예시 정보는 예시라고 분명히 적었습니다.', cue: [[0, '.s4 h2'], [.55, '.ls .l:nth-child(1)']] },
     { s: 8, len: 6.7, t: '접근성은 처음부터 넣었고, 휴대폰에서 끊김 없이 돌도록 다듬었습니다.', cue: [[0, '.ls .l:nth-child(2)'], [.45, '.ls .l:nth-child(3)']] },
     { s: 9, len: 9.5, t: '다음은 실제 촬영과 실측 데이터로 바꾸는 것입니다. 쉬멍 걸으멍, 모두의 올레. 감사합니다.', cue: [[0, '.s5 .next'], [.5, '.s5 h2']] }
@@ -346,7 +370,7 @@
   function line(n) {
     if (!P.on) return;
     if (n >= LINES.length) { P.timers.push(setTimeout(stopPlay, 1500)); return; }
-    var L = LINES[n], changed = i !== L.s - 1; P.n = n; clearCues(); go(L.s - 1);
+    var L = LINES[n], changed = i !== L.s - 1; P.n = n; clearCues(); go(L.s - 1); var from = performance.now();
     document.getElementById('cap-no').textContent = (n + 1) + ' / ' + LINES.length;
     document.getElementById('cap-tx').textContent = L.t;
     var wait = changed && n ? 500 : 150; // 슬라이드가 바뀌면 화면을 먼저 보여 주고 말한다
@@ -357,7 +381,9 @@
         if (started) return; started = true; P.dur = d || L.len; P.t0 = performance.now(); bar();
         L.cue.forEach(function (c) { P.timers.push(setTimeout(function () { if (P.on) cueEl(c[1]); }, c[0] * P.dur * 1000)); });
       }
-      function next() { if (P.on && P.au === au) { P.au = null; line(n + 1); } }
+      function next() { if (!P.on || P.au !== au) return; P.au = null;
+        var left = (L.clip || 0) * 1000 - (performance.now() - from); // 시연은 영상이 끝날 때까지 기다린다
+        if (left > 0) P.timers.push(setTimeout(function () { line(n + 1); }, left)); else line(n + 1); }
       au.onplaying = function () { begin(au.duration && isFinite(au.duration) ? au.duration : L.len); };
       au.onended = next;
       // 음성을 못 틀면(파일 없음·소리 막힘) 잰 길이만큼 자막으로만 진행
