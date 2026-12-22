@@ -28,7 +28,7 @@
   .doc{background:#071F24;color:#fff;padding:36px 70px}
   .doc h2{font-size:52px;margin:0;text-align:center}
   .yt{position:relative;width:1240px;height:698px;margin:22px auto 0;background:#000;border-radius:18px;overflow:hidden}
-  .yt iframe{position:absolute;inset:0;z-index:1;width:100%;height:100%;border:0;background:#000}
+  .yt iframe{position:absolute;inset:0;z-index:1;width:100%;height:100%;border:0;background:#000}.yt iframe.off{z-index:0;opacity:0;pointer-events:none}
   .dip{position:absolute;inset:0;z-index:2;background:#000;opacity:0;transition:opacity .35s;pointer-events:none}.dip.on{opacity:1}
   .yt p{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:30px;line-height:1.5;font-weight:700;color:#8FB5B8}
   .doc .src{position:absolute;left:180px;bottom:30px;font-size:20px;color:#8FB5B8;font-weight:600}
@@ -145,11 +145,11 @@
   <!-- 1장: KCTV제주방송 유튜브 영상 가운데 다섯 장면을 유튜브 재생창으로 이어서 보여 준다 (파일은 복사하지 않음, 인터넷 필요) -->
   <section class="slide doc on" aria-label="1. 다큐">
     <h2>안 보여도, 걷고 싶은 길이 있습니다</h2>
-    <div class="yt"><div id="docyt"></div><div class="dip" id="dip"></div><p>인터넷에 연결하고 웹 주소로 열면<br>여기에 다큐 영상이 나와요</p></div>
+    <div class="yt"><div id="docyt"></div><div id="docyt2"></div><div class="dip" id="dip"></div><p>인터넷에 연결하고 웹 주소로 열면<br>여기에 다큐 영상이 나와요</p></div>
     <p class="who">시각장애인과 봉사자가 함께 올레길을 걸은 '에이블 올레' 이야기예요</p>
     <div class="story"><div><b>세상과 끊긴 시간</b>시력을 잃은 뒤 평균 7~8년, 길게는 10년을 고립되어 지내요</div><div><b>혼자 못 가는 길</b>코스마다 봉사자에게 직접 전화해 일정을 잡아야 했어요</div><div><b>그래도 꿈꾸던 길</b>늘 걷고 싶던 길에 서서, 걷다 보면 행복해진다고 말해요</div></div>
-    <a class="film" href="https://moduui-olle.vercel.app/presentation-3min.html#1">▶ 누르면 다큐 영상이 열려요 (1분 3초)</a>
-    <p class="src">영상: KCTV제주방송 「무장애 올레길 프로젝트 시각장애인 '에이블 올레'」 유튜브, 2023</p>
+    <a class="film" href="https://moduui-olle.vercel.app/presentation-3min.html#1">▶ 누르면 다큐 영상이 열려요 (1분 50초)</a>
+    <p class="src">영상: KCTV제주방송 「무장애 올레길 프로젝트 시각장애인 '에이블 올레'」 유튜브, 2023 · 유튜브 「말꺼리」 (출처 표시: JTBC LIFE), 2026</p>
     <button class="docplay" id="docplay" type="button">▶ 영상 보기</button>
   </section>
 
@@ -299,7 +299,7 @@
 (function () {
   /* 대본: [장 이름, 권장 시간(초), [문장…]]. 괄호로 시작하면 읽지 않는 안내 */
   var TALK = [
-    ["다큐",72,["안녕하세요, 모두의올레입니다.","먼저, 올레길을 걷는 시각장애인들의 이야기를 들어 보시겠습니다.","(\"영상 보기\"를 누르고 1분 3초 동안 말을 멈춰요)"]],
+    ["다큐",119,["안녕하세요, 모두의올레입니다.","먼저, 올레길을 걷는 시각장애인들의 이야기를 들어 보시겠습니다.","(\"영상 보기\"를 누르고 1분 50초 동안 말을 멈춰요)"]],
     ["어떤 앱인가요",13,["이처럼 장애인들은 걷고 싶어도, 혼자서는 올레길에 나서기 어렵습니다.","모두의올레는, 장애인과 어르신이 올레길을 불편함 없이 여행하도록 돕는 무장애 여행 앱입니다."]],
     ["문제",10,["장애인 열 명 중 아홉 명이, 여행이 불편하다고 답했습니다.","갈 수 있는 길인지, 가 봐야 알 수 있습니다."]],
     ["문제 정의",10,["가장 큰 불편은, 이동 편의시설 부족이었습니다.","그래서 갈 수 있는 길을, 미리 알려 주는 앱을 만들었습니다."]],
@@ -369,29 +369,34 @@
   var idle; function wake() { body.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(function () { if (!body.classList.contains('script')) body.classList.add('idle'); }, 3000); }
   ['mousemove', 'pointerdown', 'keydown'].forEach(function (e) { addEventListener(e, wake, true); }); wake();
 
-  /* 1장 다큐: 다섯 장면(초)을 이어서 재생 */
-  var SEG = [[185.3, 197.9], [35.4, 48.4], [132.6, 152.4], [112.2, 123.2], [263.7, 270.7]], yt = null, ready = false, iv = 0;
+  /* 1장 다큐: KCTV 네 장면(초)에 이어 시각장애인 아빠와 딸 영상을 재생. 재생창 두 개를 미리 불러 두고 바꿔 보여 준다 */
+  var SEG = [[185.3, 197.9, 0], [35.4, 48.4, 0], [132.6, 152.4, 0], [112.2, 123.2, 0], [0, 53.1, 1]], yts = [], ok = [false, false], iv = 0;
   window.onYouTubeIframeAPIReady = function () {
-    yt = new YT.Player('docyt', { videoId: 'xiV7wzJO2cA', playerVars: { start: 185, rel: 0, playsinline: 1, origin: location.origin }, events: { onReady: function () { ready = true; } } });
+    [['docyt', 'xiV7wzJO2cA', 185], ['docyt2', 'qNrAztb1vqE', 0]].forEach(function (v, i) {
+      yts[i] = new YT.Player(v[0], { videoId: v[1], playerVars: { start: v[2], rel: 0, playsinline: 1, origin: location.origin }, events: { onReady: function () { ok[i] = true; screen1(0); } } });
+    });
   };
   if (/^http/.test(location.protocol)) { var s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s); }
+  function screen1(i) { ['#docyt', '#docyt2'].forEach(function (q, j) { var f = $(q); if (f) f.classList.toggle('off', j !== i); }); }
   function dip(on) { $('#dip').classList.toggle('on', on); }
-  function filmStop() { clearInterval(iv); dip(false); if (ready) try { yt.pauseVideo(); } catch (e) {} }
+  function filmStop() { clearInterval(iv); dip(false); yts.forEach(function (y, i) { if (ok[i]) try { y.pauseVideo(); } catch (e) {} }); }
   function film(done) {
-    filmStop(); var k = 0, seen = false, t0 = performance.now(), sought = 0;
-    if (ready) yt.loadVideoById({ videoId: 'xiV7wzJO2cA', startSeconds: SEG[0][0] });
+    filmStop(); screen1(0); var k = 0, seen = false, t0 = performance.now(), sought = 0;
+    if (ok[0]) { yts[0].seekTo(SEG[0][0], true); yts[0].playVideo(); }
     iv = setInterval(function () {
-      var st = ready ? yt.getPlayerState() : -9, t = ready && yt.getCurrentTime ? yt.getCurrentTime() : 0, el = performance.now() - t0;
-      if (st === 1) seen = true;
-      if (ready) try { yt.setOption('captions', 'track', {}); yt.unloadModule('captions'); } catch (e) {} // 방송 자막이 이미 있어 자동 자막은 계속 끈다
-      if (k && st === 1 && t >= SEG[k][0] && t < SEG[k][1] - .4 && performance.now() - sought > 300) dip(false);
-      if (seen && k < SEG.length - 1 && t >= SEG[k][1] - .35 && t < SEG[k][1]) dip(true);
-      if (seen && st === 0 && k === SEG.length - 1) t = SEG[k][1];
-      if (seen && performance.now() - sought > 600 && t >= SEG[k][1] && t < SEG[k][1] + 4) {
-        if (++k === SEG.length) { filmStop(); if (done) done(); return; }
-        sought = performance.now(); yt.seekTo(SEG[k][0], true);
+      var w = SEG[k][2], y = yts[w], st = ok[w] ? y.getPlayerState() : -9, t = ok[w] && y.getCurrentTime ? y.getCurrentTime() : 0, now = performance.now(), last = k === SEG.length - 1;
+      if (st === 1) { seen = true; try { y.setOption('captions', 'track', {}); y.unloadModule('captions'); } catch (e) {} } // 유튜브 자막은 두 영상 모두 끈다. 불러오는 중에 끄면 영상이 멈추므로 재생될 때만
+      if (k && st === 1 && t >= SEG[k][0] + .2 && t < SEG[k][1] - .4 && now - sought > 300) dip(false);
+      if (seen && !last && t >= SEG[k][1] - .35 && t < SEG[k][1]) dip(true);
+      if (seen && st === 0 && last) t = SEG[k][1];
+      if (seen && now - sought > 600 && t >= SEG[k][1] && t < SEG[k][1] + 4) {
+        if (last || !ok[SEG[k + 1][2]]) { filmStop(); if (done) done(); return; }
+        k++; sought = now;
+        if (SEG[k][2] !== w) { y.pauseVideo(); screen1(SEG[k][2]); }
+        yts[SEG[k][2]].seekTo(SEG[k][0], true); yts[SEG[k][2]].playVideo();
       }
-      if (done && !seen && el > (ready ? 12000 : 3000)) { filmStop(); done(); } // 인터넷이 없으면 다음으로
+      if (done && !seen && now - t0 > (ok[0] ? 12000 : 3000)) { filmStop(); done(); } // 인터넷이 없으면 다음으로
+      if (done && k && st !== 1 && now - sought > 15000 && t < SEG[k][0] + .2) { filmStop(); done(); } // 다음 영상이 열리지 않으면 다음 장으로
     }, 100);
   }
   $('#docplay').onclick = function () { this.blur(); timer(true); film(); };
