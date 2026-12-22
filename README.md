@@ -40,7 +40,9 @@
 | `data/wheelchair-olle.json`, `prompts/system-prompt.md` | 휠체어 구간 데이터, 올레 길벗 시스템 프롬프트 |
 | `tools/ai-test-server.ps1` | 내 컴퓨터 AI 응답 테스트 서버 |
 | `.gitignore` | `.env` 같은 비밀 파일을 Git 기록에서 제외 |
-| `CLAUDE.md` | Claude 작업 지침 |
+| [`개발일지.md`](개발일지.md) | 날짜별 개발일지 (앞으로 여기에 이어서 쓴다) |
+| [`continue.md`](continue.md) | 새 대화창에서 이어서 작업할 때 붙여 넣는 글 |
+| `CLAUDE.md` | Claude 작업 지침: 프로젝트 소개, 참고할 파일, 규칙 |
 
 ## 아티팩트
 
@@ -53,6 +55,8 @@
 ※ 아티팩트는 작성자 계정에서만 열립니다.
 
 ## 개발일지
+
+> 2026-12-22까지의 자세한 기록입니다. 그 뒤의 기록은 [`개발일지.md`](개발일지.md)에 이어서 씁니다.
 
 ### 1일차: 기획
 
