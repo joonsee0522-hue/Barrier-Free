@@ -124,11 +124,20 @@
   .stage.auto .tap,.stage.auto .down{opacity:0;transition:opacity .25s}
   .stage.auto .tap.cue,.stage.auto .down.cue{opacity:1;animation:pulse 1.1s ease-in-out 3}
   @keyframes pulse{0%,100%{box-shadow:0 0 0 5px rgba(245,161,66,.35)}50%{box-shadow:0 0 0 16px rgba(245,161,66,.15)}}
-  .hl{position:relative;z-index:2;outline:6px solid var(--tang);outline-offset:6px;border-radius:24px;transition:outline-color .2s}
-  .chip.hl{border-radius:999px}
+  .cuehl{position:relative;z-index:2;outline:6px solid var(--tang);outline-offset:6px;border-radius:24px;transition:outline-color .2s}
+  .chip.cuehl{border-radius:999px}
   @media (prefers-reduced-motion:reduce){.stage.auto .tap.cue,.stage.auto .down.cue{animation:none}}
   .hint{position:fixed;right:18px;bottom:14px;color:#8FB5B8;font:600 14px/1.4 "Malgun Gothic",sans-serif;opacity:.8}
-  @media print{.hint{display:none}}
+  /* PDF로 저장(인쇄)할 때: 9장을 한 장씩 16:9 페이지로 */
+  @page{size:1600px 900px;margin:0}
+  @media print{
+    html,body{background:#fff;overflow:visible;height:auto}
+    .hint,.play,.cap2{display:none!important}
+    .stage{position:static;transform:none!important;width:1600px;height:auto}
+    .slide,.s2,.demo{display:flex!important;position:relative;inset:auto;width:1600px;height:900px;break-after:page;page-break-after:always}
+    .slide:last-child{break-after:auto}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
   /* 영상 만들기용 화면 찍기 모드 */
   .render .play,.render .hint,.render .cap2 .bar{display:none!important}
   .render *{animation:none!important;transition:none!important}
@@ -326,12 +335,12 @@
   var btn = document.getElementById('play'), cap = document.getElementById('cap2');
   function clearCues() {
     P.timers.forEach(clearTimeout); P.timers = []; cancelAnimationFrame(P.raf);
-    [].forEach.call(document.querySelectorAll('.hl,.cue'), function (e) { e.classList.remove('hl', 'cue'); });
+    [].forEach.call(document.querySelectorAll('.cuehl,.cue'), function (e) { e.classList.remove('cuehl', 'cue'); });
   }
   function cueEl(sel) {
     var el = slides[i].querySelector(sel); if (!el) return;
     if (el.classList.contains('tap') || el.classList.contains('down')) el.classList.add('cue'); // 누를 곳: 나타나서 남아 있음
-    else { [].forEach.call(slides[i].querySelectorAll('.hl'), function (e) { e.classList.remove('hl'); }); el.classList.add('hl'); }
+    else { [].forEach.call(slides[i].querySelectorAll('.cuehl'), function (e) { e.classList.remove('cuehl'); }); el.classList.add('cuehl'); }
   }
   function bar() { var k = Math.min(1, (performance.now() - P.t0) / (P.dur * 1000)); document.getElementById('cap-bar').style.width = (k * 100) + '%'; if (P.on && k < 1) P.raf = requestAnimationFrame(bar); }
   function line(n) {
