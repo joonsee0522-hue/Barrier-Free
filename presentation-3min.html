@@ -87,7 +87,6 @@
   .fix .row b{background:var(--ink);color:#fff;border-radius:22px;height:112px;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900}
   .fix p{background:#fff;border:3px solid var(--line);border-radius:22px;height:112px;padding:0 28px;display:flex;align-items:center;font-size:33px;line-height:1.35;font-weight:700;color:var(--sub)}
   .fix .got{background:var(--tint);border-color:var(--sea);color:var(--ink)}.fix i{font-style:normal;text-align:center;font-size:30px;color:var(--brown)}
-  .lesson{margin-top:26px;font-size:42px;font-weight:900;color:var(--sea)}.lesson b{background:var(--tang);color:var(--ink);border-radius:999px;padding:8px 26px;font-size:30px;margin-right:22px;vertical-align:4px}
   .now-next{margin-top:28px}.now-next .card{padding:24px 26px;gap:12px;display:grid;grid-template-columns:auto 1fr;align-items:center}.now-next .card i{font-size:56px}.now-next .card b{font-size:44px}
   .now-next p{grid-column:1/-1;border-radius:20px;padding:14px 24px 18px;font-size:34px;font-weight:800;line-height:1.35;background:#F1EEE4;color:var(--sub)}.now-next p.to{background:var(--sea);color:#fff}
   .now-next p small{display:block;font-size:26px;font-weight:900;color:var(--brown)}.now-next p.to small{color:#FFE2B8}
@@ -143,6 +142,7 @@
     .film{display:block;align-self:center;margin-top:48px;background:var(--tang);color:var(--ink);border-radius:999px;padding:24px 54px;font-size:42px;font-weight:900;text-decoration:none}
     .doc .src{left:100px}
   }
+  .fix{row-gap:30px}
 </style>
 </head>
 <body>
@@ -191,7 +191,7 @@
     <h2>여행에 필요한 <em>다섯 가지 기능</em></h2>
     <div class="cards c5">
       <div class="card"><i>🚻</i><b>가까운 화장실</b><span>장애인 화장실의 위치와 거리</span><em>휠체어·어르신</em></div>
-      <div class="card key"><i>🛣️</i><b>360 미리 걷기</b><span>가기 전에 보는 길, 노면, 기울기</span><em>휠체어·어르신</em></div>
+      <div class="card key"><i>🛣️</i><b>360° 미리 걷기</b><span>가기 전에 보는 길, 노면, 기울기</span><em>휠체어·어르신</em></div>
       <div class="card"><i>🎧</i><b>도슨트 올리</b><span>길에 담긴 이야기를 해설</span><em>시각·청각·발달</em></div>
       <div class="card key"><i>📷</i><b>현장 AR</b><span>카메라 화면에 방향과 거리 표시</span><em>청각·휠체어</em></div>
       <div class="card"><i>💬</i><b>AI 길벗</b><span>물어보면 맞는 구간을 추천</span><em>청각·발달·어르신</em></div>
@@ -206,9 +206,9 @@
     <div class="foot"><span>모두의올레</span><span>6 / 16</span></div>
   </section>
 
-  <section class="slide feat" aria-label="7. 360 미리 걷기">
+  <section class="slide feat" aria-label="7. 360° 미리 걷기">
     <video class="ph" src="video/app-2-walk.mp4" poster="images/demo/app-walk.jpg" aria-label="시연 영상: 보도블록 길과 2퍼센트 오르막 표시가 나오는 미리 걷기 화면" muted loop preload="auto" playsinline disablepictureinpicture></video><img class="ph still" src="images/demo/app-walk.jpg" alt="">
-    <div class="tx"><span class="tag star">앱 기능 2 · 핵심</span><h2>360 미리 걷기</h2><p class="lead">갈 수 있는 길인지 집에서 미리 확인해요</p>
+    <div class="tx"><span class="tag star">앱 기능 2 · 핵심</span><h2>360° 미리 걷기</h2><p class="lead">갈 수 있는 길인지 집에서 미리 확인해요</p>
       <div class="for"><p>이런 분께 도움이 돼요</p><div><i>♿</i><span><b>휠체어 이용자</b>바닥과 기울기를 보고 갈지 말지 정해요</span></div><div><i>👵</i><span><b>걷기 힘든 어르신</b>가파른 곳을 미리 알고 피해요</span></div></div></div>
     <div class="foot"><span>모두의올레</span><span>7 / 16</span></div>
   </section>
@@ -234,13 +234,13 @@
     <div class="foot"><span>모두의올레</span><span>10 / 16</span></div>
   </section>
 
-  <section class="slide" aria-label="11. 우리의 강점: 360과 AR">
+  <section class="slide" aria-label="11. 우리의 강점: 360°와 AR">
     <span class="tag star">우리의 강점</span>
-    <h2>가기 전엔 360, <em>도착하면 AR</em></h2>
-    <div class="why"><h3>가기 전<b>360 미리 걷기</b></h3><h3>도착해서<b>현장 AR</b></h3>
-      <figure><img src="images/demo/why-deck.jpg" alt="앱의 360 화면: 나무 데크 길, 기울기 2퍼센트"><figcaption><b>✓ 편해요</b>데크 · 기울기 2%</figcaption></figure>
-      <figure class="y"><img src="images/demo/why-mat.jpg" alt="앱의 360 화면: 야자매트가 깔린 숲길, 7퍼센트 내리막"><figcaption><b>! 주의</b>야자매트 · 내리막 7%</figcaption></figure>
-      <figure class="r"><img src="images/demo/why-dirt.jpg" alt="앱의 360 화면: 가지 않는 흙길, 5퍼센트 내리막"><figcaption><b>✕ 어려워요</b>흙길 · 돌아가는 길 안내</figcaption></figure>
+    <h2>가기 전엔 360°, <em>도착하면 AR</em></h2>
+    <div class="why"><h3>가기 전<b>360° 미리 걷기</b></h3><h3>도착해서<b>현장 AR</b></h3>
+      <figure><img src="images/demo/why-deck.jpg" alt="앱의 360° 화면: 나무 데크 길, 기울기 2퍼센트"><figcaption><b>✓ 편해요</b>데크 · 기울기 2%</figcaption></figure>
+      <figure class="y"><img src="images/demo/why-mat.jpg" alt="앱의 360° 화면: 야자매트가 깔린 숲길, 7퍼센트 내리막"><figcaption><b>! 주의</b>야자매트 · 내리막 7%</figcaption></figure>
+      <figure class="r"><img src="images/demo/why-dirt.jpg" alt="앱의 360° 화면: 가지 않는 흙길, 5퍼센트 내리막"><figcaption><b>✕ 어려워요</b>흙길 · 돌아가는 길 안내</figcaption></figure>
       <figure class="a"><img src="images/demo/why-ar.jpg" alt="앱의 현장 AR 화면: 장애인 주차장과 화장실의 방향과 거리"><figcaption><b>바로 찾아요</b>방향과 거리까지</figcaption></figure></div>
     <p class="proof">휠체어를 타는 분에게 기울기는, 갈지 말지를 정하는 중요한 정보예요</p>
     <div class="foot"><span>모두의올레</span><span>11 / 16</span></div>
@@ -261,19 +261,18 @@
     <h2>앞으로 <em>진짜 길 정보를 채워요</em></h2>
     <div class="cards c3 now-next">
       <div class="card"><i>📏</i><b>길 정보</b><p><small>지금</small>기울기와 바닥에<br>예시 값을 넣었어요</p><p class="to"><small>앞으로</small>공공데이터와 제보로<br>실제 값을 채워요</p></div>
-      <div class="card"><i>🛣️</i><b>360 화면</b><p><small>지금</small>길을 그림으로<br>보여 줘요</p><p class="to"><small>앞으로</small>실제 거리 사진으로<br>바꿔요</p></div>
+      <div class="card"><i>🛣️</i><b>360° 화면</b><p><small>지금</small>길을 그림으로<br>보여 줘요</p><p class="to"><small>앞으로</small>실제 거리 사진으로<br>바꿔요</p></div>
       <div class="card"><i>💬</i><b>AI 길벗</b><p><small>지금</small>정해 둔 순서로<br>묻고 답해요</p><p class="to"><small>앞으로</small>AI를 연결해<br>편하게 대화해요</p></div></div>
     <div class="foot"><span>모두의올레</span><span>13 / 16</span></div>
   </section>
 
-  <section class="slide" aria-label="14. 어려웠던 점과 배운 점">
-    <span class="tag">어려웠던 점과 배운 점</span>
+  <section class="slide" aria-label="14. 어려웠던 점과 고친 점">
+    <span class="tag">어려웠던 점과 고친 점</span>
     <h2>직접 눌러 보고, <em>불편한 곳부터 고쳤어요</em></h2>
     <div class="fix"><div class="hd"><span></span><span>불편했던 점</span><span></span><span>이렇게 고쳤어요</span></div>
       <div class="row"><b>길 정보</b><p>확인된 휠체어 구간이 4곳뿐이었어요</p><i>▶</i><p class="got">모르는 길은 '확인 필요'로 따로 표시했어요</p></div>
-      <div class="row"><b>360 화면</b><p>지점을 바꿀 때마다 화면이 멈칫했어요</p><i>▶</i><p class="got">그림을 조금씩 나눠 그려 멈춤을 없앴어요</p></div>
+      <div class="row"><b>360° 화면</b><p>지점을 바꿀 때마다 화면이 멈칫했어요</p><i>▶</i><p class="got">그림을 조금씩 나눠 그려 멈춤을 없앴어요</p></div>
       <div class="row"><b>올리 목소리</b><p>소리가 안 나거나 중간에 끊겼어요</p><i>▶</i><p class="got">한 문장씩 읽고, 자막도 함께 보여 줘요</p></div></div>
-    <p class="lesson"><b>배운 점</b>모르는 것은 모른다고 말하는 것이 진짜 배려예요</p>
     <div class="foot"><span>모두의올레</span><span>14 / 16</span></div>
   </section>
 
@@ -308,18 +307,18 @@
     ["어떤 앱인가요",28,["네, 어떠셨나요?","저는 이 앱을 만들면서, 제주의 올레길을 걷고자 하는 장애가 있는 분들을 위한 눈이 되어드리고자 했습니다.","이처럼 장애인들은 걷고 싶어도, 혼자서는 올레길에 나서기 어렵습니다.","휠체어를 타는 분, 듣지 못하는 분, 어르신도, 저마다 겪는 불편이 다릅니다.","모두의올레는, 장애인과 어르신이 올레길을 불편함 없이 여행하도록 돕는 무장애 여행 앱입니다."]],
     ["문제",10,["장애인 열 명 중 아홉 명이, 여행이 불편하다고 답했습니다.","갈 수 있는 길인지, 가 봐야 알 수 있습니다."]],
     ["문제 정의",10,["가장 큰 불편은, 이동 편의시설 부족이었습니다.","그래서 갈 수 있는 길을, 미리 알려 주는 앱을 만들었습니다."]],
-    ["해결: 다섯 가지 기능",9,["꼭 필요한 다섯 가지 기능을, 실제 화면으로 보시겠습니다.","그중에서도, 360 미리 걷기와 현장 AR을 눈여겨봐 주십시오."]],
+    ["해결: 다섯 가지 기능",9,["꼭 필요한 다섯 가지 기능을, 실제 화면으로 보시겠습니다.","그중에서도, 360도 미리 걷기와 현장 AR을 눈여겨봐 주십시오."]],
     ["기능 1 가까운 화장실",13,["첫째, 가까운 화장실입니다.","휠체어를 타는 분과 어르신이 급할 때, 가까운 장애인 화장실의 거리와 열려 있는지, 입구 경사로까지 알려 줍니다."]],
-    ["기능 2 360 미리 걷기",17,["둘째, 360 미리 걷기입니다.","휠체어를 타는 분에게는, 계단 하나, 오르막 하나가 여행을 막습니다.","그래서 집에서 길을 미리 걸어 보며, 데크인지 흙길인지, 얼마나 가파른지 확인하고, 갈지 말지 스스로 정할 수 있습니다."]],
+    ["기능 2 360° 미리 걷기",17,["둘째, 360도 미리 걷기입니다.","휠체어를 타는 분에게는, 계단 하나, 오르막 하나가 여행을 막습니다.","그래서 집에서 길을 미리 걸어 보며, 데크인지 흙길인지, 얼마나 가파른지 확인하고, 갈지 말지 스스로 정할 수 있습니다."]],
     ["기능 3 도슨트 올리",22,["(올리가 먼저 말해요. 9초 동안 말을 멈춰요)","셋째, 도슨트 올리입니다.","보지 못하는 분은 목소리로, 듣지 못하는 분은 자막으로, 긴 글이 어려운 분은 쉬운 말로, 같은 제주 이야기를 만납니다."]],
     ["기능 4 현장 AR",16,["넷째, 현장 AR입니다.","듣지 못하는 분은, 낯선 곳에서 길을 묻기가 어렵습니다.","휴대폰으로 주변을 비추면, 화장실과 주차장의 방향과 거리가 화면에 나타나, 묻지 않고도 찾아갈 수 있습니다."]],
     ["기능 5 AI 길벗",11,["다섯째, AI 길벗입니다.","전화가 어려운 분은 글로 묻고, 검색이 어려운 분은 단추만 눌러서, 내게 맞는 구간을 찾을 수 있습니다."]],
-    ["우리의 강점: 360과 AR",24,["제가 가장 공들인 두 가지입니다.","같은 올레길도, 데크는 편하지만, 가파른 야자매트는 조심해야 하고, 흙길은 휠체어로 가기 어렵습니다.","360은 이 차이를 앉은 눈높이로 미리 보여 주고, 수동인지 전동인지에 따라 다르게 알려 줍니다.","도착하면, AR이 주차장과 화장실이 어느 쪽인지 바로 보여 줍니다."]],
+    ["우리의 강점: 360°와 AR",24,["제가 가장 공들인 두 가지입니다.","같은 올레길도, 데크는 편하지만, 가파른 야자매트는 조심해야 하고, 흙길은 휠체어로 가기 어렵습니다.","360도 화면은 이 차이를 앉은 눈높이로 미리 보여 주고, 수동인지 전동인지에 따라 다르게 알려 줍니다.","도착하면, AR이 주차장과 화장실이 어느 쪽인지 바로 보여 줍니다."]],
     ["안내 기준",10,["틀린 안내는 오히려 위험합니다.","그래서 기울기로 길을 나누고, 확인하지 못한 곳은 갈 수 있다고 말하지 않습니다."]],
     ["지금과 앞으로",11,["보신 기능은 지금 움직이지만, 길 정보는 아직 예시입니다.","앞으로 공공데이터와 이용자 제보로, 실제 정보를 채우겠습니다."]],
-    ["어려웠던 점과 배운 점",13,["가장 어려웠던 것은 정보였습니다. 확인된 휠체어 구간이 네 곳뿐이라, 모르는 길은 모른다고 표시했습니다.","솔직한 정보가 진짜 배려라는 것을 배웠습니다."]],
-    ["명언",13,["시각장애인들은 눈이 안 보이지만 손과 발이 있음에 기적처럼 살아가고, 청각장애인은 귀가 안 들리지만 눈이 보임에 기적처럼 살아가는데, 우리는 어떤 기적처럼 살고 있을까요?"]],
-    ["마무리",9,["걷고 싶은 마음이, 길 앞에서 멈추지 않도록.","모두의올레가 함께 걷겠습니다. 감사합니다."]]
+    ["어려웠던 점과 고친 점",9,["가장 어려웠던 것은 정보였습니다. 확인된 휠체어 구간이 네 곳뿐이라, 모르는 길은 모른다고 표시했습니다."]],
+    ["명언",34,["알베르트 아인슈타인이 남긴 말입니다.","인생을 살아가는 데는 오직 두 가지 방법밖에 없다. 하나는 아무것도 기적이 아닌 것처럼, 다른 하나는 모든 것이 기적인 것처럼 살아가는 것이다.","시각장애인들은 눈이 안 보이지만 손과 발이 있음에 기적처럼 살아가고,","청각장애인은 귀가 안 들리지만 눈이 보임에 기적처럼 살아가고 있습니다.","여러분은 어떤 기적처럼 살아가고 계시나요?","이상으로 발표를 마치겠습니다. 감사합니다."]],
+    ["마무리",4,["(말하지 않아요. 인사가 끝나면 이 화면으로 넘겨 두세요)"]]
   ];
   var TOTAL = TALK.reduce(function (a, x) { return a + x[1]; }, 0);
   var $ = function (s) { return document.querySelector(s); }, stage = $('#stage'), body = document.body;
