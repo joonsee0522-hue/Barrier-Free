@@ -27,23 +27,35 @@
   .q{background:#fff;border:3px solid var(--line);border-radius:28px;padding:30px 28px;font-size:38px;font-weight:800;display:flex;flex-direction:column;gap:12px}
   .q i{font-style:normal;font-size:64px;line-height:1}
   .q span{font-size:28px;font-weight:600;color:var(--sub)}
-  /* 1장 맨 위: 서비스 이름과 무장애 목적을 헤드라인으로 */
-  .s1{padding-top:56px}
-  .brand{display:flex;align-items:center;gap:48px;padding-bottom:30px;border-bottom:3px solid var(--line)}
-  .brand .txt{flex:1}
-  .brand .kick{display:inline-block;background:var(--tang);color:var(--ink);border-radius:999px;padding:8px 22px;font-size:28px;font-weight:900}
-  .brand h1{font-size:112px;line-height:1.05;margin-top:16px;letter-spacing:-.03em}
-  .brand .sl{font-size:40px;font-weight:800;color:var(--sea);margin-top:14px;line-height:1.3}
-  .brand img{width:500px;border-radius:28px;box-shadow:0 14px 36px rgba(14,59,67,.18);flex:none}
-  .prob{display:flex;align-items:baseline;gap:22px;margin-top:34px}
-  .prob .t{background:var(--ink);color:#fff;border-radius:999px;padding:6px 20px;font-size:26px;font-weight:800;flex:none;align-self:center}
-  .prob h2{font-size:54px;margin:0}
-  .s1 .lead{font-size:32px;margin-top:12px}
-  .s1 .qs{margin-bottom:56px}
-  .s1 .q{flex-direction:row;align-items:center;padding:22px 24px;font-size:34px;gap:16px}
-  .s1 .q i{font-size:50px}
-  .s1 .q div{display:flex;flex-direction:column;gap:4px}
-  .s1 .q span{font-size:24px}
+  .pb h2{font-size:84px}
+  .pb .q{padding:40px 32px;font-size:46px}
+  .pb .q i{font-size:84px}
+  .pb .q span{font-size:30px}
+  /* 1장: 다큐 */
+  .doc{background:var(--ink);color:#fff;padding:52px 70px}
+  .doc .eyebrow{color:#FBE3C4}
+  .doc .eyebrow .t{background:var(--tang);color:var(--ink)}
+  .doc .row{display:flex;gap:48px;margin-top:26px;align-items:center}
+  .yt{position:relative;flex:none;width:1104px;height:621px;background:#06191D;border-radius:20px;overflow:hidden}
+  .yt iframe{position:absolute;inset:0;z-index:1;background:#06191D;width:100%;height:100%;border:0}
+  .ytno{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:30px;line-height:1.5;font-weight:700;color:#8FB5B8}
+  .doc .side{flex:1}
+  .doc h2{font-size:58px;margin:0;color:#fff}
+  .doc ul{list-style:none;margin-top:30px;display:flex;flex-direction:column;gap:14px;font-size:27px;font-weight:700;color:#CFE6EA}
+  .doc li b{display:block;font-size:42px;font-weight:900;color:var(--tang);line-height:1.15}
+  .docplay{margin-top:30px;background:var(--tang);color:var(--ink);border:0;border-radius:999px;padding:16px 30px;font:900 28px/1 "Malgun Gothic",sans-serif;cursor:pointer}
+  .docplay:focus-visible{outline:5px solid #fff;outline-offset:3px}
+  .stage.auto .docplay{visibility:hidden}
+  .doc .src{margin-top:20px;font-size:22px;color:#8FB5B8;font-weight:600}
+  .doc .foot{color:#8FB5B8}
+  .doc .foot span:first-child{visibility:hidden}
+  .stage.film .cap2{display:none}
+  /* 2장: 서비스 이름과 무장애 목적을 크게 */
+  .s1{align-items:center;justify-content:center;text-align:center;padding:50px 100px 90px}
+  .brand .kick{display:inline-block;background:var(--tang);color:var(--ink);border-radius:999px;padding:10px 28px;font-size:34px;font-weight:900}
+  .brand h1{font-size:150px;line-height:1.08;margin-top:18px;letter-spacing:-.03em}
+  .brand .sl{font-size:50px;font-weight:800;color:var(--sea);margin-top:10px;line-height:1.3}
+  .s1 img{height:350px;border-radius:32px;margin-top:38px;box-shadow:0 18px 46px rgba(14,59,67,.2)}
 
   /* 2. 해결 */
   .s2{display:none;flex-direction:row;gap:60px;align-items:center}
@@ -56,17 +68,7 @@
   .chip.o{background:var(--tang);color:var(--ink)}
   .cap{font-size:26px;color:var(--sub);font-weight:600;text-align:center}
 
-  /* 3. 시연 */
-  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:auto;margin-bottom:56px}
-  .st{background:#fff;border:3px solid var(--line);border-radius:28px;padding:28px 26px 30px;display:flex;flex-direction:column;gap:14px;position:relative}
-  .st .n{width:64px;height:64px;border-radius:50%;background:var(--tang);color:var(--ink);font-size:38px;font-weight:900;display:flex;align-items:center;justify-content:center}
-  .st b{font-size:36px;font-weight:900;line-height:1.2}
-  .st span{font-size:26px;color:var(--sub);font-weight:600;line-height:1.4}
-  .st em{font-style:normal;font-size:24px;font-weight:800;color:var(--sea);margin-top:auto}
-  .st.key{border-color:var(--sea);background:var(--tint)}
-  .go{font-size:34px;font-weight:800;color:var(--sea);margin-top:22px}
-
-  /* 3-1 ~ 3-4. 시연 장면: 왼쪽 휴대폰 캡처 + 누를 곳 표시, 오른쪽 설명과 할 말 */
+  /* 5. 시연: 왼쪽 실제 앱 녹화, 오른쪽 순서 */
   .demo{display:none;flex-direction:row;gap:64px;align-items:center;padding:12px 80px 12px 70px}
   .demo .foot span:first-child{visibility:hidden}
   .demo.on{display:flex}
@@ -79,13 +81,9 @@
   .scr.empty img{display:none}
   .demo .info{flex:1;display:flex;flex-direction:column}
   .demo h2{font-size:64px;margin-top:18px}
-  .press{list-style:none;margin-top:26px;display:flex;flex-direction:column;gap:12px}
-  .press li{display:flex;align-items:center;gap:16px;font-size:34px;font-weight:800}
+  .press{list-style:none;margin-top:36px;display:flex;flex-direction:column;gap:20px}
+  .press li{display:flex;align-items:center;gap:18px;font-size:40px;font-weight:800;padding-right:22px;align-self:flex-start}
   .press li i{flex:none;width:50px;height:50px;border-radius:50%;background:var(--tang);color:var(--ink);font-style:normal;font-weight:900;font-size:28px;display:flex;align-items:center;justify-content:center}
-  .see{font-size:30px;line-height:1.5;color:var(--sub);font-weight:600;margin-top:22px}
-  .see b{color:var(--sea)}
-  .say{margin-top:26px;background:var(--ink);color:#fff;border-radius:26px;padding:24px 30px;font-size:30px;line-height:1.5;font-weight:700}
-  .say small{display:block;font-size:22px;color:var(--tang);font-weight:900;margin-bottom:6px;letter-spacing:.04em}
 
   /* 4. 배운 점 */
   .ls{display:flex;flex-direction:column;gap:22px;margin-top:auto;margin-bottom:60px}
@@ -110,14 +108,14 @@
   .stage.auto .cap2{display:flex}
   .stage.auto .foot{visibility:hidden}
   /* 시연 중: 폰을 화면 높이에 꽉 차게 두고, 자막은 오른쪽 설명 아래로 */
-  .stage.auto .demo .say{display:none}
-  .stage.auto .demo .info{padding-bottom:150px}
+  .stage.auto .demo .info{padding-bottom:140px}
   .stage.auto.indemo .cap2{left:626px;right:50px;bottom:26px}
   .stage.auto.indemo .cap2 .tx{font-size:30px}
   .stage.auto.indemo.olli .cap2{background:#A84F08}
   .stage.auto.indemo.olli .cap2 .no{background:#fff}
-  .press li.cuehl{align-self:flex-start;padding-right:18px;border-radius:999px}
-  .stage.auto .s1 .qs{margin-bottom:96px}
+  .press li.cuehl{border-radius:999px;background:var(--peach)}
+  .stage.auto .qs{margin-bottom:70px}
+  .stage.auto .s1 img{height:300px;margin-top:28px}
   .cap2 .no{flex:none;background:var(--tang);color:var(--ink);border-radius:999px;padding:6px 16px;font-size:24px;font-weight:900}
   .cap2 .tx{flex:1;font-size:27px;line-height:1.38;font-weight:700}
   .cap2 .bar{position:absolute;left:24px;right:24px;bottom:6px;height:5px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}
@@ -129,14 +127,16 @@
   .scr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:none}
   .scr.live video{display:block}
   .vlink{display:none;align-self:flex-start;margin-top:22px;background:var(--tang);color:var(--ink);border-radius:999px;padding:14px 30px;font-size:30px;font-weight:900;text-decoration:none}
-  /* PDF로 저장(인쇄)할 때: 10장을 한 장씩 16:9 페이지로 */
+  /* PDF로 저장(인쇄)할 때: 7장을 한 장씩 16:9 페이지로 */
   @page{size:1600px 900px;margin:0}
   @media print{
     html,body{background:#fff;overflow:visible;height:auto}
     .hint,.play,.cap2{display:none!important}
     .scr video{display:none!important}
     .vlink{display:inline-block}
-    .s3 .vlink{position:absolute;right:100px;top:70px;margin:0}
+    .yt iframe,.docplay{display:none!important}
+    .doc .vlink{font-size:23px;padding:14px 20px}
+    .ytno{font-size:0}.ytno::after{content:"제주올레를 완주한\A 시각장애인의 이야기\A 안내만 이어지면, 누구나 걸을 수 있는 길";white-space:pre-line;font-size:50px;line-height:1.6;font-weight:900;color:#fff}
     .stage{position:static;transform:none!important;width:1600px;height:auto}
     .slide,.s2,.demo{display:flex!important;position:relative;inset:auto;width:1600px;height:900px;break-after:page;page-break-after:always}
     .slide:last-child{break-after:auto}
@@ -150,27 +150,46 @@
 <body>
 <div class="stage" id="stage">
 
-  <section class="slide s1 on" aria-label="1. 문제">
-    <div class="brand">
-      <div class="txt">
-        <span class="kick">♿ 제주 올레길 무장애 AI 여행</span>
-        <h1>모두의올레</h1>
-        <p class="sl">장애인과 이동약자도 불편 없이 걷는 올레길</p>
+  <!-- 1장: KCTV제주방송 유튜브 영상을 유튜브 재생창으로 2:20~2:50만 보여 준다 (영상 파일은 복사하지 않음, 인터넷 필요) -->
+  <section class="slide doc on" aria-label="1. 올레길을 걷는 시각장애인 이야기">
+    <span class="eyebrow"><span class="t">먼저 보기</span>시각장애인과 함께 걷는 '에이블 올레'</span>
+    <div class="row">
+      <div class="yt"><div id="docyt"></div><p class="ytno">인터넷에 연결하고 웹 주소로 열면<br>여기에 다큐 영상이 나와요</p></div>
+      <div class="side">
+        <h2>누구나<br>걷고 싶은<br>올레길</h2>
+        <ul><li><b>8명</b>시각장애인</li><li><b>10여 명</b>안내 봉사자</li><li><b>2박 3일</b>함께 걷기</li></ul>
+        <button class="docplay" id="docplay" type="button">▶ 30초 보기</button>
+        <a class="vlink" href="https://www.youtube.com/watch?v=xiV7wzJO2cA&amp;t=140s">▶ 유튜브에서 보기 (2:20부터)</a>
       </div>
-      <img src="images/olle-hero.svg" alt="한라산과 바다 아래 굽이진 올레길을 휠체어 여행자와 동행이 함께 걷는 그림">
     </div>
-    <div class="prob"><span class="t">문제</span><h2>가 보기 전엔 알 수 없는 올레길</h2></div>
-    <p class="lead">휠체어·보행보조 여행자는 필요한 정보가 흩어져 있어 <b class="hl">갈 수 있는지 미리 판단할 수 없어요.</b></p>
-    <div class="qs">
-      <div class="q"><i>⛰️</i><div>경사<span>얼마나 가파른지</span></div></div>
-      <div class="q"><i>🪨</i><div>노면<span>데크·흙길·돌길</span></div></div>
-      <div class="q"><i>🪜</i><div>계단·턱<span>지나갈 수 있는지</span></div></div>
-      <div class="q"><i>🚻</i><div>화장실<span>장애인 화장실</span></div></div>
-    </div>
-    <div class="foot"><span>모두의올레</span><span>1 / 10</span></div>
+    <p class="src">영상: KCTV제주방송 「무장애 올레길 프로젝트 시각장애인 '에이블 올레'」 (유튜브, 2023) 2:20~2:50</p>
+    <div class="foot"><span>모두의올레</span><span>1 / 7</span></div>
   </section>
 
-  <section class="slide s2" aria-label="2. 해결">
+  <section class="slide s1" aria-label="2. 모두의올레">
+    <div class="brand">
+      <span class="kick">♿ 제주 올레길 무장애 AI 여행</span>
+      <h1>모두의올레</h1>
+      <p class="sl">장애인과 이동약자도 불편 없이 걷는 올레길</p>
+    </div>
+    <img src="images/olle-hero.svg" alt="한라산과 바다 아래 굽이진 올레길을 휠체어 여행자와 동행이 함께 걷는 그림">
+    <div class="foot"><span>모두의올레</span><span>2 / 7</span></div>
+  </section>
+
+  <section class="slide pb" aria-label="3. 문제">
+    <span class="eyebrow"><span class="t">문제</span>올레길을 걷기 전에</span>
+    <h2>가 보기 전엔 알 수 없는 올레길</h2>
+    <p class="lead">필요한 정보가 흩어져 있어 <b class="hl">갈 수 있는지 미리 판단할 수 없어요.</b></p>
+    <div class="qs">
+      <div class="q"><i>⛰️</i>경사<span>얼마나 가파른지</span></div>
+      <div class="q"><i>🪨</i>노면<span>데크·흙길·돌길</span></div>
+      <div class="q"><i>🪜</i>계단·턱<span>지나갈 수 있는지</span></div>
+      <div class="q"><i>🚻</i>화장실<span>장애인 화장실</span></div>
+    </div>
+    <div class="foot"><span>모두의올레</span><span>3 / 7</span></div>
+  </section>
+
+  <section class="slide s2" aria-label="4. 해결">
     <div class="col">
       <span class="eyebrow"><span class="t">해결</span>모두의올레</span>
       <h2 style="font-size:72px">AI 길벗과 함께<br>미리 걷는 올레길</h2>
@@ -187,111 +206,27 @@
       <img src="images/olle-hero.svg" alt="한라산과 바다 아래 굽이진 올레길을 휠체어 여행자와 동행이 함께 걷는 그림">
       <p class="cap">모바일 앱 + 카카오톡 챗봇</p>
     </div>
-    <div class="foot"><span>모두의올레</span><span>2 / 10</span></div>
+    <div class="foot"><span>모두의올레</span><span>4 / 7</span></div>
   </section>
 
-  <section class="slide s3" aria-label="3. 시연">
-    <span class="eyebrow"><span class="t">시연</span>moduui-olle.vercel.app</span>
-    <h2>직접 걸어 볼게요</h2>
-    <p class="go">휠체어로 다니는 여행자가 되어 앱을 따라가요 →</p>
-    <a class="vlink" href="https://moduui-olle.vercel.app/video/moduui-olle-3min.mp4">▶ 발표 영상 전체 보기</a>
-    <div class="steps">
-      <div class="st"><span class="n">1</span><b>휠체어<br>선택</b><span>첫 화면에서 내 이동 방식 고르기</span><em>10초</em></div>
-      <div class="st"><span class="n">2</span><b>길벗에게<br>묻기</b><span>홈의 "가까운 화장실" 버튼</span><em>13초</em></div>
-      <div class="st key"><span class="n">3</span><b>금능 360<br>미리 걷기</b><span>지점마다 노면·기울기 판정</span><em>19초</em></div>
-      <div class="st key"><span class="n">4</span><b>도슨트<br>올리</b><span>목소리와 자막으로 해설, 묻고 답하기</span><em>37초</em></div>
-      <div class="st key"><span class="n">5</span><b>외돌개<br>현장 AR</b><span>정류장·가게·주차 방향과 거리</span><em>14초</em></div>
-    </div>
-    <div class="foot"><span>모두의올레</span><span>3 / 10</span></div>
-  </section>
-
-  <!-- 시연 장면 5장. 폰 화면은 실제 앱을 375×667로 녹화한 영상, 사진은 영상을 못 틀 때와 PDF에 쓴다 -->
-  <section class="slide demo" aria-label="시연 1. 내 이동 방식 고르기">
-    <div class="phone"><div class="scr" data-shot="images/demo/demo-1-start.png">
-      <video src="video/demo-1-start.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
-      <img alt="첫 화면: 로그인 없이 쓰기와 이동 방식 고르기">
-      <div class="ph">사진 넣을 자리<b>images/demo/demo-1-start.png</b></div>
-    </div></div>
-    <div class="info">
-      <span class="eyebrow"><span class="t">시연 1 / 5</span>10초</span>
-      <h2>내 이동 방식 고르기</h2>
-      <ol class="press"><li><i>1</i>로그인 없이 쓰기</li><li><i>2</i>아래로 내려 이렇게 시작할게요</li></ol>
-      <p class="see">"휠체어로 다녀요"는 처음부터 골라져 있어요. 시작하면 홈이 <b>내 이동 방식: 휠체어</b>에 맞춰져요.</p>
-      <p class="say"><small>할 말</small>휠체어로 다니는 여행자가 되어 볼게요. 로그인 없이 바로 시작합니다.</p>
-      <a class="vlink" href="https://moduui-olle.vercel.app/video/demo-1-start.mp4">▶ 작동 영상 보기</a>
-    </div>
-    <div class="foot"><span>모두의올레</span><span>4 / 10</span></div>
-  </section>
-
-  <section class="slide demo" aria-label="시연 2. 길벗에게 화장실 묻기">
-    <div class="phone"><div class="scr" data-shot="images/demo/demo-2-home.png">
-      <video src="video/demo-2-toilet.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
-      <img alt="홈 화면: 가까운 화장실 버튼">
-      <div class="ph">사진 넣을 자리<b>images/demo/demo-2-home.png</b></div>
-    </div></div>
-    <div class="info">
-      <span class="eyebrow"><span class="t">시연 2 / 5</span>13초</span>
-      <h2>길벗에게 화장실 묻기</h2>
-      <ol class="press"><li><i>1</i>가까운 화장실</li></ol>
-      <p class="see">누르면 길벗에게 "근처 화장실"이 자동으로 물어져요. 답: <b>"350m 앞에 장애인 화장실이 있어요. 지금 열려 있고, 입구에 경사로가 있어요."</b></p>
-      <p class="say"><small>할 말</small>가장 급한 건 화장실이죠. 버튼 하나로 길벗이 삼백오십 미터 앞 장애인 화장실을 알려 줍니다. 입구에 경사로도 있대요.</p>
-      <a class="vlink" href="https://moduui-olle.vercel.app/video/demo-2-toilet.mp4">▶ 작동 영상 보기</a>
-    </div>
-    <div class="foot"><span>모두의올레</span><span>5 / 10</span></div>
-  </section>
-
-  <section class="slide demo" aria-label="시연 3. 금능 360 미리 걷기">
-    <div class="phone"><div class="scr" data-shot="images/demo/demo-3-walk.png">
-      <video src="video/demo-3-walk.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
-      <img alt="금능 해안길 360 미리 걷기 화면: 재생 버튼">
-      <div class="ph">사진 넣을 자리<b>images/demo/demo-3-walk.png</b></div>
-    </div></div>
-    <div class="info">
-      <span class="eyebrow"><span class="t">시연 3 / 5</span>19초</span>
-      <h2>금능 360 미리 걷기</h2>
-      <ol class="press"><li><i>1</i>360 미리 걷기</li><li><i>2</i>▶ 재생</li></ol>
-      <p class="see">앉은 눈높이로 길을 따라 앞으로 가요. 지점마다 <b>노면·기울기를 휠체어 기준으로 판정</b>해요.</p>
-      <p class="say"><small>할 말</small>가기 전에 길을 미리 걸어 봅니다. 재생을 누르면 앉은 눈높이로 길을 따라가고, 지점마다 노면과 기울기가 휠체어로 괜찮은지 알려 줍니다.</p>
-      <a class="vlink" href="https://moduui-olle.vercel.app/video/demo-3-walk.mp4">▶ 작동 영상 보기</a>
-    </div>
-    <div class="foot"><span>모두의올레</span><span>6 / 10</span></div>
-  </section>
-
-  <section class="slide demo" aria-label="시연 4. 도슨트 올리의 해설">
+  <!-- 5장: 실제 앱을 녹화한 40초 시연 영상 하나. 사진은 영상을 못 틀 때와 PDF에 쓴다 -->
+  <section class="slide demo" aria-label="5. 시연">
     <div class="phone"><div class="scr" data-shot="images/demo/demo-olli.png">
-      <video src="video/demo-olli.mp4" data-sound playsinline preload="auto" aria-hidden="true"></video>
-      <img alt="버추얼 휴먼 도슨트 올리가 자막과 함께 해설하는 화면">
+      <video src="video/demo-40s.mp4" data-sound playsinline preload="auto" aria-hidden="true"></video>
+      <img alt="앱에서 도슨트 올리가 자막과 함께 해설하는 화면">
       <div class="ph">사진 넣을 자리<b>images/demo/demo-olli.png</b></div>
     </div></div>
     <div class="info">
-      <span class="eyebrow"><span class="t">시연 4 / 5</span>37초</span>
-      <h2>도슨트 올리의 해설</h2>
-      <ol class="press"><li><i>1</i>▶ 듣기</li><li><i>2</i>화장실은 어디예요?</li></ol>
-      <p class="see">올리가 <b>목소리와 자막</b>으로 해설하고, 읽는 단어가 자막에 표시돼요. 궁금한 것을 누르면 바로 대답해요.</p>
-      <p class="say"><small>할 말</small>이 길을 안내하는 도슨트 올리입니다. 듣기를 누르면 목소리와 자막으로 해설하고, 궁금한 것도 물어볼 수 있습니다.</p>
-      <a class="vlink" href="https://moduui-olle.vercel.app/video/demo-olli.mp4">▶ 작동 영상 보기</a>
+      <span class="eyebrow"><span class="t">시연</span>실제 앱 화면 40초</span>
+      <h2>앱으로 직접 걸어 볼게요</h2>
+      <ol class="press"><li><i>1</i>휠체어로 시작</li><li><i>2</i>가까운 화장실 찾기</li><li><i>3</i>360 미리 걷기</li><li><i>4</i>도슨트 올리의 해설</li><li><i>5</i>현장 AR로 방향 찾기</li></ol>
+      <a class="vlink" href="https://moduui-olle.vercel.app/video/demo-40s.mp4">▶ 40초 시연 영상 보기</a>
+      <a class="vlink" href="https://moduui-olle.vercel.app/video/moduui-olle-3min.mp4">▶ 발표 영상 전체 보기</a>
     </div>
-    <div class="foot"><span>모두의올레</span><span>7 / 10</span></div>
+    <div class="foot"><span>모두의올레</span><span>5 / 7</span></div>
   </section>
 
-  <section class="slide demo" aria-label="시연 5. 외돌개 현장 AR">
-    <div class="phone"><div class="scr" data-shot="images/demo/demo-4-ar.png">
-      <video src="video/demo-4-ar.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
-      <img alt="외돌개 전망 산책로 현장 AR 화면: 보는 방향 막대">
-      <div class="ph">사진 넣을 자리<b>images/demo/demo-4-ar.png</b></div>
-    </div></div>
-    <div class="info">
-      <span class="eyebrow"><span class="t">시연 5 / 5</span>14초</span>
-      <h2>외돌개 현장 AR</h2>
-      <ol class="press"><li><i>1</i>현장 AR</li><li><i>2</i>보는 방향 막대를 좌우로 밀기</li></ol>
-      <p class="see">방향을 돌리면 <b>정류장·가게·장애인 주차</b> 표시가 따라 움직여요. 카메라는 켜지 않고 예시 풍경으로 보여 줘요.</p>
-      <p class="say"><small>할 말</small>현장에서는 에이알로 봅니다. 방향을 돌리면 정류장과 가게, 장애인 주차가 어느 쪽, 몇 미터인지 바로 보입니다.</p>
-      <a class="vlink" href="https://moduui-olle.vercel.app/video/demo-4-ar.mp4">▶ 작동 영상 보기</a>
-    </div>
-    <div class="foot"><span>모두의올레</span><span>8 / 10</span></div>
-  </section>
-
-  <section class="slide s4" aria-label="4. 배운 점">
+  <section class="slide s4" aria-label="6. 배운 점">
     <span class="eyebrow"><span class="t">배운 점</span>만들면서 알게 된 것</span>
     <h2>기능보다 정직한 정보가 먼저</h2>
     <div class="ls">
@@ -299,19 +234,19 @@
       <div class="l"><i>♿</i><b>접근성은 처음부터</b><span>큰 글씨, 소리로 듣기, 쉬운 말을<br>나중이 아니라 처음부터 넣었어요</span></div>
       <div class="l"><i>📱</i><b>휴대폰에서 끊김 없이</b><span>현장에서 쓰는 앱이라<br>렉 없이 도는 것이 곧 기능이었어요</span></div>
     </div>
-    <div class="foot"><span>모두의올레</span><span>9 / 10</span></div>
+    <div class="foot"><span>모두의올레</span><span>6 / 7</span></div>
   </section>
 
-  <section class="slide s5" aria-label="5. 마무리">
+  <section class="slide s5" aria-label="7. 마무리">
     <img src="images/olle-hero.svg" alt="">
     <h2>쉬멍 걸으멍, 모두의 올레</h2>
     <p class="lead">누구나 쉬어 가며 걷는 올레길을 만들어요.</p>
     <span class="next">다음 단계: 실제 촬영·실측 데이터로</span>
-    <div class="foot"><span>모두의올레</span><span>10 / 10</span></div>
+    <div class="foot"><span>모두의올레</span><span>7 / 7</span></div>
   </section>
 
   <button class="play" id="play" type="button" aria-pressed="false"><b aria-hidden="true">▶</b><span>음성과 함께 재생</span></button>
-  <div class="cap2" id="cap2" role="status" aria-live="polite"><span class="no" id="cap-no">1 / 13</span><span class="tx" id="cap-tx"></span><span class="bar" aria-hidden="true"><i id="cap-bar"></i></span></div>
+  <div class="cap2" id="cap2" role="status" aria-live="polite"><span class="no" id="cap-no">1 / 12</span><span class="tx" id="cap-tx"></span><span class="bar" aria-hidden="true"><i id="cap-bar"></i></span></div>
 </div>
 <div class="hint" id="hint">← → 로 넘기기 · F 전체 화면</div>
 <script>
@@ -321,10 +256,12 @@
     var s = Math.min(innerWidth / 1600, innerHeight / 900);
     stage.style.transform = 'scale(' + s + ') translate(-50%,-50%)';
   }
+  var RENDER = /[?&]render=/.test(location.search);
   function go(n) {
     var was = i; i = Math.max(0, Math.min(slides.length - 1, n));
     slides.forEach(function (el, k) { el.classList.toggle('on', k === i); });
     history.replaceState(null, '', '#' + (i + 1)); stage.classList.toggle('indemo', slides[i].classList.contains('demo')); stage.classList.remove('olli');
+    if (!slides[i].classList.contains('doc') && window.OLLE_DOCPAUSE) OLLE_DOCPAUSE();
     [].forEach.call(document.querySelectorAll('.scr video'), function (v) {
       var s = v.parentNode; if (!slides[i].contains(v)) { v.pause(); return; }
       if (was === i && !v.paused) return;
@@ -348,27 +285,28 @@
      문장마다 audio/script/script-NN.wav 를 차례로 틀고, 그 문장의 슬라이드로 넘기며,
      음성 길이의 정해진 지점(0~1)에서 움직임(강조·누를 곳 표시)을 하나씩 보여 준다.
      len: 미리 잰 음성 길이(초). 음성 파일을 못 틀면 이 길이로 자막만 넘긴다. */
-  // clip: 시연 영상 길이(초), then: 영상 속 올리가 말할 때 바뀌는 자막 [영상 시각, 말, 움직임]
+  // no: 음성 파일 번호, film: 말이 끝난 뒤 다큐 30초 재생, clip: 시연 영상 길이(초)
+  // then: 시연 영상 시각에 맞춘 움직임 [초, 자막(없으면 그대로), 강조, 음성 번호 또는 '올리'(영상 속 목소리)]
   var LINES = [
-    { s: 1, len: 8.4, t: '안녕하세요, 모두의올레입니다. 장애인과 이동약자도 불편 없이 걷는 올레길을 만듭니다.', cue: [[0, '.brand']] },
-    { s: 1, len: 13.6, t: '휠체어로 올레길을 가려면 경사, 노면, 계단, 화장실을 알아야 합니다. 그런데 이 정보가 흩어져 있어, 가 보기 전엔 갈 수 있는지 알 수 없습니다.',
-      cue: [[.12, '.qs .q:nth-child(1)'], [.2, '.qs .q:nth-child(2)'], [.27, '.qs .q:nth-child(3)'], [.34, '.qs .q:nth-child(4)'], [.55, '.s1 .lead']] },
-    { s: 2, len: 9.8, t: '그래서 에이아이 길벗과 함께 미리 걷는 올레길을 만들었습니다. 내 이동 방식에 맞춰 코스와 화장실을 골라 줍니다.', cue: [[0, '.s2 h2'], [.55, '.s2 .lead']] },
-    { s: 2, len: 11.9, t: '삼백육십 미리 걷기로 길을 먼저 보고, 노면과 기울기를 판단합니다. 도슨트 올리가 해설하고, 현장에서는 에이알로 길을 찾습니다.',
-      cue: [[0, '.chips .chip:nth-child(2)'], [.27, '.chips .chip:nth-child(3)'], [.52, '.chips .chip:nth-child(4)'], [.75, '.chips .chip:nth-child(5)']] },
-    { s: 3, len: 3.1, t: '이제 앱을 직접 눌러 보겠습니다.', cue: [[0, '.steps']] },
-    // 시연 장면: 영상 속에서 누르는 순간에 맞춰 오른쪽의 누를 곳이 강조된다
-    { s: 4, len: 6.3, clip: 10, t: '휠체어로 다니는 여행자가 되어 볼게요. 로그인 없이 바로 시작합니다.', cue: [[.13, '.press li:nth-child(1)'], [.8, '.press li:nth-child(2)']] },
-    { s: 5, len: 11.1, clip: 13, t: '가장 급한 건 화장실이죠. 버튼 하나로 길벗이 삼백오십 미터 앞 장애인 화장실을 알려 줍니다. 입구에 경사로도 있대요.', cue: [[.18, '.press li:nth-child(1)'], [.45, '.see']] },
-    { s: 6, len: 11.4, clip: 19, t: '가기 전에 길을 미리 걸어 봅니다. 재생을 누르면 앉은 눈높이로 길을 따라가고, 지점마다 노면과 기울기가 휠체어로 괜찮은지 알려 줍니다.', cue: [[.08, '.press li:nth-child(1)'], [.33, '.press li:nth-child(2)'], [.62, '.see']] },
-    { s: 7, len: 9.7, clip: 37, t: '이 길을 안내하는 도슨트 올리입니다. 듣기를 누르면 목소리와 자막으로 해설하고, 궁금한 것도 물어볼 수 있습니다.', cue: [[0, '.demo.on h2']],
-      then: [[10.3, '혼저옵서예, 저는 길벗 도슨트 올리예요. 금능 해안길은 바다를 오른쪽에 두고 걷는 평탄한 길이에요. 오른쪽 바다 위 섬이 비양도예요.', '.press li:nth-child(1)'],
-             [24.1, '끝 지점 금능해수욕장 쪽에 장애인 화장실이 있다는 자료가 있어요. 여기서 약 2km예요. 가기 전에 한 번 더 확인해 주세요.', '.press li:nth-child(2)']] },
-    { s: 8, len: 10.4, clip: 14, t: '현장에서는 에이알로 봅니다. 방향을 돌리면 정류장과 가게, 장애인 주차가 어느 쪽, 몇 미터인지 바로 보입니다.', cue: [[.1, '.press li:nth-child(1)'], [.32, '.press li:nth-child(2)'], [.62, '.see']] },
-    { s: 9, len: 10, t: '만들면서 배운 점은, 기능보다 정직한 정보가 먼저라는 것입니다. 예시 정보는 예시라고 분명히 적었습니다.', cue: [[0, '.s4 h2'], [.55, '.ls .l:nth-child(1)']] },
-    { s: 9, len: 6.7, t: '접근성은 처음부터 넣었고, 휴대폰에서 끊김 없이 돌도록 다듬었습니다.', cue: [[0, '.ls .l:nth-child(2)'], [.45, '.ls .l:nth-child(3)']] },
-    { s: 10, len: 9.5, t: '다음은 실제 촬영과 실측 데이터로 바꾸는 것입니다. 쉬멍 걸으멍, 모두의 올레. 감사합니다.', cue: [[0, '.s5 .next'], [.5, '.s5 h2']] }
+    { no: 1, s: 1, len: 5.7, film: 30, t: '먼저, 시각장애인이 걷는 올레길 이야기를 잠깐 보시겠습니다.', cue: [] },
+    { no: 2, s: 2, len: 9.5, t: '올레길 걷기를 꿈꾸는 분들이 많습니다. 모두의올레는 장애인과 이동약자도 불편 없이 걷는 올레길을 만듭니다.', cue: [[.35, '.brand h1'], [.55, '.brand .sl']] },
+    { no: 3, s: 3, len: 13, t: '올레길을 걸으려면 경사, 노면, 계단, 화장실을 알아야 합니다. 그런데 이 정보가 흩어져 있어, 가 보기 전엔 갈 수 있는지 알 수 없습니다.',
+      cue: [[.1, '.qs .q:nth-child(1)'], [.17, '.qs .q:nth-child(2)'], [.23, '.qs .q:nth-child(3)'], [.3, '.qs .q:nth-child(4)'], [.52, '.lead']] },
+    { no: 4, s: 4, len: 9.8, t: '그래서 에이아이 길벗과 함께 미리 걷는 올레길을 만들었습니다. 내 이동 방식에 맞춰 코스와 화장실을 골라 줍니다.', cue: [[0, '.s2 h2'], [.55, '.s2 .lead']] },
+    { no: 5, s: 4, len: 12.5, t: '삼백육십 미리 걷기로 길을 먼저 보고, 노면과 기울기를 판단합니다. 도슨트 올리가 목소리로 해설하고, 현장에서는 에이알로 길을 찾습니다.',
+      cue: [[0, '.chips .chip:nth-child(2)'], [.25, '.chips .chip:nth-child(3)'], [.49, '.chips .chip:nth-child(4)'], [.74, '.chips .chip:nth-child(5)']] },
+    { no: 6, s: 4, len: 3.1, t: '이제 앱을 직접 눌러 보겠습니다.', cue: [] },
+    { no: 7, s: 5, len: 8.3, clip: 40, t: '휠체어로 시작합니다. 화장실을 누르면, 삼백오십 미터 앞 장애인 화장실을 알려 줍니다.', cue: [],
+      then: [[0, null, '.press li:nth-child(1)'], [3, null, '.press li:nth-child(2)'],
+             [10.3, '가기 전에 길을 미리 걸어 봅니다. 지점마다 노면과 기울기가 괜찮은지 알려 줍니다.', '.press li:nth-child(3)', 8],
+             [20, '혼저옵서예, 저는 길벗 도슨트 올리예요. 금능 해안길은 바다를 오른쪽에 두고 걷는 평탄한 길이에요.', '.press li:nth-child(4)', '올리'],
+             [30.1, '현장에서는 에이알로, 정류장과 주차가 어느 쪽, 몇 미터인지 보여 줍니다.', '.press li:nth-child(5)', 9]] },
+    { no: 10, s: 6, len: 10, t: '만들면서 배운 점은, 기능보다 정직한 정보가 먼저라는 것입니다. 예시 정보는 예시라고 분명히 적었습니다.', cue: [[0, '.s4 h2'], [.55, '.ls .l:nth-child(1)']] },
+    { no: 11, s: 6, len: 6.7, t: '접근성은 처음부터 넣었고, 휴대폰에서 끊김 없이 돌도록 다듬었습니다.', cue: [[0, '.ls .l:nth-child(2)'], [.45, '.ls .l:nth-child(3)']] },
+    { no: 12, s: 7, len: 9.5, t: '다음은 실제 촬영과 실측 데이터로 바꾸는 것입니다. 쉬멍 걸으멍, 모두의 올레. 감사합니다.', cue: [[0, '.s5 .next'], [.5, '.s5 h2']] }
   ];
+  var TOTAL = 12;
+  function wav(no) { return 'audio/script/script-' + (no < 10 ? '0' : '') + no + '.wav'; }
   var P = { on: false, n: 0, au: null, timers: [], raf: 0, t0: 0, dur: 0 };
   var btn = document.getElementById('play'), cap = document.getElementById('cap2');
   function clearCues() {
@@ -380,49 +318,77 @@
     [].forEach.call(slides[i].querySelectorAll('.cuehl'), function (e) { e.classList.remove('cuehl'); }); el.classList.add('cuehl');
   }
   function bar() { var k = Math.min(1, (performance.now() - P.t0) / (P.dur * 1000)); document.getElementById('cap-bar').style.width = (k * 100) + '%'; if (P.on && k < 1) P.raf = requestAnimationFrame(bar); }
-  function olliSay(c) { // 올리가 말하는 동안의 자막
-    stage.classList.add('olli'); document.getElementById('cap-no').textContent = '올리'; document.getElementById('cap-tx').textContent = c[1]; cueEl(c[2]);
+  function step(c, quiet) { // 시연 영상 속 움직임 하나: 강조 + 자막 + (있으면) 음성
+    cueEl(c[2]); if (!c[1] || quiet) return;
+    var olli = c[3] === '올리'; stage.classList.toggle('olli', olli);
+    document.getElementById('cap-no').textContent = olli ? '올리' : c[3] + ' / ' + TOTAL; document.getElementById('cap-tx').textContent = c[1];
+    if (!olli && !RENDER) { P.au2 = new Audio(wav(c[3])); var q = P.au2.play(); if (q && q.catch) q.catch(function () {}); }
   }
   function line(n) {
     if (!P.on) return;
     if (n >= LINES.length) { P.timers.push(setTimeout(stopPlay, 1500)); return; }
     var L = LINES[n], changed = i !== L.s - 1; P.n = n; clearCues(); go(L.s - 1); var from = performance.now();
-    (L.then || []).forEach(function (c) { P.timers.push(setTimeout(function () { if (P.on) olliSay(c); }, c[0] * 1000)); });
-    document.getElementById('cap-no').textContent = (n + 1) + ' / ' + LINES.length;
+    (L.then || []).forEach(function (c) { P.timers.push(setTimeout(function () { if (P.on) step(c); }, c[0] * 1000)); });
+    document.getElementById('cap-no').textContent = L.no + ' / ' + TOTAL;
     document.getElementById('cap-tx').textContent = L.t;
     var wait = changed && n ? 500 : 150; // 슬라이드가 바뀌면 화면을 먼저 보여 주고 말한다
     P.timers.push(setTimeout(function () {
       if (!P.on) return;
-      var au = new Audio('audio/script/script-' + (n < 9 ? '0' : '') + (n + 1) + '.wav'), started = false; P.au = au;
+      var au = new Audio(wav(L.no)), started = false; P.au = au;
       function begin(d) {
         if (started) return; started = true; P.dur = d || L.len; P.t0 = performance.now(); bar();
         L.cue.forEach(function (c) { P.timers.push(setTimeout(function () { if (P.on) cueEl(c[1]); }, c[0] * P.dur * 1000)); });
       }
       function next() { if (!P.on || P.au !== au) return; P.au = null;
+        if (L.film) { playDoc(function () { if (P.on) line(n + 1); }); return; }
         var left = (L.clip || 0) * 1000 - (performance.now() - from); // 시연은 영상이 끝날 때까지 기다린다
         if (left > 0) P.timers.push(setTimeout(function () { line(n + 1); }, left)); else line(n + 1); }
       au.onplaying = function () { begin(au.duration && isFinite(au.duration) ? au.duration : L.len); };
       au.onended = next;
       // 음성을 못 틀면(파일 없음·소리 막힘) 잰 길이만큼 자막으로만 진행
-      function silent() { if (P.au !== au) return; begin(L.len); P.timers.push(setTimeout(next, L.len * 1000)); }
+      function silent() { if (P.au !== au || started) return; begin(L.len); P.timers.push(setTimeout(next, L.len * 1000)); }
       au.onerror = silent;
+      P.timers.push(setTimeout(function () { if (!started && P.au === au) { au.onplaying = au.onended = null; au.pause(); silent(); } }, 4000)); // 4초 안에 소리가 안 나오면 자막으로
       var pr = au.play(); if (pr && pr.catch) pr.catch(silent);
     }, wait));
   }
+  /* ---------- 1장 다큐: 유튜브 재생창으로 2:20~2:50만 ---------- */
+  var DOC = { id: 'xiV7wzJO2cA', from: 140, to: 170, p: null, ready: false, iv: 0 };
+  window.onYouTubeIframeAPIReady = function () {
+    DOC.p = new YT.Player('docyt', { videoId: DOC.id, playerVars: { start: DOC.from, end: DOC.to, rel: 0, playsinline: 1, origin: location.origin }, events: { onReady: function () { DOC.ready = true; } } });
+  };
+  function pauseDoc() { clearInterval(DOC.iv); if (DOC.ready) try { DOC.p.pauseVideo(); } catch (e) {} }
+  function playDoc(done) {
+    pauseDoc(); stage.classList.add('film'); var t0 = performance.now(), seen = false;
+    function end() { pauseDoc(); stage.classList.remove('film'); if (done) done(); }
+    if (DOC.ready) DOC.p.loadVideoById({ videoId: DOC.id, startSeconds: DOC.from, endSeconds: DOC.to });
+    DOC.iv = setInterval(function () {
+      var s = DOC.ready ? DOC.p.getPlayerState() : -9, el = (performance.now() - t0) / 1000;
+      if (s === 1 && !seen) { seen = true; try { DOC.p.unloadModule('captions'); } catch (e) {} } // 영상에 자막이 이미 있어 자동 자막은 끈다
+      if (seen && (s === 0 || DOC.p.getCurrentTime() >= DOC.to - .1)) return end();
+      if (done && !seen && el > (DOC.ready ? 12 : 3)) end(); // 인터넷이 없거나 막혀 안 나오면 다음으로
+    }, 150);
+  }
+  document.getElementById('docplay').addEventListener('click', function () { this.blur(); playDoc(); });
+  // 유튜브 창을 누른 뒤에도 화살표 키로 슬라이드가 넘어가게, 키보드를 발표자료로 되돌린다
+  addEventListener('blur', function () { setTimeout(function () { var a = document.activeElement; if (a && a.tagName === 'IFRAME') { a.blur(); window.focus(); } }, 200); });
+  if (!RENDER && /^http/.test(location.protocol)) { var ys = document.createElement('script'); ys.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(ys); }
   function startPlay() {
     if (P.on) return; P.on = true; stage.classList.add('auto');
     btn.setAttribute('aria-pressed', 'true'); btn.querySelector('b').textContent = '■'; btn.querySelector('span').textContent = '멈추기';
     line(0);
   }
   function stopPlay() {
-    P.on = false; clearCues(); if (P.au) { P.au.pause(); P.au = null; }
-    stage.classList.remove('auto', 'olli'); [].forEach.call(document.querySelectorAll('.scr video'), function (v) { v.pause(); });
+    P.on = false; clearCues(); if (P.au) { P.au.pause(); P.au = null; } if (P.au2) { P.au2.pause(); P.au2 = null; } pauseDoc();
+    stage.classList.remove('auto', 'olli', 'film'); [].forEach.call(document.querySelectorAll('.scr video'), function (v) { v.pause(); });
     btn.setAttribute('aria-pressed', 'false'); btn.querySelector('b').textContent = '▶'; btn.querySelector('span').textContent = '음성과 함께 재생';
   }
   btn.addEventListener('click', function () { if (P.on) stopPlay(); else startPlay(); });
   // 재생 중에 화살표로 넘기면 자동 재생을 멈추고 손으로 넘기기로 돌아간다
   addEventListener('keydown', function (e) { if (P.on && /^(ArrowRight|ArrowLeft|PageUp|PageDown|Home|End| )$/.test(e.key) && e.target !== btn) stopPlay(); }, true);
-  window.OLLE_PLAY = P; window.OLLE_LINES = LINES;
+  window.OLLE_PLAY = P; window.OLLE_LINES = LINES; window.OLLE_DOCPAUSE = function () { pauseDoc(); stage.classList.remove('film'); };
+  // 손으로 넘길 때도 시연 영상 시각에 맞춰 순서를 강조한다
+  [].forEach.call(document.querySelectorAll('.scr video'), function (v) { v.addEventListener('timeupdate', function () { if (P.on || RENDER || v.paused) return; var c = null; LINES.forEach(function (L) { (L.then || []).forEach(function (x) { if (x[0] <= v.currentTime) c = x; }); }); if (c) step(c, true); }); });
   go((parseInt(location.hash.slice(1), 10) || 1) - 1);
   // 영상 만들기용 화면 찍기 모드: ?render=문장번호(0부터),나온 움직임 수  (예: ?render=5,1)
   //   ?render=end 는 재생이 끝난 뒤 마지막 화면. 음성 없이 그 순간의 화면만 그린다.
@@ -433,10 +399,10 @@
     else {
       var rn = +RQ[2], rk = +RQ[3], RL = LINES[rn];
       P.on = true; stage.classList.add('auto'); go(RL.s - 1);
-      document.getElementById('cap-no').textContent = (rn + 1) + ' / ' + LINES.length;
+      document.getElementById('cap-no').textContent = RL.no + ' / ' + TOTAL;
       document.getElementById('cap-tx').textContent = RL.t;
       for (var rj = 0; rj < rk && rj < RL.cue.length; rj++) cueEl(RL.cue[rj][1]);
-      if (rk > RL.cue.length && RL.then) olliSay(RL.then[rk - RL.cue.length - 1]);
+      for (var rt = 0; RL.then && rt < rk - RL.cue.length; rt++) step(RL.then[rt]);
     }
   }
 })();
