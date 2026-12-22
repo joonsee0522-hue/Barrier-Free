@@ -1,4 +1,4 @@
-/* 360 미리 걷기 · 도슨트 · 현장 AR 화면 (모두의올레 2.0). 이 화면들(.v2x) 안에만 적용한다 */
+/* 360° 미리 걷기 · 도슨트 · 현장 AR 화면 (모두의올레 2.0). 이 화면들(.v2x) 안에만 적용한다 */
 .v2x{--good:#1E7B4F;--warn:#A85F00;--bad:#B3261E}
 .v2x p{margin:0}
 .v2x header.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
@@ -160,7 +160,7 @@
   .v2x .avatar .eyes,.v2x .avatar.talk .mouth,.v2x .avatar.talk .hand{animation:none}
   .v2x .fade,.v2x .track .fill,.v2x .alab{transition:none}
 }
-/* 현장 AR: 카메라를 켜기 전에는 이 지점의 360 풍경을 보는 방향대로 깔아 현실감을 준다 */
+/* 현장 AR: 카메라를 켜기 전에는 이 지점의 360° 풍경을 보는 방향대로 깔아 현실감을 준다 */
 .v2x .arstage #a-bg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .v2x .arstage.cam #a-bg{display:none}
 .v2x .alab.near b{font-size:17px}

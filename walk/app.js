@@ -1,5 +1,5 @@
-/* 모두의올레 2.0: 360 미리 걷기, 노면·기울기, 버추얼 휴먼 도슨트, 현장 AR (앱 index.html의 #walk, #walk/동선/지점, #ar/동선/지점 화면)
- * 외부 라이브러리 없이 WebGL 하나로 360 화면을 그린다. 키·비밀번호는 쓰지 않는다. */
+/* 모두의올레 2.0: 360° 미리 걷기, 노면·기울기, 버추얼 휴먼 도슨트, 현장 AR (앱 index.html의 #walk, #walk/동선/지점, #ar/동선/지점 화면)
+ * 외부 라이브러리 없이 WebGL 하나로 360° 화면을 그린다. 키·비밀번호는 쓰지 않는다. */
 (function () {
   'use strict';
   var D = window.V2, $ = function (s) { return document.querySelector(s); };
@@ -36,7 +36,7 @@
     return { care: care, bad: bad, max: max };
   }
 
-  /* ---------- 360 예시 그림 만들기 (등장방형 2:1) ---------- */
+  /* ---------- 360° 예시 그림 만들기 (등장방형 2:1) ---------- */
   var SURF = {
     deck: function (X, Z, h) { var k = Z / 0.14, f = k - Math.floor(k), n = hash(Math.floor(k), 3) * 26; return f < 0.09 ? [70, 48, 30] : [176 + n, 128 + n * .7, 82 + n * .4]; },
     asphalt: function (X, Z, h) { var n = h * 22; return Math.abs(X) > 0.9 * W_ && Math.abs(X) < W_ ? [222, 222, 214] : [92 + n, 96 + n, 99 + n]; },
@@ -50,7 +50,7 @@
   function inRange(lonDeg, r) { var a = ((lonDeg - r[0]) % 360 + 360) % 360, b = ((r[1] - r[0]) % 360 + 360) % 360; return a <= b; }
 
   var cache = {};
-  // 360 그림을 한 번에 그리면 화면이 0.4초(휴대폰은 1~2초) 멈춘다 → 줄 단위로 나눠, 화면이 움직이는 사이사이에 조금씩 그린다
+  // 360° 그림을 한 번에 그리면 화면이 0.4초(휴대폰은 1~2초) 멈춘다 → 줄 단위로 나눠, 화면이 움직이는 사이사이에 조금씩 그린다
   function panoJob(p, rt, W) {
     var H = W / 2, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     var g = cv.getContext('2d'), img = g.createImageData(W, H), px = img.data;
@@ -156,7 +156,7 @@
     later();
   }
 
-  /* ---------- WebGL 360 화면 ---------- */
+  /* ---------- WebGL 360° 화면 ---------- */
   var V = { yaw: 0, pitch: -0.12, fov: 75, mix: 0, gl: null, ok: false, tok: 0, anim: null };
   function initGL() {
     var cv = $('#pano'), gl = cv.getContext('webgl', { antialias: false, preserveDrawingBuffer: true });
@@ -414,7 +414,7 @@
         '<p class="sub" style="font-size:15px">' + esc(r.summary) + '</p>' +
         '<div class="surf">' + Object.keys(kinds).map(function (k) { return '<span class="tag">' + esc(k) + '</span>'; }).join('') + '</div>' +
         '<p class="small"><b style="color:var(--ink)">' + esc(PROFILES[prof].label) + '</b> 기준 · 가장 가파른 곳 ' + sm.max + '% · 주의 ' + sm.care + '곳 · 어려움 ' + sm.bad + '곳</p>' +
-        '<div class="acts"><a class="btn fill" href="#walk/' + r.id + '">360 미리 걷기</a><a class="btn" href="#ar/' + r.id + '/0">현장 AR</a></div></div>';
+        '<div class="acts"><a class="btn fill" href="#walk/' + r.id + '">360° 미리 걷기</a><a class="btn" href="#ar/' + r.id + '/0">현장 AR</a></div></div>';
       box.appendChild(el);
       var c = document.createElement('canvas'); c.width = 512; c.height = 300; c.setAttribute('aria-hidden', 'true'); el.querySelector('.thumb').prepend(c);
       panoAsync(r.points[0], r).then(function (th) { var k = th.width / 1024; c.getContext('2d').drawImage(th, 256 * k, 106 * k, 512 * k, 300 * k, 0, 0, 512, 300); });
@@ -444,8 +444,8 @@
       return { pl: pl, d: d, b: b, rel: rel, info: D.places[pl.cat] };
     }).filter(function (x) { return x.d <= A.rad && (A.cat === 'all' || A.cat === x.info.kind || A.cat === x.pl.cat); }).sort(function (a, b) { return a.d - b.d; });
   }
-  // 카메라를 켜기 전: 이 지점의 360 풍경을 보는 방향(나침반)에 맞춰 잘라 배경으로 그린다
-  // 360 그림의 가운데(0°)는 다음 지점 쪽(걷는 방향). 보는 방향과의 차이만큼 돌려서 자른다
+  // 카메라를 켜기 전: 이 지점의 360° 풍경을 보는 방향(나침반)에 맞춰 잘라 배경으로 그린다
+  // 360° 그림의 가운데(0°)는 다음 지점 쪽(걷는 방향). 보는 방향과의 차이만큼 돌려서 자른다
   function fwdOf(r, pt) { var i = r.points.indexOf(pt), a = r.points[i], b = r.points[i + 1]; return b ? bearing(a.g, b.g) : bearing(r.points[i - 1].g, a.g); }
   function paintARbg(W, H) {
     var cv = $('#a-bg'); if (!cv || A.stream) return;
@@ -621,7 +621,7 @@
       if (!A.real) A.here = A.pt.g;
       $('#a-back').href = '#walk/' + r2.id + '/' + r2.points.indexOf(A.pt);
       arCats(); paintAR(); if (RV.on) rvShow(); document.title = '현장 AR · 모두의올레';
-    } else if (h[0] === 'walk') { paintHome(); document.title = '360 미리 걷기 · 모두의올레'; }
+    } else if (h[0] === 'walk') { paintHome(); document.title = '360° 미리 걷기 · 모두의올레'; }
     else document.title = T0;
   }
   // 걷기 화면 안에서 동선 지점이 바뀌어도 AR 링크를 맞춘다

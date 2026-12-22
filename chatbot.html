@@ -79,7 +79,7 @@ svg.ic{width:24px;height:24px}
 </div>
 </div>
 <div class="quick" id="quick" aria-label="빠른 질문">
-<button>360 미리 걷기</button><button>노면·기울기</button><button>주변 찾기 AR</button><button>근처 화장실</button><button>쉬어 갈 곳</button><button>이야기 듣기</button><button>바람 세면?</button><button>제보하기</button>
+<button>360° 미리 걷기</button><button>노면·기울기</button><button>주변 찾기 AR</button><button>근처 화장실</button><button>쉬어 갈 곳</button><button>이야기 듣기</button><button>바람 세면?</button><button>제보하기</button>
 </div>
 <form id="f">
 <input id="q" aria-label="올레 길벗에게 보낼 말" placeholder="궁금한 걸 물어보세요">
@@ -96,16 +96,16 @@ var A={
 '제보하기':'고마워요! 무엇을 알려 주실래요? 길이 막혔어요 / 시설이 고장 났어요 / 공사 중이에요 / 좋았어요 중에서 골라 주세요.',
 '다른 카페 보기':'[다른 카페 이름]도 좋아요. 경사로 입구, 장애인 화장실, 주차 2칸이 있어요. 일정을 이 카페로 바꿀까요?'
 };
-// 360 미리 걷기·노면·AR은 답과 함께 앱 화면으로 가는 카드를 보여 준다
+// 360° 미리 걷기·노면·AR은 답과 함께 앱 화면으로 가는 카드를 보여 준다
 var CARD={
-'360 미리 걷기':['외돌개 전망 산책로 미리 걷기','앉은 눈높이 360 · 지점 5곳 · 도슨트 올리 안내','index.html#walk/oedolgae','앱에서 미리 걷기','오늘 걷는 7코스 외돌개 길을 360 화면으로 미리 걸어 볼 수 있어요. 휠체어에 앉은 눈높이로 보여 드리고, 지점마다 도슨트 올리가 음성·자막·쉬운 말로 안내해요.'],
+'360° 미리 걷기':['외돌개 전망 산책로 미리 걷기','앉은 눈높이 360° · 지점 5곳 · 도슨트 올리 안내','index.html#walk/oedolgae','앱에서 미리 걷기','오늘 걷는 7코스 외돌개 길을 360° 화면으로 미리 걸어 볼 수 있어요. 휠체어에 앉은 눈높이로 보여 드리고, 지점마다 도슨트 올리가 음성·자막·쉬운 말로 안내해요.'],
 '노면·기울기':['외돌개 길 지점별 노면·기울기','아스팔트 → 보도블록 → 야자매트 → 데크 · 기울기 %','index.html#walk/oedolgae/2','지점별로 보기','외돌개 길은 주차장 아스팔트(1%) → 입구 보도블록(3%, 턱 2cm) → 소나무 숲 야자매트(7%, 조심) → 해안 데크(2%) → 전망대 데크예요. 소나무 숲 오르막은 동행이 있으면 좋아요. 기울기는 측정 전 예시값이라 현장에서 달라질 수 있어요.'],
 '주변 찾기 AR':['현장 AR · 주변 찾기','화장실 · 주차 · 휠체어 대여 · 카페 방향과 거리','index.html#ar/oedolgae/0','앱에서 AR 켜기','현장에서 휴대폰 카메라를 켜면 화장실·주차·휠체어 대여·카페가 어느 방향으로 몇 m인지 화면 위에 떠요. 카메라 없이 목록으로도 볼 수 있어요.']
 };
 function cardFor(k){var c=CARD[k],d=document.createElement('div');d.className='card';d.setAttribute('aria-label',c[0]+' 카드');
 d.innerHTML='<div class="top"><b></b><span></span></div><div class="acts"><a></a></div>';
 d.querySelector('b').textContent=c[0];d.querySelector('span').textContent=c[1];var a=d.querySelector('a');a.href=c[2];a.textContent=c[3];return d}
-function keyOf(t){if(CARD[t])return t;if(/360|미리\s*(걷|보)|VR/i.test(t))return '360 미리 걷기';if(/노면|기울기|경사|흙길|데크/.test(t))return '노면·기울기';if(/AR|주변|방향|몇\s*m/i.test(t))return '주변 찾기 AR';return null}
+function keyOf(t){if(CARD[t])return t;if(/360|미리\s*(걷|보)|VR/i.test(t))return '360° 미리 걷기';if(/노면|기울기|경사|흙길|데크/.test(t))return '노면·기울기';if(/AR|주변|방향|몇\s*m/i.test(t))return '주변 찾기 AR';return null}
 var log=document.getElementById('log');
 function add(c,t){var p=document.createElement('p');p.className='b '+c;p.textContent=t;log.appendChild(p);log.scrollTop=log.scrollHeight}
 function ask(t){if(!t)return;add('me',t);var k=keyOf(t);setTimeout(function(){if(k){add('bot',CARD[k][4]);log.appendChild(cardFor(k));log.scrollTop=log.scrollHeight;return}add('bot',A[t]||'알아볼게요. 확실하지 않으면 솔직하게 말씀드릴게요. 조금만 기다려 주세요.')},450)}

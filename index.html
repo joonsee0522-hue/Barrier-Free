@@ -350,7 +350,7 @@ select.pick{max-width:560px}
 <li><a href="#home" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>홈</a></li>
 <li><a href="#map" data-tab="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/></svg>무장애 지도</a></li>
 <li><a href="#course" data-tab="course"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/></svg>오늘 코스</a></li>
-<li><a href="#walk" data-tab="walk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>360 미리 걷기</a></li>
+<li><a href="#walk" data-tab="walk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>360° 미리 걷기</a></li>
 <li><a href="#story" data-tab="story"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg>이야기 해설</a></li>
 <li><a href="#chat" data-tab="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>올레 길벗</a></li>
 <li><a href="#report" data-tab="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M4 15v5h16v-5"/></svg>제보하기</a></li>
@@ -381,7 +381,7 @@ select.pick{max-width:560px}
 <!-- S1 홈 -->
 <section class="screen" id="home" aria-labelledby="t-home">
 <header class="top home-top"><img class="brandpic" src="images/olle-hero.svg" width="56" height="56" alt=""><h1 id="t-home" tabindex="-1">모두의올레<span class="tagline">제주 올레길 무장애 여행</span></h1><a class="say" href="#voice">소리로</a></header>
-<a class="homehero" href="#walk" aria-label="올레길 360으로 미리 걷기"><img src="images/olle-hero.svg" width="360" height="150" alt=""><span><b>제주 올레 29개 코스</b>휠체어·유모차·보행 보조로도, 쉬어 가며 걸어요 · 360으로 미리 걷기 ›</span></a>
+<a class="homehero" href="#walk" aria-label="올레길 360°로 미리 걷기"><img src="images/olle-hero.svg" width="360" height="150" alt=""><span><b>제주 올레 29개 코스</b>휠체어·유모차·보행 보조로도, 쉬어 가며 걸어요 · 360°로 미리 걷기 ›</span></a>
 <div class="pc-grid"><div class="pc-main">
 <p class="mine"><span>내 이동 방식: <b id="mymode">휠체어</b></span><a href="#start">바꾸기</a></p>
 <p class="acct" id="acct"></p>
@@ -390,7 +390,7 @@ select.pick{max-width:560px}
 <a class="resume" id="resume" href="#course" hidden></a>
 <a class="recbanner" href="#pick"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c3-1 4-5 8-6s6-5 8-8"/><circle cx="12" cy="13" r="2" fill="currentColor"/><path d="M4 5h5M4 9h3"/></svg><span><b>나에게 맞는 올레길 추천</b>취향을 고르면 3곳을 골라 드려요</span><span class="go" aria-hidden="true">›</span></a>
 <a class="recbanner wcbanner" href="#wc"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="4.5" r="1.8"/><path d="M9 7v6h6l2 5"/><path d="M8 10a6 6 0 1 0 7 8"/></svg><span><b>휠체어로 갈 수 있는 구간 찾기</b>길벗이 되물어 보고 구간을 골라 드려요</span><span class="go" aria-hidden="true">›</span></a>
-<a class="recbanner walkbanner" href="#walk"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span><b>360으로 미리 걷기 · 현장 AR</b>노면·기울기를 미리 보고, 도슨트 올리가 안내해요</span><span class="go" aria-hidden="true">›</span></a>
+<a class="recbanner walkbanner" href="#walk"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span><b>360°로 미리 걷기 · 현장 AR</b>노면·기울기를 미리 보고, 도슨트 올리가 안내해요</span><span class="go" aria-hidden="true">›</span></a>
 <p class="help-line"><span>도움이 필요하면</span> <a href="tel:15664669">관광약자 안내센터 1566-4669</a></p>
 <div class="find" role="search" aria-label="올레 코스 찾기">
 <label class="ql" for="hq">지역이나 코스로 찾기</label>
@@ -562,7 +562,7 @@ select.pick{max-width:560px}
 <section class="screen" id="story" aria-labelledby="t-story">
 <header class="top"><h1 id="t-story" tabindex="-1">외돌개 이야기</h1><a class="say" href="#voice">소리로</a></header>
 <p class="sub">외돌개에 도착했어요. 이야기를 들려 드릴게요.</p>
-<a class="recbanner walkbanner" href="#walk/oedolgae" style="margin-top:10px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span><b>도슨트 올리와 외돌개 길 미리 걷기</b>360 화면, 노면·기울기, 지점마다 안내</span><span class="go" aria-hidden="true">›</span></a>
+<a class="recbanner walkbanner" href="#walk/oedolgae" style="margin-top:10px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span><b>도슨트 올리와 외돌개 길 미리 걷기</b>360° 화면, 노면·기울기, 지점마다 안내</span><span class="go" aria-hidden="true">›</span></a>
 <div class="pc-grid"><div class="pc-main">
 <div class="tabs2" role="tablist" aria-label="해설 방식">
 <button role="tab" aria-selected="true" aria-controls="p-listen">들려주기</button><button role="tab" aria-selected="false" aria-controls="p-easy">쉬운 말</button><button role="tab" aria-selected="false" aria-controls="p-sign">수어</button><button role="tab" aria-selected="false" aria-controls="p-cap">자막</button>
@@ -627,29 +627,29 @@ select.pick{max-width:560px}
 </section>
 
 <div class="sr" aria-live="polite" id="live"></div>
-<!-- 360 미리 걷기: 동선 고르기 -->
+<!-- 360° 미리 걷기: 동선 고르기 -->
 <section class="screen v2x" id="walk" aria-labelledby="h-home">
   <header class="top">
     <a class="btn round" href="#home" aria-label="홈으로 돌아가기">←</a>
-    <h1 id="h-home" tabindex="-1">360 미리 걷기</h1>
+    <h1 id="h-home" tabindex="-1">360° 미리 걷기</h1>
   </header>
   <div class="hero">
     <span class="tag">쉬멍 걸으멍 · 미리 걷기</span>
     <h2>가기 전에, 앉은 눈높이로<br>길을 먼저 걸어 봐요</h2>
-    <p>휠체어로 갈 동선을 360으로 미리 보고, 지점마다 노면과 기울기를 확인해요. 버추얼 휴먼 도슨트 올리가 안내하고, 현장에서는 카메라 AR로 화장실·주차·가게까지의 방향과 거리를 알려 줘요.</p>
+    <p>휠체어로 갈 동선을 360°로 미리 보고, 지점마다 노면과 기울기를 확인해요. 버추얼 휴먼 도슨트 올리가 안내하고, 현장에서는 카메라 AR로 화장실·주차·가게까지의 방향과 거리를 알려 줘요.</p>
   </div>
   <div class="feat">
-    <div><b>360 미리 걷기</b><span>끌어서 둘러보고, 재생하면 지점을 따라 앞으로 가요</span></div>
+    <div><b>360° 미리 걷기</b><span>끌어서 둘러보고, 재생하면 지점을 따라 앞으로 가요</span></div>
     <div><b>노면·기울기</b><span>데크·아스팔트·흙길, 기울기 %와 기준 비교</span></div>
     <div><b>버추얼 휴먼 도슨트</b><span>음성·자막·쉬운 말, 수어 영상 자리</span></div>
     <div><b>현장 AR</b><span>카메라 위에 공공시설·상권 방향과 거리</span></div>
   </div>
   <h2>동선 고르기</h2>
   <div class="routes" id="routes"></div>
-  <p class="notice"><b>자료 안내</b> · 360 화면은 지점 자료(노면·기울기·폭·풍경)로 그린 그림이에요. 노면·기울기·폭은 현장 측정 전 값이라 "예시값"으로 표시했고, 가게 이름은 [ ]로 비워 두었어요. 360 촬영, 현장 측정, 농인 수어통역사의 수어 영상이 준비되는 대로 바꿔요.</p>
+  <p class="notice"><b>자료 안내</b> · 360° 화면은 지점 자료(노면·기울기·폭·풍경)로 그린 그림이에요. 노면·기울기·폭은 현장 측정 전 값이라 "예시값"으로 표시했고, 가게 이름은 [ ]로 비워 두었어요. 360° 촬영, 현장 측정, 농인 수어통역사의 수어 영상이 준비되는 대로 바꿔요.</p>
 </section>
 
-<!-- 360 미리 걷기 -->
+<!-- 360° 미리 걷기 -->
 <section class="screen v2x" id="walkgo" aria-labelledby="h-walk">
   <header class="top">
     <a class="btn round" href="#walk" aria-label="동선 고르기로 돌아가기">←</a>
@@ -661,11 +661,11 @@ select.pick{max-width:560px}
     <div>
       <div class="stage" id="stage">
         <div class="wload" id="w-load" hidden role="status">풍경을 그리는 중…</div>
-        <canvas id="pano" role="img" aria-label="360 미리 보기 화면. 끌거나 화살표 키로 둘러볼 수 있어요." tabindex="0"></canvas>
+        <canvas id="pano" role="img" aria-label="360° 미리 보기 화면. 끌거나 화살표 키로 둘러볼 수 있어요." tabindex="0"></canvas>
         <div class="flat" id="flat"></div>
         <div class="fade" id="fade"></div>
         <div class="hots" id="hots"></div>
-        <div class="hud"><span class="tag">360 예시 그림 · 앉은 눈높이 1.2m</span><span class="compass" id="w-dir">앞쪽</span></div>
+        <div class="hud"><span class="tag">360° 예시 그림 · 앉은 눈높이 1.2m</span><span class="compass" id="w-dir">앞쪽</span></div>
         <div class="stagebar">
           <button class="btn" id="b-gyro" aria-pressed="false">휴대폰 돌려 보기</button>
           <button class="btn round" id="b-front" aria-label="앞쪽 보기">⟲</button>
@@ -922,7 +922,7 @@ function renderCourse(){
   if(c.wc){w.className='card wc';w.innerHTML='<h2>휠체어 구간</h2><p style="font-size:17px;font-weight:700;color:var(--ink);line-height:1.5">'+c.wc.w+'</p><p class="sub" style="margin-top:6px">'+c.wc.n+'</p><p class="src">출처: '+c.wc.src+'. 가기 전에 현장 상황을 한 번 더 확인해 주세요.</p>'}
   else{w.className='card';w.innerHTML='<h2>무장애 정보</h2><p class="sub">이 코스는 아직 휠체어로 갈 수 있는 구간을 확인하지 못했어요. 현장 조사와 장애인 단체 검증 뒤에 알려 드릴게요.</p><a class="btn line" href="#map" data-setf="wc" style="margin-top:10px">휠체어 구간 있는 코스 보기</a>'}
   var wr=window.V2&&V2.routes.filter(function(r){return r.course===c.id+'코스'})[0];
-  if(wr)w.insertAdjacentHTML('beforeend','<a class="btn accent" href="#walk/'+wr.id+'" style="margin-top:12px">'+esc(wr.name)+' 360으로 미리 걷기</a>');
+  if(wr)w.insertAdjacentHTML('beforeend','<a class="btn accent" href="#walk/'+wr.id+'" style="margin-top:12px">'+esc(wr.name)+' 360°로 미리 걷기</a>');
   var nr=nearR(c).sort(function(a,b){return (a.r.k==='water')-(b.r.k==='water')||a.km-b.km});
   $('#c-rent').innerHTML=(nr.length&&nr[0].km>10?'<p class="sub" style="margin-top:6px">'+(c.isl?'섬 안의 휠체어 대여처는 아직 확인하지 못했어요. 배를 타기 전에 빌려 가세요. ':'코스 출발 지점 가까이(10km 안)에는 확인된 대여처가 없어요. ')+'가장 가까운 곳과 전화 예약을 알려 드려요.</p>':'')+nr.map(function(x){return rcard(x.r,x.km)}).join('')+rcall();
   $('#today-name').textContent=cname(c)+' · '+croute(c);
@@ -1290,7 +1290,7 @@ function noIdea(){
     $('#log').appendChild(d);var s=$('#chat');s.scrollTop=s.scrollHeight},30);
   return '그 질문은 아직 제가 가진 자료로는 답하기 어려워요. 추측해서 말하지 않을게요. 지금은 아래 일을 도와드릴 수 있어요. 급한 도움이 필요하면 119, 말이나 글로 통역이 필요하면 손말이음센터 107로 연락해 주세요.';
 }
-// 360 미리 걷기·노면·기울기·현장 AR 질문: 그 화면으로 가는 버튼을 붙여 답한다
+// 360° 미리 걷기·노면·기울기·현장 AR 질문: 그 화면으로 가는 버튼을 붙여 답한다
 function walkAnswer(t){
   var ar=/AR|증강|카메라로|주변\s*(시설|가게|상권)|방향과\s*거리/i.test(t),wk=/360|VR|미리\s*(걷|보)|노면|기울기|도슨트|버추얼|디지털\s*휴먼/i.test(t);
   if(!ar&&!wk||!window.V2)return '';
@@ -1299,7 +1299,7 @@ function walkAnswer(t){
     d.innerHTML=(r?['<a class="chip" href="#'+(ar?'ar/':'walk/')+r.id+(ar?'/0':'')+'">'+esc(r.name)+(ar?' 현장 AR':' 미리 걷기')+'</a>']:V2.routes.map(function(x){return '<a class="chip" href="#'+(ar?'ar/':'walk/')+x.id+(ar?'/0':'')+'">'+esc(x.name)+'</a>'})).join('').replace(/<a class="chip"/g,'<a class="chip" style="display:inline-flex;align-items:center;text-decoration:none"');
     $('#log').appendChild(d);var s=$('#chat');s.scrollTop=s.scrollHeight},30);
   if(ar)return '현장 AR은 휴대폰 카메라 위에 화장실·주차·휠체어 대여·카페 같은 곳의 방향과 거리를 띄워 드려요. 카메라 없이 목록으로도 볼 수 있어요. '+(r?r.name+' 근처로 열어 드릴게요.':'어느 길 근처에서 볼까요?');
-  return '휠체어에 앉은 눈높이(1.2m)로 길을 360 화면으로 미리 걸어 볼 수 있어요. 지점마다 노면(데크·아스팔트·흙길 등)과 기울기, 계단, 길 폭을 보여 주고, 도슨트 올리가 음성·자막·쉬운 말로 안내해요. 노면·기울기는 현장 측정 전 예시값이에요. '+(r?r.name+'을 열어 드릴게요.':'지금은 길 3곳을 미리 걸어 볼 수 있어요.');
+  return '휠체어에 앉은 눈높이(1.2m)로 길을 360° 화면으로 미리 걸어 볼 수 있어요. 지점마다 노면(데크·아스팔트·흙길 등)과 기울기, 계단, 길 폭을 보여 주고, 도슨트 올리가 음성·자막·쉬운 말로 안내해요. 노면·기울기는 현장 측정 전 예시값이에요. '+(r?r.name+'을 열어 드릴게요.':'지금은 길 3곳을 미리 걸어 볼 수 있어요.');
 }
 function ask(t){if(!t)return;var rent=isRentQ(t)||/휠체어\s*빌리기/.test(t);
   if(ag&&(ag.wait||!rent)){say('me',t);setTimeout(function(){if(!agFollow(t))say('bot',answers[t]||walkAnswer(t)||courseAnswer(t)||smallTalk(t)||noIdea())},400);return}
@@ -1424,7 +1424,7 @@ function wCard(s,alt){
     '<p class="wnote">'+esc(s.note)+'</p>'+
     (ok?'':'<p class="rwarn">'+(bad?'':'휠체어로 갈 수 있을지 아직 확인하지 못한 후보예요. ')+'확인할 것: '+esc(s.check.join(', '))+'</p>')+
     '<p class="src">출처: '+esc(s.src)+'</p>'+
-    (function(){var wr=window.V2&&V2.routes.filter(function(r){return r.sec===s.id})[0];return wr?'<a class="btn accent" href="#walk/'+wr.id+'" style="margin-top:10px">360으로 미리 걷기 · 노면·기울기</a>':''})()+
+    (function(){var wr=window.V2&&V2.routes.filter(function(r){return r.sec===s.id})[0];return wr?'<a class="btn accent" href="#walk/'+wr.id+'" style="margin-top:10px">360°로 미리 걷기 · 노면·기울기</a>':''})()+
     '<div class="row"><a class="btn line" href="#course-'+encodeURIComponent(s.course)+'">'+(c?cname(c):s.course+'코스')+' 자세히</a><a class="btn line" href="#chat" data-ask="'+s.course+'코스 휠체어 빌리기">휠체어 빌리기</a></div></div>';
 }
 function wRun(){
