@@ -30,7 +30,7 @@
 - 내 컴퓨터에서 볼 때: `powershell -NoProfile -ExecutionPolicy Bypass -File tools/ai-test-server.ps1`을 켜고 http://127.0.0.1:8767 을 연다.
 - 길 정보는 출처가 있는 것만 "확인됨"으로 쓴다. 나머지는 "확인 필요"나 "예시"로 표시하고, 지어내지 않는다.
 - 화면은 누구나 쓸 수 있어야 한다: 큰 글씨, 충분한 색 대비, 키보드 조작, 대체 글, 소리와 자막을 함께 챙긴다.
-- 3분 발표 대본을 고치면 세 곳을 함께 맞춘다: `presentation-3min.html`의 `TALK`(대본)과 `V`(음성 길이), `docs/발표대본-3분.md`, `audio/script/script-장번호.wav`(윈도우 음성 Heami). 15장은 음성이 없다.
+- 3분 발표 대본을 고치면 세 곳을 함께 맞춘다: `presentation-3min.html`의 `TALK`(대본)과 `V`(음성 길이), `docs/발표대본-3분.md`, `audio/script/script-장번호.wav`(윈도우 음성 Heami). 15장은 음성이 없고, 1장은 영상 앞(`script-01.wav`)과 뒤(`script-01-after.wav`, 길이는 `AFTER`)로 나뉜다.
 - 발표자료 화면을 고치면 PDF도 다시 만든다: Edge로 PDF를 뽑고 `tools/pdf-with-video.js`로 6~10쪽에 `video/app-1~5`를 넣는다. 영상 자리는 `[105.75, 75.75, 417, 629.25]`다.
 - KCTV 다큐는 방송사 영상이라 파일로 내려받거나 저장소에 넣지 않는다. 유튜브 재생창으로만 보여 준다.
 
