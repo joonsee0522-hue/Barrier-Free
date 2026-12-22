@@ -379,10 +379,10 @@
   ['mousemove', 'pointerdown', 'keydown'].forEach(function (e) { addEventListener(e, wake, true); }); wake();
 
   /* 1장 다큐: KCTV 세 장면(초)에 이어 시각장애인 아빠와 딸 영상을 재생. 재생창 두 개를 미리 불러 두고 바꿔 보여 준다 */
-  var SEG = [[185.3, 197.9, 0], [35.4, 48.4, 0], [132.6, 152.4, 0], [0, 53.1, 1]], yts = [], ok = [false, false], iv = 0;
+  var SEG = [[185.3, 197.9, 0], [35.4, 48.4, 0], [132.6, 152.4, 0], [0, 53.1, 1]], VID = ['xiV7wzJO2cA', 'qNrAztb1vqE'], yts = [], ok = [false, false], iv = 0;
   window.onYouTubeIframeAPIReady = function () {
-    [['docyt', 'xiV7wzJO2cA', 185], ['docyt2', 'qNrAztb1vqE', 0]].forEach(function (v, i) {
-      yts[i] = new YT.Player(v[0], { videoId: v[1], playerVars: { start: v[2], rel: 0, controls: 0, disablekb: 1, playsinline: 1, origin: location.origin }, events: { onReady: function () { ok[i] = true; screen1(0); } } });
+    [['docyt', VID[0], 185], ['docyt2', VID[1], 0]].forEach(function (v, i) {
+      yts[i] = new YT.Player(v[0], { videoId: v[1], playerVars: { start: v[2], rel: 0, controls: 0, disablekb: 1, playsinline: 1, origin: location.origin }, events: { onReady: function () { ok[i] = true; screen1(0); loud(yts[i]); } } });
     });
   };
   if (/^http/.test(location.protocol)) { var s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s); }
@@ -396,17 +396,19 @@
   function filmStop() { clearInterval(iv); iv = 0; hop = null; dip(false); mark(false); yts.forEach(function (y, i) { if (ok[i]) try { y.pauseVideo(); } catch (e) {} }); }
   function loud(y) { try { y.unMute(); y.setVolume(100); } catch (e) {} } // 유튜브가 전에 끈 소리를 기억하고 있어도 항상 켠다
   function film(from) {
-    filmStop(); var seen = false, sought = 0, aim = -1, ran = 0, moved = 0, tries = 0;
+    filmStop(); var seen = false, sought = 0, aim = -1, ran = 0, moved = 0, tries = 0, kick = 0;
     hop = function (p) { // 이어 붙인 시간 p초로 옮겨서 재생
       p = Math.max(0, Math.min(LEN - .5, p)); var k = SEG.length - 1; while (k && p < OFF[k]) k--;
       var g = SEG[k], w = g[2]; if (!ok[w]) return false;
       yts.forEach(function (y, j) { if (j !== w && ok[j]) y.pauseVideo(); });
       if (seen && k !== cut) dip(true);
-      cut = k; pos = p; sought = performance.now(); aim = g[0] + p - OFF[k]; ran = 0; moved = sought; tries = 0; screen1(w); loud(yts[w]); yts[w].seekTo(aim, true); yts[w].playVideo(); show(p); return true;
+      cut = k; pos = p; sought = performance.now(); aim = g[0] + p - OFF[k]; ran = 0; moved = sought; tries = 0; kick = sought; screen1(w); yts[w].seekTo(aim, true); yts[w].playVideo(); show(p); return true;
     };
     hop(from || 0);
     iv = setInterval(function () {
       var k = cut, g = SEG[k], w = g[2], y = yts[w], st = ok[w] ? y.getPlayerState() : -9, t = ok[w] && y.getCurrentTime ? y.getCurrentTime() : 0, now = performance.now(), last = k === SEG.length - 1;
+      if (st === 1 && y.isMuted && (y.isMuted() || y.getVolume() < 100)) loud(y); // 소리는 재생이 시작된 뒤에 켠다. 재생과 동시에 켜면 멈출 때가 있다
+      if ((st === -1 || st === 5) && now - kick > 3000) { kick = now + 2000; y.loadVideoById({ videoId: VID[w], startSeconds: aim < 0 ? g[0] : aim }); } // 시작하지 못하고 멈춰 있으면 영상을 새로 불러와 튼다
       if (st === 1) { seen = true; try { y.setOption('captions', 'track', {}); y.unloadModule('captions'); } catch (e) {} } // 유튜브 자막은 두 영상 모두 끈다. 불러오는 중에 끄면 영상이 멈추므로 재생될 때만
       mark(st === 1 || st === 3);
       if (st === 1 && aim >= 0) { // 처음 트는 영상은 옮긴 자리를 잊고 앞에서 시작할 때가 있어, 1.5초 동안 지켜보고 다시 옮긴다
@@ -425,7 +427,7 @@
   bar.oninput = function () { drag = true; show(+bar.value); };
   bar.onchange = function () { drag = false; seek(+bar.value); };
   bar.onpointerup = bar.onpointercancel = function () { setTimeout(function () { drag = false; bar.blur(); }, 0); }; // 놓은 뒤에는 화살표 키가 다시 장을 넘기게
-  pp.onclick = function () { if (!hop) { seek(pos); return; } var y = yts[SEG[cut][2]]; if (live) y.pauseVideo(); else { loud(y); y.playVideo(); } };
+  pp.onclick = function () { if (!hop) { seek(pos); return; } var y = yts[SEG[cut][2]]; if (live) y.pauseVideo(); else y.playVideo(); };
   show(0);
   $('#docplay').onclick = function () { this.blur(); timer(true); film(); };
   // 유튜브 창을 누른 뒤에도 화살표 키가 듣게
